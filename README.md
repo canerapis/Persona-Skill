@@ -12,12 +12,12 @@
 *Reverse Personality Questionnaire · 12 Jungian Archetypes + Shadow Bending · FRP Character Preview Studio · 8-Panel Technical Studio Reference Sheets · Hemingway Iceberg (`1/8` vs `7/8`) & Rule-of-Repetition Storytelling*
 
 [![Agent Skill](https://img.shields.io/badge/Agent_Skill-SKILL.md-111827?style=flat-square&logo=markdown)](SKILL.md)
-[![FRP Preview Studio](https://img.shields.io/badge/Interactive_UI-FRP_Character_Studio-d97706?style=flat-square)](#-interactive-frp-character-sheet--preview-studio)
+[![FRP Preview Studio](https://img.shields.io/badge/Interactive_UI-FRP_Character_Studio-d97706?style=flat-square)](#-interactive-freeform-frp-character-forge--preview-studio)
 [![Storytelling Engine](https://img.shields.io/badge/Storytelling-Hemingway_Iceberg_%2B_Rule_of_Repetition-2563eb?style=flat-square)](#-gold-standard-storytelling-hemingways-iceberg--the-rule-of-repetition)
 [![Regional Modules](https://img.shields.io/badge/Modules-TR_%7C_US_%7C_UK_%7C_CN-059669?style=flat-square)](references/regional-modules.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-4b5563?style=flat-square)](LICENSE)
 
-[**Why Persona?**](#-why-this-skill-exists-killing-helpful-assistant-bleed) · [**FRP Character Studio**](#-interactive-frp-character-sheet--preview-studio) · [**5-Stage Pipeline**](#️-the-5-stage-humanization-pipeline) · [**Iceberg & Repetition**](#-gold-standard-storytelling-hemingways-iceberg--the-rule-of-repetition) · [**8-Panel Blueprint**](#-the-8-panel-technical-reference-sheet-standard) · [**4 Character Showcases**](#-character-sheets--dialogue-showcases) · [**Practical Commands**](#-practical-commands--worked-example) · [**Installation**](#-installation)
+[**Why Persona?**](#-why-this-skill-exists-killing-helpful-assistant-bleed) · [**FRP Character Studio**](#-interactive-freeform-frp-character-forge--preview-studio) · [**5-Stage Pipeline**](#️-the-5-stage-humanization-pipeline) · [**Iceberg & Repetition**](#-gold-standard-storytelling-hemingways-iceberg--the-rule-of-repetition) · [**8-Panel Blueprint**](#-the-8-panel-technical-reference-sheet-standard) · [**4 Character Showcases**](#-character-sheets--dialogue-showcases) · [**Practical Commands**](#-practical-commands--worked-example) · [**Installation**](#-installation)
 
 </div>
 
@@ -38,19 +38,20 @@ The failure isn't pixel count—it's **Helpful Assistant Bleed**, **Exposition D
 
 ---
 
-## 🎲 Interactive FRP Character Sheet & Preview Studio
+## 🎲 Interactive Freeform FRP Character Forge & Preview Studio
 
-`persona` ships with a zero-dependency **FRP / Tabletop RPG-style Character Creator & Preview Studio** in [`studio/index.html`](studio/index.html). You can open it locally in any browser (or invoke `/persona preview` inside your AI agent) to dial in character stats before generating video assets:
+`persona` ships with a zero-preset, zero-dependency **Freeform FRP Character Creator & Preview Studio** in [`studio/index.html`](studio/index.html). Everything updates automatically in real time as you sculpt your character from scratch:
 
-<img src="assets/studio-preview-en.png" alt="Persona FRP Character Sheet & Preview Studio (English Interface)" width="100%" />
+<img src="assets/studio-preview-en.png" alt="Persona Freeform FRP Character Forge & Full-Spectrum Color Studio (English Interface)" width="100%" />
 
-### What You Can Customize & Preview Live
-- **Age & Metric Stature (`cm`):** Drag the **Age (`18–82`)** and **Height (`148–204 cm`)** sliders to watch the proportional **0–200 cm Metric Stature Silhouette** scale in real time alongside age-adjusted dermal anchors.
-- **Jungian Class & Shadow Bend Ratio:** Mix any **Primary Archetype** with a **Secondary Shadow Bend (`15%–45%`)** to compute live **6-Axis FRP Psychological Modifiers** (`MASK`, `LEAK`, `CRAFT`, `IRONY`, `WARM`, `PACE`) and a **Hexagonal Psyche Radar**.
-- **Selectable Persona Mask Traits, Core Obsessions & Submerged `7/8` Backstories:** Equip up to 3 camera-mask chips, select (or write) a petty domain obsession, lock a hidden `7/8` Iceberg backstory, pick a signature tactile prop, and customize the 4-swatch material color palette.
-- **One-Click Prompt & Command Export:** Instantly copy the generated `/persona new ...` command, the **8-Panel `REFERENCE SHEET: SUBJECT XX-##` Prompt**, or the complete **FRP Markdown Dossier**.
+### What You Can Customize & Preview Live (No Fixed Presets)
+- **Full 360° Spectrum Color Forge:** Interactive **2D Saturation-Brightness Canvas + 360° Rainbow Hue Slider + live HEX / HSL / RGB** across 6 independent character channels (**Skin Tone**, **Eye Iris**, **Hair Color**, **Outerwear**, **Inner Base**, **Accent / Shoes**). Painting any color immediately updates the live stature silhouette, close-up portrait, dermal/eye/hairline macros, and Panel `08` swatches.
+- **Live Scaled Stature, Portrait & Macros:** Adjust **Age (`18–85`)**, **Height (`145–205 cm`)**, **Shoulder Frame**, **Micro-Expression Asymmetry**, **Hair Style**, **Eyewear**, and **Facial Hair** to watch Panels `01`, `04`, `05`, `06`, `07`, and `08` transform automatically.
+- **Auto + Manual FRP Attribute Sliders:** Mix any **Jungian Primary × Shadow Bend (`15%–45%`)** or drag all **6 FRP Modifiers** (`MASK`, `LEAK`, `CRAFT`, `IRONY`, `WARM`, `PACE`) directly while watching the **Hexagonal Psyche Radar** recalculate live.
+- **Freeform Persona Traits, Obsession & `7/8` Iceberg Backstory:** Type and equip any custom camera-mask traits, core obsession, tactile prop, hidden `7/8` backstory, and 3-beat repetition anchor—or click **`🎲 Auto-Generate All`** to forge a complete procedural character on demand.
+- **Instant Auto-Generated Exports:** Every adjustment automatically rewrites the ready-to-copy `/persona new` command, **8-Panel `REFERENCE SHEET` Prompt**, and **FRP Markdown Dossier**.
 
-👉 **[Launch Live FRP Character Sheet & Preview Studio (`canerapis.github.io`)](https://canerapis.github.io/Persona-Skill/studio/)**
+👉 **[Launch Live Freeform FRP Character Studio (`canerapis.github.io`)](https://canerapis.github.io/Persona-Skill/studio/)**
 
 ```bash
 # Or open locally after cloning — zero build step required:

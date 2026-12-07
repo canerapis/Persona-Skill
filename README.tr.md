@@ -12,12 +12,12 @@
 *Ters Kişilik Anketi · 12 Jung Arketipi + Gölge Bükmesi · FRP Karakter Önizleme Paneli · 8 Panelli Teknik Stüdyo Referans Tablosu · Hemingway Buzdağı (`1/8` vs `7/8`) ve Tekrar Kuralı Hikayeleştirmesi*
 
 [![Agent Skill](https://img.shields.io/badge/Agent_Skill-SKILL.md-111827?style=flat-square&logo=markdown)](SKILL.md)
-[![FRP Önizleme Paneli](https://img.shields.io/badge/Etkileşimli_Arayüz-FRP_Karakter_Paneli-d97706?style=flat-square)](#-frp-karakter-önizleme-ve-tasarım-paneli)
+[![FRP Önizleme Paneli](https://img.shields.io/badge/Etkileşimli_Arayüz-FRP_Karakter_Paneli-d97706?style=flat-square)](#-özgür-frp-karakter-atölyesi-ve-önizleme-paneli)
 [![Hikayeleştirme](https://img.shields.io/badge/Hikayeleştirme-Hemingway_Buzdağı_%2B_Tekrar_Kuralı-2563eb?style=flat-square)](#-altın-standart-hikayeleştirme-hemingway-buzdağı-ve-tekrar-kuralı)
 [![Bölgesel Modüller](https://img.shields.io/badge/Modüller-TR_(Derin)_%7C_US_%7C_UK_%7C_CN-059669?style=flat-square)](references/regional-modules.md)
 [![Lisans: MIT](https://img.shields.io/badge/Lisans-MIT-4b5563?style=flat-square)](LICENSE)
 
-[**Neden Persona?**](#-neden-bu-skill-var-yardımsever-asistan-sızıntısını-bitirmek) · [**FRP Karakter Paneli**](#-frp-karakter-önizleme-ve-tasarım-paneli) · [**5 Aşamalı İş Akışı**](#️-5-aşamalı-insancıllaştırma-hattı) · [**Buzdağı ve Tekrar Kuralı**](#-altın-standart-hikayeleştirme-hemingway-buzdağı-ve-tekrar-kuralı) · [**8 Panelli Teknik Şema**](#-8-panelli-teknik-stüdyo-referans-tablosu-standardı) · [**4 Karakter Vitrini**](#-karakter-tabloları-ve-diyalog-vitrini) · [**Pratik Komutlar**](#-pratik-türkçe-komutlar-ve-örnek-akış) · [**Kurulum**](#-kurulum)
+[**Neden Persona?**](#-neden-bu-skill-var-yardımsever-asistan-sızıntısını-bitirmek) · [**FRP Karakter Paneli**](#-özgür-frp-karakter-atölyesi-ve-önizleme-paneli) · [**5 Aşamalı İş Akışı**](#️-5-aşamalı-insancıllaştırma-hattı) · [**Buzdağı ve Tekrar Kuralı**](#-altın-standart-hikayeleştirme-hemingway-buzdağı-ve-tekrar-kuralı) · [**8 Panelli Teknik Şema**](#-8-panelli-teknik-stüdyo-referans-tablosu-standardı) · [**4 Karakter Vitrini**](#-karakter-tabloları-ve-diyalog-vitrini) · [**Pratik Komutlar**](#-pratik-türkçe-komutlar-ve-örnek-akış) · [**Kurulum**](#-kurulum)
 
 </div>
 
@@ -38,19 +38,20 @@ Sorun görüntü çözünürlüğü değil; **Yardımsever Asistan Sızıntısı
 
 ---
 
-## 🎲 FRP Karakter Önizleme ve Tasarım Paneli
+## 🎲 Özgür FRP Karakter Atölyesi ve Önizleme Paneli
 
-`persona`, repo içinde herhangi bir kurulum gerektirmeden tarayıcıda çalışan etkileşimli bir **FRP / Masaüstü Rol Yapma Oyunu tarzı Karakter Önizleme ve Tasarım Paneli** ([`studio/index.html`](studio/index.html)) ile birlikte gelir:
+`persona`, hazır kalıplara bağlı kalmadan sıfırdan karakter kurabileceğiniz, her ayarın anında canlı olarak güncellendiği etkileşimli **Özgür FRP Karakter Atölyesi** ([`studio/index.html`](studio/index.html)) ile birlikte gelir:
 
-<img src="assets/studio-preview-tr.png" alt="Persona FRP Karakter Önizleme ve Tasarım Paneli (Türkçe Arayüz)" width="100%" />
+<img src="assets/studio-preview-tr.png" alt="Persona Özgür FRP Karakter Atölyesi ve Tam Skala Renk Seçici (Türkçe Arayüz)" width="100%" />
 
-### Panelde Neler Seçilebilir ve Önizlenebilir?
-- **Yaş ve Metrik Boy (`cm`) Kaydırıcıları:** **Yaş (`18–82`)** ve **Boy (`148–204 cm`)** çubuklarını kaydırdığınız anda sol paneldeki **`0–200 cm` Metrik Boy Cetveli ve İnsan Silüeti** gerçek zamanlı ölçeklenir.
-- **Jung Arketip Sınıfı ve Gölge Bükme Oranı:** 12 Jung arketipinden **Ana Sınıf** ve **İkincil Gölge Bükmesini (`%15–%45`)** seçerek **6 Eksenli FRP Psikolojik Nitelik Çarpanlarını** (`MASKE`, `SIZINTI`, `ZANAAT`, `İRONİ`, `ŞEFKAT`, `TEMPO`) ve **Altıgen Psişik Radarı** canlı görebilirsiniz.
-- **Persona Özellikleri, Takıntı ve Gizli `7/8` Alt Hikaye Seçimi:** En fazla 3 adet **Kamera Maskesi Özelliği** kuşanabilir, karakterin sabrını taşıran **Mesleki Takıntıyı**, diyalogda asla açıkça söylenmeyecek **`7/8` Buzdağı Alt Hikayesini**, elindeki **İmza Objeyi** ve **4'lü Materyal Renk Paletini** seçebilir veya kendi metninizi yazabilirsiniz.
-- **🎲 Rastgele Zar At & Tek Tıkla Çıktı Kopyalama:** Rastgele tutarlı karakter üretebilir; tek tıkla hazır **`/persona oluştur` komutunu**, **8 Panelli Stüdyo Tablo Promptunu** veya **FRP Karakter Dosyasını** kopyalayabilirsiniz.
+### Hazır Şablon Olmadan Neler Özelleştirilebilir?
+- **Tam 360° Renk Skalası Seçicisi:** Etkileşimli **2B Doygunluk-Parlaklık Tuvali + 360° Gökkuşağı Ton Çubuğu + canlı HEX / HSL / RGB** ile 6 bağımsız kanalda (**Ten Rengi**, **Göz İrisi**, **Saç Rengi**, **Dış Kıyafet**, **İç Katman**, **Aksesuar / Ayakkabı**) sınırsız renk seçin. Seçtiğiniz her ton anında tam boy silüete, canlı yakın portreye, makro cilt/göz/saç panellerine ve `08. Renk Paletine` işlenir.
+- **Canlı Boy Ölçeği, Portre ve Makrolar:** **Yaş (`18–85`)**, **Boy (`145–205 cm`)**, **Omuz Yapısı**, **Mikro-İfade Asimetrisi**, **Saç Kesimi**, **Gözlük** ve **Sakal** ayarlarını değiştirdikçe tüm `01–08` önizleme panelleri otomatik güncellenir.
+- **Otomatik + Manuel FRP Nitelik Çubukları:** İstediğiniz **Jung Sınıfı × Gölge Bükmesi (`%15–%45`)** oranını kurun veya **6 FRP Niteliğini** (`MASKE`, `SIZINTI`, `ZANAAT`, `İRONİ`, `ŞEFKAT`, `TEMPO`) doğrudan elle sürükleyip **Altıgen Psişik Radarı** anlık izleyin.
+- **Özgür Persona Özellikleri, Takıntı ve `7/8` Alt Hikaye:** İstediğiniz özel persona maskesi etiketini yazıp ekleyin, takıntı tetikleyicisini, el objesini, gizli `7/8` alt hikayeyi ve tekrar çapa kelimesini tanımlayın—veya tek tıkla **`🎲 Her Şeyi Otomatik Üret`** ile sıfırdan özgün bir karakter oluşturun.
+- **Anında Otomatik Çıktı Üretimi:** Yaptığınız her değişiklik **`/persona oluştur` komutunu**, **8 Panelli Teknik Stüdyo Promptunu** ve **FRP Karakter Dosyasını** eşzamanlı günceller.
 
-👉 **[Canlı FRP Karakter Önizleme ve Tasarım Panelini Aç (`canerapis.github.io`)](https://canerapis.github.io/Persona-Skill/studio/?lang=tr)**
+👉 **[Canlı Özgür FRP Karakter Atölyesini Aç (`canerapis.github.io`)](https://canerapis.github.io/Persona-Skill/studio/?lang=tr)**
 
 ```bash
 # Veya klonladıktan sonra çevrimdışı Türkçe arayüzle açmak için:
