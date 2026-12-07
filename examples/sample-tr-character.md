@@ -77,17 +77,27 @@ Ultra-sharp cinema casting continuity photography, neutral color science, exact 
 
 ---
 
-## Stage 5: Natural Video & Voiceover Dialogue
+## Stage 5: Gold-Standard Storytelling & Natural Video Dialogue
 
-### 1. Diagnostic Contrast: Robotic AI Default vs. `persona` Humanized Output
+### 1. Hemingway's Iceberg & Rule of Repetition Blueprint
 
-| ❌ Default AI Turkish (*Helpful Assistant Bleed*) | ✅ `persona` Output (Kuzey Karbonlu — `Creator × Jester`) |
+| Storytelling Layer | Specification (`SUBJECT KK-31`) |
 |---|---|
-| *"Merhaba arkadaşlar! Bugün sizlerle birlikte yapay zeka destekli akıllı ev cihazlarının arka planda nasıl çalıştığını derinlemesine inceleyeceğiz. Bu teknoloji günün sonunda hayatımızı kolaylaştıran devrim niteliğinde bir deneyim sunuyor. Hadi gelin detaylara göz atalım!"* | *"Abi kutunun üstüne 'Yapay Zeka Destekli Otonom Kahve Motoru' yazmışlar— `[gözlüğün arkasından yukarı-sola bakar, küpü bir tık çevirir]` —dur, kahve motoru ne ya, değirmen işte. Neyse, içindeki kartı bir söktüm dün gece... bildiğin dört tane `if-else` var içeride. Dört! Onu da yanlış yazmışlar zaten."* |
+| **Submerged `7/8` Mass *(Omitted — NEVER Spoken Aloud)*** | *Kuzey turned down high-paying Silicon Valley SaaS jobs to build honest local hardware in his small Kadıköy flat; watching companies extort regular families with monthly subscriptions for trivial code genuinely offends his sense of engineering honor—so he stayed awake until 5 a.m. writing a free open-source bypass for strangers.* |
+| **Visible `1/8` Surface *(Spoken & Performed on Camera)*** | *The phrase printed on a cardboard box, a quarter-turn click of his Rubik's cube, one concrete line count (**`kırk satır`** / **`forty lines`**), and throwing an "ugly" patch onto GitHub at 5 a.m. without asking for credit.* |
+| **Lexical Anchor & 3-Beat Repetition (*Tekrar Kuralı*)** | **Anchor:** **`"kırk satır"`** (*"forty lines"*)<br/>• **Beat 1 (Plant):** Reveals what's inside the "Deep-Learning" box: *"bildiğin tek dosya, **kırk satır** `if-else`."*<br/>• **Beat 2 (Friction):** Hammers the absurdity without changing synonyms: *"Koca kutunun içinde toplam **kırk satır**—o **kırk satır** çalışsın diye her ay dokuz dolar kira kesiyorlar."*<br/>• **Beat 3 (Shifted Callback):** Flips the anchor into quiet triumph at 5 a.m.: *"Lokal yamasını attım GitHub'a... **on iki satır** tuttu, internetsiz çalışıyor."* (`40 lines` of corporate bloat inverted into `12 lines` of free offline craft). |
 
 ---
 
-### 2. Performed Camera & Voiceover Script (~32 Seconds)
+### 2. Diagnostic Contrast: Robotic AI Default vs. `persona` Humanized Output
+
+| ❌ Default AI Turkish (*0% Iceberg · Synonym Slop*) | ✅ `persona` Output (Kuzey Karbonlu — *Iceberg `1/8` + Rule of Repetition*) |
+|---|---|
+| *"Merhaba arkadaşlar! Bugün sizlerle birlikte yapay zeka destekli akıllı ev cihazlarının arka planda nasıl çalıştığını derinlemesine inceleyeceğiz. Bir mühendis olarak şirketlerin basit yazılımlar için abonelik ücreti alması beni çok üzüyor. Bu yüzden insanlara yardım etmek amacıyla sabaha kadar çalışıp ücretsiz bir yazılım geliştirdim. Hadi gelin detaylara göz atalım!"* | *"Kutunun üstüne 'Derin Öğrenme Tabanlı Otonom Termostat' basmışlar... `[gözlüğün arkasından yukarı-sola bakar, küpü bir tık çevirir]` Dün gece uyku tutmadı, söktüm kartı—bildiğin **kırk satır** `if-else` var içeride. Koca kutuda toplam **kırk satır**. O **kırk satır** çalışsın diye de ayda dokuz dolar bulut kirası kesiyorlar. Sabah beş gibi lokal yamasını attım GitHub'a... **on iki satır** tuttu, internetsiz çalışıyor."* |
+
+---
+
+### 3. Performed Camera & Voiceover Script (~32 Seconds)
 
 **Scene Context:** Cluttered desk in a Moda apartment studio; oscilloscope and soldering mat blurred behind him. Kuzey is already leaning slightly into frame, turning one corner of the Rubik's cube absentmindedly before looking up.
 
@@ -99,30 +109,30 @@ Ultra-sharp cinema casting continuity photography, neutral color science, exact 
 [Blinks twice behind clear frames, tilts head 3 degrees]
 İnsan okuyunca sanıyor ki içeride küçük bir CERN çalışıyor falan."
 
-[00:07 - 00:17]
+[00:07 - 00:17]  <-- BEAT 1 (PLANTING THE LEXICAL ANCHOR: "kırk satır")
 [Breaks eye contact up-left while thinking; thumb clicks top layer of the Rubik's cube once—smile drops into focused Creator intensity]
 (Abrupt mid-clause self-correction; faster technical cadence)
 "Dün gece uyku tutmadı, söktüm firmware'ini... Yani mimari olarak—yok ya ne mimarisi, dur kafan karışmasın: 
-bildiğin tek dosya, kırk satır `if-else` yazmışlar. Oda yirmi bir derecenin altındaysa kombiyi aç, üstündeyse kapat."
+bildiğin tek dosya, kırk satır `if-else` yazmışlar. Yirmi birin altındaysa yak, üstündeyse kapat."
 
-[00:17 - 00:25]
+[00:17 - 00:25]  <-- BEAT 2 (FRICTION & ESCALATING REPETITION)
 [Pauses 0.5s, lets out a quiet half-laugh through his nose; left cheek dimple creases back in]
-(Pitch drops into dry Kadıköy understatement)
-"Ama aylık dokuz dolar bulut aboneliği kesmeyi unutmamışlar tabii... 
-Wi-Fi gidince ev donuyor çünkü 'yapay zeka' sunucuya soracak kombiyi yakayım mı diye."
+(Hammers "kırk satır" twice more with shifting dry weight—zero synonym swapping)
+"Koca kutunun içinde toplam kırk satır bak... 
+Ve o kırk satır çalışsın diye her ay dokuz dolar bulut aboneliği kesiyorlar. Wi-Fi gidince ev donuyor."
 
-[00:25 - 00:32]
+[00:25 - 00:32]  <-- BEAT 3 (SHIFTED CALLBACK + 7/8 ICEBERG OMISSION)
 [Glances back down at the circuit board on his desk, tapping the Rubik's cube once against his palm]
-(Casual trailing close; zero YouTuber outro)
-"Neyse, lokal yamasını attım GitHub'a sabah beş gibi—kod biraz çirkin oldu ama en azından internetsiz çalışıyor. Bakarsınız."
+(Casual trailing close; omits all heroics about staying up all night for strangers)
+"Neyse, sabah beş gibi lokal yamasını attım GitHub'a—on iki satır falan tuttu, biraz çirkin oldu ama internetsiz çalışıyor. Bakarsınız."
 ```
 
 #### English Subtext & Performance Translation (For International Directors)
-> *"They printed that thing on the box—I love this—'Deep-Learning Autonomous Smart Thermostat.' You read it and think there's a tiny CERN collider running inside. Couldn't sleep last night, dumped the firmware... Architecturally it's—no, forget 'architecture,' wait, don't let me overcomplicate it: it's literally one file with forty lines of `if-else`. Below twenty-one degrees, turn boiler on; above it, turn it off. Of course they didn't forget the nine-dollar monthly cloud subscription... so when your Wi-Fi drops, the flat freezes because the 'AI' has to ask a server for permission to light the heater. Anyway, pushed a local patch to GitHub around 5 a.m.—code's a bit ugly, at least it runs offline. Take a look if you want."*
+> *"They printed that line on the box—I love this—'Deep-Learning Autonomous Smart Thermostat.' You read it and think there's a tiny CERN collider running inside. Couldn't sleep last night, dumped the firmware... Architecturally it's—no, forget 'architecture,' wait, don't let me overcomplicate it: it's literally one file, **forty lines** of `if-else`. Below twenty-one, heat on; above it, off. Inside that whole box—**forty lines**. And just so those **forty lines** can run, they bill you nine bucks a month for the cloud. Wi-Fi drops, your flat freezes. Anyway, pushed a local patch to GitHub around 5 a.m.—took **twelve lines**, code's a bit ugly, at least it runs offline. Take a look if you want."*
 
 ---
 
-### 3. Downstream Image-to-Video (Veo 3 / Kling / Runway Gen-4) Shot Prompt
+### 4. Downstream Image-to-Video (Veo 3 / Kling / Runway Gen-4) Shot Prompt
 
 ```text
 Reference Image: Attach tablo-kuzey-karbonlu.png (REFERENCE SHEET: SUBJECT KK-31).
