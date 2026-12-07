@@ -12,12 +12,12 @@
 *Ters Kişilik Anketi · 12 Jung Arketipi + Gölge Çatışması · Özgür FRP Karakter Atölyesi · 8 Panelli Teknik Stüdyo Referans Tablosu · Hemingway Buzdağı (`1/8` / `7/8`) ve Tekrar Kuralı Hikayeleştirmesi*
 
 [![Agent Skill](https://img.shields.io/badge/Agent_Skill-SKILL.md-111827?style=flat-square&logo=markdown)](SKILL.md)
-[![FRP Önizleme Paneli](https://img.shields.io/badge/Etkileşimli_Arayüz-FRP_Karakter_Paneli-d97706?style=flat-square)](#-özgür-frp-karakter-atölyesi-ve-önizleme-paneli)
+[![3D FRP Atölyesi](https://img.shields.io/badge/Canlı_3D-Three.js_FRP_Atölyesi-d97706?style=flat-square)](#-canlı-3d-semi-low-poly-frp-karakter-atölyesi)
 [![Hikayeleştirme](https://img.shields.io/badge/Hikayeleştirme-Hemingway_Buzdağı_%2B_Tekrar_Kuralı-2563eb?style=flat-square)](#-altın-standart-hikayeleştirme-hemingway-buzdağı-ve-tekrar-kuralı)
 [![Bölgesel Modüller](https://img.shields.io/badge/Modüller-TR_(Derin)_%7C_US_%7C_UK_%7C_CN-059669?style=flat-square)](references/regional-modules.md)
 [![Lisans: MIT](https://img.shields.io/badge/Lisans-MIT-4b5563?style=flat-square)](LICENSE)
 
-[**Neden Persona?**](#-neden-bu-skill-var-yapay-asistan-tonunu-bitirmek) · [**FRP Karakter Paneli**](#-özgür-frp-karakter-atölyesi-ve-önizleme-paneli) · [**5 Aşamalı İş Akışı**](#️-5-aşamalı-insancıllaştırma-hattı) · [**Buzdağı ve Tekrar Kuralı**](#-altın-standart-hikayeleştirme-hemingway-buzdağı-ve-tekrar-kuralı) · [**8 Panelli Teknik Şema**](#-8-panelli-teknik-stüdyo-referans-tablosu-standardı) · [**4 Karakter Vitrini**](#-karakter-tabloları-ve-diyalog-vitrini) · [**Pratik Komutlar**](#-pratik-türkçe-komutlar-ve-örnek-akış) · [**Kurulum**](#-kurulum)
+[**Neden Persona?**](#-neden-bu-skill-var-yapay-asistan-tonunu-bitirmek) · [**3D FRP Atölyesi**](#-canlı-3d-semi-low-poly-frp-karakter-atölyesi) · [**5 Aşamalı İş Akışı**](#️-5-aşamalı-insancıllaştırma-hattı) · [**Buzdağı ve Tekrar Kuralı**](#-altın-standart-hikayeleştirme-hemingway-buzdağı-ve-tekrar-kuralı) · [**8 Panelli Teknik Şema**](#-8-panelli-teknik-stüdyo-referans-tablosu-standardı) · [**4 Karakter Vitrini**](#-karakter-tabloları-ve-diyalog-vitrini) · [**Pratik Komutlar**](#-pratik-türkçe-komutlar-ve-örnek-akış) · [**Kurulum**](#-kurulum)
 
 </div>
 
@@ -38,20 +38,20 @@ Sorun görüntü çözünürlüğü değil; **Yardımsever Asistan Dili**, **Dub
 
 ---
 
-## 🎲 Özgür FRP Karakter Atölyesi ve Önizleme Paneli
+## 🎲 Canlı 3D Semi-Low-Poly FRP Karakter Atölyesi
 
-`persona`, hazır kalıplara bağlı kalmadan sıfırdan karakter kurabileceğiniz, her ayarın anında canlı olarak güncellendiği etkileşimli **Özgür FRP Karakter Atölyesi** ([`studio/index.html`](studio/index.html)) ile birlikte gelir:
+`persona`, hazır kalıplara bağlı kalmadan sıfırdan karakter kurabileceğiniz, her ayarın anında canlı olarak güncellendiği etkileşimli **Three.js 3D Semi-Low-Poly FRP Karakter Atölyesi** ([`studio/index.html`](studio/index.html)) ile birlikte gelir:
 
-<img src="assets/studio-preview-tr.png" alt="Persona Özgür FRP Karakter Atölyesi ve Tam Skala Renk Seçici (Türkçe Arayüz)" width="100%" />
+<img src="assets/studio-preview-tr.png" alt="Persona 3D Semi-Low-Poly FRP Karakter Atölyesi ve Tam 360° Renk Seçici (Türkçe Arayüz)" width="100%" />
 
-### Hazır Şablon Olmadan Neler Özelleştirilebilir?
-- **Tam 360° Renk Skalası Seçicisi:** Etkileşimli **2B Doygunluk–Parlaklık Tuvali + 360° Gökkuşağı Ton Çubuğu + canlı HEX / HSL / RGB** ile 6 bağımsız alanda (**Ten Rengi**, **Göz İrisi**, **Saç Rengi**, **Dış Kıyafet**, **İç Katman**, **Aksesuar / Ayakkabı**) sınırsız renk seçin. Seçtiğiniz her ton anında tam boy silüete, canlı yakın portreye, makro cilt/göz/saç panellerine ve `08. Renk Paletine` yansır.
-- **Canlı Boy Ölçeği, Portre ve Makrolar:** **Yaş (`18–85`)**, **Boy (`145–205 cm`)**, **Omuz Yapısı**, **Mimik Tonu**, **Saç Kesimi**, **Gözlük** ve **Sakal** ayarlarını değiştirdikçe tüm `01–08` önizleme panelleri otomatik güncellenir.
-- **Otomatik + Manuel FRP Karakter Özellikleri:** İstediğiniz **Jung Arketipi × İkincil Arketip (`%15–%45`)** oranını kurun veya **6 FRP Özelliğini** (`MASKE`, `GÖLGE`, `ZANAAT`, `İRONİ`, `ŞEFKAT`, `TEMPO`) doğrudan elle sürükleyip **Altıgen Karakter Radarını** anlık izleyin.
-- **Özgür Persona Özellikleri, Takıntı ve `7/8` Alt Hikaye:** İstediğiniz özel persona maskesi özelliğini yazıp ekleyin, takıntıyı, el objesini, görünmeyen `7/8` alt hikayeyi ve tekrar kuralı odak kelimesini tanımlayın—veya tek tıkla **`🎲 Her Şeyi Otomatik Üret`** ile sıfırdan özgün bir karakter oluşturun.
-- **Anında Otomatik Çıktı Üretimi:** Yaptığınız her değişiklik **`/persona oluştur` komutunu**, **8 Panelli Teknik Stüdyo Promptunu** ve **FRP Karakter Dosyasını** eşzamanlı günceller.
+### Hazır Şablon Olmadan Canlı 3D Stüdyoda Neler Özelleştirilebilir?
+- **Etkileşimli Three.js 3D Semi-Low-Poly Stüdyo:** Karakteri fareyle `360°` döndürün, tekerlekle yakınlaştırın veya **5 kamera açısına (`01 ÖN`, `45° AÇI`, `02 PROFİL`, `03 ARKA`, `04 PORTRE`)** ve otomatik tura (`⟳`) geçin. **3D Vücut Yapısı (Erkek / Kadın / Nötr)**, **Yaş (`18–85`)**, **Boy (`145–205 cm` — arkasındaki 3D metrik duvar ve kırmızı boy lazeriyle)**, **Omuz Genişliği**, **Mimik Tonu**, **5 Farklı 3D Saç Kesimi**, **4 Gözlük**, **4 Sakal/Bıyık** ve **4 Eldeki 3D Obje** (*Rubik Küpü, Pirinç Kumpas, İnce Belli Çay, Saha Defteri*) anında 3D heykele yansır.
+- **Tam `360°` Renk Skalası + Gerçekçi Makrolar (`05–08`):** Etkileşimli **2B Doygunluk–Parlaklık Tuvali + `360°` Gökkuşağı Ton Çubuğu + canlı HEX / HSL / RGB** ile 6 bağımsız alanda (**Ten Rengi**, **Göz İrisi**, **Saç Rengi**, **Dış Kıyafet**, **İç Katman**, **Aksesuar / Bot**) sınırsız renk seçin. Her ton hem 3D karakteri hem de alttaki **100mm Cilt, Göz İrisi, Saç Çizgisi ve Dokuma Kumaş Paletini** eşzamanlı günceller.
+- **Otomatik + Manuel FRP Karakter Özellikleri ve Karakter Radarı:** İstediğiniz **Jung Arketipi × İkincil Arketip (`%15–%45`)** oranını kurun veya **6 FRP Özelliğini** (`MASKE`, `GÖLGE`, `ZANAAT`, `İRONİ`, `ŞEFKAT`, `TEMPO`) doğrudan sürükleyip **Altıgen Karakter Radarını** canlı izleyin.
+- **Özgür Persona Özellikleri, Takıntı ve `7/8` Alt Hikaye:** İstediğiniz özel persona maskesi özelliğini yazıp ekleyin, takıntıyı, el objesini, görünmeyen `7/8` alt hikayeyi ve tekrar kuralı odak kelimesini belirleyin—veya tek tıkla **`🎲 Her Şeyi Otomatik Üret`** ile sıfırdan özgün bir 3D karakter oluşturun.
+- **Tek Tıkla Fotogerçekçi AI Tablo + Anında Çıktılar:** Her değişiklik **`/persona oluştur` komutunu**, **8 Panelli Teknik Stüdyo Promptunu** ve **FRP Karakter Dosyasını** eşzamanlı yazar; isterseniz **`✨ Gerçek AI Tablo Üret`** (kendi Gemini AI Studio veya OpenAI anahtarınızla, tamamen tarayıcı içi) ile 3D tasarımınızın fotogerçekçi 8 panelli tablosunu doğrudan panoya indirebilirsiniz.
 
-👉 **[Canlı Özgür FRP Karakter Atölyesini Aç (`canerapis.github.io`)](https://canerapis.github.io/Persona-Skill/studio/?lang=tr)**
+👉 **[Canlı 3D FRP Karakter Atölyesini Aç (`canerapis.github.io`)](https://canerapis.github.io/Persona-Skill/studio/?lang=tr)**
 
 ```bash
 # Veya klonladıktan sonra çevrimdışı Türkçe arayüzle açmak için:

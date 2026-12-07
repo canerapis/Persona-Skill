@@ -12,12 +12,12 @@
 *Reverse Personality Questionnaire · 12 Jungian Archetypes + Shadow Bending · FRP Character Preview Studio · 8-Panel Technical Studio Reference Sheets · Hemingway Iceberg (`1/8` vs `7/8`) & Rule-of-Repetition Storytelling*
 
 [![Agent Skill](https://img.shields.io/badge/Agent_Skill-SKILL.md-111827?style=flat-square&logo=markdown)](SKILL.md)
-[![FRP Preview Studio](https://img.shields.io/badge/Interactive_UI-FRP_Character_Studio-d97706?style=flat-square)](#-interactive-freeform-frp-character-forge--preview-studio)
+[![3D FRP Studio](https://img.shields.io/badge/Interactive_3D-Three.js_FRP_Studio-d97706?style=flat-square)](#-interactive-3d-semi-low-poly-frp-character-studio)
 [![Storytelling Engine](https://img.shields.io/badge/Storytelling-Hemingway_Iceberg_%2B_Rule_of_Repetition-2563eb?style=flat-square)](#-gold-standard-storytelling-hemingways-iceberg--the-rule-of-repetition)
 [![Regional Modules](https://img.shields.io/badge/Modules-TR_%7C_US_%7C_UK_%7C_CN-059669?style=flat-square)](references/regional-modules.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-4b5563?style=flat-square)](LICENSE)
 
-[**Why Persona?**](#-why-this-skill-exists-killing-helpful-assistant-bleed) · [**FRP Character Studio**](#-interactive-freeform-frp-character-forge--preview-studio) · [**5-Stage Pipeline**](#️-the-5-stage-humanization-pipeline) · [**Iceberg & Repetition**](#-gold-standard-storytelling-hemingways-iceberg--the-rule-of-repetition) · [**8-Panel Blueprint**](#-the-8-panel-technical-reference-sheet-standard) · [**4 Character Showcases**](#-character-sheets--dialogue-showcases) · [**Practical Commands**](#-practical-commands--worked-example) · [**Installation**](#-installation)
+[**Why Persona?**](#-why-this-skill-exists-killing-helpful-assistant-bleed) · [**3D FRP Studio**](#-interactive-3d-semi-low-poly-frp-character-studio) · [**5-Stage Pipeline**](#️-the-5-stage-humanization-pipeline) · [**Iceberg & Repetition**](#-gold-standard-storytelling-hemingways-iceberg--the-rule-of-repetition) · [**8-Panel Blueprint**](#-the-8-panel-technical-reference-sheet-standard) · [**4 Character Showcases**](#-character-sheets--dialogue-showcases) · [**Practical Commands**](#-practical-commands--worked-example) · [**Installation**](#-installation)
 
 </div>
 
@@ -38,20 +38,20 @@ The failure isn't pixel count—it's **Helpful Assistant Bleed**, **Exposition D
 
 ---
 
-## 🎲 Interactive Freeform FRP Character Forge & Preview Studio
+## 🎲 Interactive 3D Semi-Low-Poly FRP Character Studio
 
-`persona` ships with a zero-preset, zero-dependency **Freeform FRP Character Creator & Preview Studio** in [`studio/index.html`](studio/index.html). Everything updates automatically in real time as you sculpt your character from scratch:
+`persona` ships with a live, zero-preset **Three.js 3D Semi-Low-Poly FRP Character Studio** in [`studio/index.html`](studio/index.html). Every physical slider, hairstyle, eyewear frame, beard, hand prop, and `360°` color morphs the sculpted 3D character in real time inside a `5600K` studio booth with a live `0–200 cm` metric drafting wall:
 
-<img src="assets/studio-preview-en.png" alt="Persona Freeform FRP Character Forge & Full-Spectrum Color Studio (English Interface)" width="100%" />
+<img src="assets/studio-preview-en.png" alt="Persona 3D Semi-Low-Poly FRP Character Studio & Full-Spectrum Color Forge (English Interface)" width="100%" />
 
-### What You Can Customize & Preview Live (No Fixed Presets)
-- **Full 360° Spectrum Color Forge:** Interactive **2D Saturation-Brightness Canvas + 360° Rainbow Hue Slider + live HEX / HSL / RGB** across 6 independent character channels (**Skin Tone**, **Eye Iris**, **Hair Color**, **Outerwear**, **Inner Base**, **Accent / Shoes**). Painting any color immediately updates the live stature silhouette, close-up portrait, dermal/eye/hairline macros, and Panel `08` swatches.
-- **Live Scaled Stature, Portrait & Macros:** Adjust **Age (`18–85`)**, **Height (`145–205 cm`)**, **Shoulder Frame**, **Micro-Expression Asymmetry**, **Hair Style**, **Eyewear**, and **Facial Hair** to watch Panels `01`, `04`, `05`, `06`, `07`, and `08` transform automatically.
-- **Auto + Manual FRP Attribute Sliders:** Mix any **Jungian Primary × Shadow Bend (`15%–45%`)** or drag all **6 FRP Modifiers** (`MASK`, `LEAK`, `CRAFT`, `IRONY`, `WARM`, `PACE`) directly while watching the **Hexagonal Psyche Radar** recalculate live.
-- **Freeform Persona Traits, Obsession & `7/8` Iceberg Backstory:** Type and equip any custom camera-mask traits, core obsession, tactile prop, hidden `7/8` backstory, and 3-beat repetition anchor—or click **`🎲 Auto-Generate All`** to forge a complete procedural character on demand.
-- **Instant Auto-Generated Exports:** Every adjustment automatically rewrites the ready-to-copy `/persona new` command, **8-Panel `REFERENCE SHEET` Prompt**, and **FRP Markdown Dossier**.
+### What You Can Sculpt & Preview Live (No Fixed Presets)
+- **Interactive Three.js 3D Semi-Low-Poly Turntable:** Drag `360°`, scroll to zoom, or jump across **5 studio camera presets (`01 FRONT`, `45° HERO`, `02 SIDE`, `03 BACK`, `04 PORTRAIT`)** plus auto-spin (`⟳`). Watch **Frame Type (Masculine / Feminine / Neutral)**, **Age (`18–85`)**, **Metric Height (`145–205 cm` with 3D crimson crown laser)**, **Shoulder Width**, **Micro-Expression**, **5 Sculpted 3D Hairstyles**, **4 Eyewear Styles**, **4 Facial Hair Styles**, and **4 3D Hand Props** (*Rubik's Cube, Brass Caliper, Turkish Tea Glass, Field Notebook*) morph live.
+- **Full `360°` Color Spectrum + Photorealistic Macro Strip (`05–08`):** Interactive **2D Saturation-Brightness Canvas + `360°` Rainbow Hue Bar + live HEX / HSL / RGB** across 6 independent channels (**Skin Tone**, **Eye Iris**, **Hair Color**, **Outerwear**, **Inner Base**, **Accent / Boots**). Every color simultaneously updates the 3D PBR sculpture AND the photorealistic **100mm Skin, Eye Iris, Hairline & Woven Fabric Macros** below.
+- **Auto + Manual FRP Attribute Matrix & Character Radar:** Blend any **Jungian Primary × Secondary Archetype (`15%–45%`)** or drag all **6 FRP Modifiers** (`MASK`, `SHADOW`, `CRAFT`, `IRONY`, `WARM`, `PACE`) directly while watching the hexagonal **Character Radar** recalculate live.
+- **Freeform Persona Traits, Obsession & `7/8` Iceberg Backstory:** Type custom camera-mask traits, core obsession, tactile prop, hidden `7/8` backstory, and 3-beat repetition anchor—or click **`🎲 Auto-Generate All`** to forge a complete procedural 3D character on demand.
+- **1-Click Photorealistic AI 8-Panel Sheet + Instant Exports:** Every adjustment automatically rewrites the ready-to-copy `/persona new` command, **8-Panel `REFERENCE SHEET` Prompt**, and **FRP Markdown Dossier**—or click **`✨ Generate Real AI Sheet`** (BYOK Gemini AI Studio / OpenAI in your browser) to render the final photorealistic 8-panel reference sheet directly onto the board.
 
-👉 **[Launch Live Freeform FRP Character Studio (`canerapis.github.io`)](https://canerapis.github.io/Persona-Skill/studio/)**
+👉 **[Launch Live 3D FRP Character Studio (`canerapis.github.io`)](https://canerapis.github.io/Persona-Skill/studio/)**
 
 ```bash
 # Or open locally after cloning — zero build step required:
