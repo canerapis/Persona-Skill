@@ -1,13 +1,13 @@
 # Örnek Karakter Dosyası: Kuzey Karbonlu (`SUBJECT KK-31`)
 
-> **Uçtan Uca 5 Aşamalı Uygulama (Türkçe Sürüm)** — Ters Kişilik Anketi'nden Jung Gölge Bükmesine, `TR` Kültürel Kalibrasyona, 8 Panelli Teknik Stüdyo Referans Sayfasına (`SUBJECT KK-31`) ve Hemingway Buzdağı Metaforu (`1/8` görünen, `7/8` gizlenen) + Tekrar Kuralı ile yazılmış doğal kamera önü monoloğuna kadar tam `persona` çıktısı.
+> **Uçtan Uca 5 Aşamalı Uygulama (Türkçe Sürüm)** — Ters Kişilik Anketi'nden Jung Gölge çatışmasına, `TR` kültürel kalibrasyona, 8 Panelli Teknik Stüdyo Referans Tablosuna (`SUBJECT KK-31`) ve Hemingway Buzdağı (`1/8` görünen, `7/8` görünmeyen) + Tekrar Kuralı ile yazılmış doğal kamera önü monoloğuna kadar tam `persona` çıktısı.
 
 | Alan | Tanım |
 |---|---|
 | **Karakter Adı ve Kodu** | **Kuzey Karbonlu** · `SUBJECT KK-31` |
 | **Yaş, Boy ve Çevre** | 31 · `174 cm` · Gömülü Sistem Mühendisi ve Bağımsız Donanım Üreticisi · Moda, Kadıköy |
-| **Arketip ve Bükme** | **`Yaratıcı` (%65) × `Soytarı` (%35)** · *Gölge:* **Sabırsız Pürist** |
-| **Temel Çelişki** | Beyni ağzından %30 hızlı çalışan düşük seviye sistem çözücüsü; kamera karşısında ellerini oyalamak için sürekli Rubik küpüyle oynar ve övgüyü çarpık öz-ironik gülüşüyle savuşturur; ancak girişimcilerin 40 satırlık basit kodları "yapay zeka devrimi" diye pazarladığını gördüğü an bıçak gibi keskinleşir. |
+| **Arketip ve Karışım** | **`Yaratıcı` (%65) × `Soytarı` (%35)** · *Gölge:* **Sabırsız Pürist** |
+| **Temel Çelişki** | Beyni ağzından %30 hızlı çalışan düşük seviye sistem çözücüsü; kamera karşısında ellerini oyalamak için sürekli Rubik küpüyle oynar ve övgüyü kendini tiye alan çarpık gülüşüyle savuşturur; ancak girişimcilerin 40 satırlık basit kodları "yapay zeka devrimi" diye pazarladığını gördüğü an bıçak gibi keskinleşir. |
 
 ![Kuzey Karbonlu — 8 Panelli Teknik Stüdyo Referans Tablosu (SUBJECT KK-31)](../../assets/tablo-kuzey-karbonlu.png)
 
@@ -15,11 +15,11 @@
 
 ## 1. Aşama: Ters Kişilik Anketi Profili
 
-*Mod: Kısıt Öncelikli Kullanıcı Özeti + Ters Sürtünme Çıkarımı*
+*Mod: Kısıt Öncelikli Kullanıcı Özeti + Ters Soru Çıkarımı*
 
 | Ters Anket Sorusu | Psikolojik ve Bedensel Çıkarım |
 |---|---|
-| **S1. Mesleki Tahammülsüzlük Tetikleyicisi** | Temel bir röle anahtarına aylık bulut abonelik kirası kesip kutusunun üstüne *"Derin Öğrenme Tabanlı Otonom Yapay Zeka"* basılması. |
+| **S1. Sabrını Taşıran Mesleki Detay** | Temel bir röle anahtarına aylık bulut abonelik kirası kesip kutusunun üstüne *"Derin Öğrenme Tabanlı Otonom Yapay Zeka"* basılması. |
 | **S2. Kamera Açıldığında Savunma Kalkanı (Maske)** | Sağ elinde karıştırılmış 3×3 Rubik küpü tutarak (`Panel 01–03`) parmaklarına iş verir; kayıt başladığında *"beni çok da ciddiye almayın"* diyen çarpık, sol yanak gamzeli gülüşünü (`Panel 04`) takınır. |
 | **S3. Kelime Ararken Duraksama Alışkanlığı** | Şeffaf asetat gözlüğünün arkasından iki kez göz kırpar, bakışını sol-yukarı tavan köşesine kaçırır, Rubik küpünü çeyrek tur çevirir ve resmi başlayan cümleyi yarıda keser: *"Yani mimari olarak—yok ya ne mimarisi, dur kafan karışmasın:"* |
 | **S4. Sevimli Olmayan Kör Noktası** | Kadife gömleğinin cebinde *"devre şeması çizerken lazım oluyor"* diye mavi-kırmızı-yeşil üç kalem taşır ama bütün hesaplarını buruşuk yemek fişlerinin arkasına yazar. |
@@ -32,9 +32,9 @@
 ## 2. Aşama: Jung Üçlü Çatışma Matrisi ve Arketip Bükmesi
 
 - **Ana Arketip (%65): `Yaratıcı`** — Donanım ve kodun en alt katmanda dürüst, sağlam ve gösterişsiz çalışmasına odaklı.
-- **İkincil Bükme (%35): `Soytarı (Öz-İronik Dağıtıcı)`** — Kendi teknik otoritesi ukalalığa dönüşmesin diye cümlesini kendi şakasıyla bozar; sabah 3'te yaptığı hataları komedi malzemesi yapar.
+- **İkincil Bükme (%35): `Soytarı (Kendini Tiye Alan)`** — Kendi teknik otoritesi ukalalığa dönüşmesin diye cümlesini kendi şakasıyla bozar; sabah 3'te yaptığı hataları komedi malzemesi yapar.
 - **Persona (`Panel 04` Kamera Maskesi):** *Yaklaşılabilir, meraklı bakışlı, hafif mahcup atölye komşusu.* Şeffaf çerçeve ardında canlı gözler ve asimetrik gamzeli gülüş.
-- **Gölge (5. Aşamada Sızan Katman):** *Sabırsız Pürist ve Huzursuz Aşırı-Düşünen.* Şişirme pazarlama yalanıyla karşılaştığı saniye gülüşü 0.6 saniyeliğine tamamen silinir, küpün üst katmanını sertçe çevirir ve kısa, keskin atölye Türkçesine düşer.
+- **Gölge ve Kırılma Noktası:** *Sabırsız Pürist ve Huzursuz Aşırı-Düşünen.* Şişirme pazarlama yalanıyla karşılaştığı saniye gülüşü 0.6 saniyeliğine tamamen silinir, küpün üst katmanını sertçe çevirir ve kısa, keskin atölye Türkçesine düşer.
 
 ---
 
@@ -68,9 +68,9 @@ LOWER ROW: "05. SKIN TEXTURE" (100mm macro of left cheek pores, deep dimple fold
 
 | Hikayeleştirme Katmanı | Uygulama (`SUBJECT KK-31`) |
 |---|---|
-| **Suyun Altındaki `7/8` *(Gizlenen — Asla Söylenmez)*** | *Mühendislik onuru yüzünden yüksek maaşlı şişirme abonelik yazılımlarında çalışmayı reddetti; şirketlerin basit bir röle kodu için insanlardan her ay kira kesmesini ahlaki bir saygısızlık saydığı için sabaha karşı 5'e kadar uyumayıp herkese ücretsiz açık kaynak yama yazdı.* |
-| **Suyun Üstündeki `1/8` *(Kameraya Yansıyan)*** | *Karton kutudaki iddialı cümle, Rubik küpünün tek tık sesi, somut bir satır sayısı (**`kırk satır`**) ve sabah 5'te GitHub'a bırakılan "biraz çirkin" 12 satırlık yama.* |
-| **Kelime Çapası ve 3 Adımlı Tekrar Kuralı** | **Çapa Kelime:** **`"kırk satır"`**<br/>• **1. Adım (Ekim):** Kutunun içinden çıkanı yalın biçimde koyar: *"bildiğin tek dosya, **kırk satır** `if-else`."*<br/>• **2. Adım (Sürtünme):** Eş anlamlıya kaçmadan aynı kelimeyi üst üste vurur: *"Koca kutunun içinde toplam **kırk satır** bak... Ve o **kırk satır** çalışsın diye her ay dokuz dolar kira kesiyorlar."*<br/>• **3. Adım (Dönüşümlü Yankı):** Sayıyı ters yüz ederek sessiz bir zanaat zaferiyle bitirir: *"Sabah beş gibi lokal yamasını attım GitHub'a—**on iki satır** falan tuttu, internetsiz çalışıyor."* |
+| **Buzdağının Görünmeyen `7/8`'i *(Asla Söylenmez)*** | *Mühendislik onuru yüzünden yüksek maaşlı şişirme abonelik yazılımlarında çalışmayı reddetti; şirketlerin basit bir röle kodu için insanlardan her ay kira kesmesini ahlaki bir saygısızlık saydığı için sabaha karşı 5'e kadar uyumayıp herkese ücretsiz açık kaynak yama yazdı.* |
+| **Buzdağının Görünen `1/8`'i *(Kameraya Yansıyan)*** | *Karton kutudaki iddialı cümle, Rubik küpünün tek tık sesi, somut bir satır sayısı (**`kırk satır`**) ve sabah 5'te GitHub'a bırakılan "biraz çirkin" 12 satırlık yama.* |
+| **Odak Kelime ve 3 Adımlı Tekrar Kuralı** | **Odak Kelime:** **`"kırk satır"`**<br/>• **1. Adım (Yerleştirme):** Kutunun içinden çıkanı yalın biçimde koyar: *"bildiğin tek dosya, **kırk satır** `if-else`."*<br/>• **2. Adım (Gerilim):** Eş anlamlıya kaçmadan aynı kelimeyi üst üste vurur: *"Koca kutunun içinde toplam **kırk satır** bak... Ve o **kırk satır** çalışsın diye her ay dokuz dolar kira kesiyorlar."*<br/>• **3. Adım (Ters Köşe Final):** Sayıyı ters yüz ederek sessiz bir zanaat zaferiyle bitirir: *"Sabah beş gibi lokal yamasını attım GitHub'a—**on iki satır** falan tuttu, internetsiz çalışıyor."* |
 
 ### 2. Karşılaştırma: Robotik Yapay Zeka Metni vs. `persona` Çıktısı
 
@@ -88,19 +88,19 @@ LOWER ROW: "05. SKIN TEXTURE" (100mm macro of left cheek pores, deep dimple fold
 [Şeffaf gözlüğün arkasından iki kez göz kırpar, başını 3 derece yana eğer]
 İnsan okuyunca sanıyor ki koridorda küçük bir CERN çarpıştırıcısı çalışıyor falan."
 
-[00:07 - 00:17]  <-- 1. ADIM (ÇAPA KELİMENİN EKİMİ: "kırk satır")
+[00:07 - 00:17]  <-- 1. ADIM (YERLEŞTİRME — ODAK KELİME: "kırk satır")
 [Bakışını sol-yukarı kaçırır; sağ başparmağı küpün üst katmanını tek tık çevirir—gülüşü silinip Yaratıcı ciddiyetine döner]
 (Resmi başlangıcı yarıda kesip kendi cümlesini düzeltir)
 "Dün gece uyku tutmadı, söktüm yazılımını... Yani mimari olarak—yok ya ne mimarisi, dur kafan karışmasın:
 bildiğin tek dosya, kırk satır `if-else` yazmışlar. Yirmi birin altındaysa yak, üstündeyse kapat."
 
-[00:17 - 00:25]  <-- 2. ADIM (SÜRTÜNME VE EŞ ANLAMLISIZ TEKRAR)
+[00:17 - 00:25]  <-- 2. ADIM (GERİLİM VE EŞ ANLAMLISIZ TEKRAR)
 [0.5 saniye susar, burnundan kısa yarım bir gülüş nefes verir; sol yanak gamzesi tekrar belirir]
-("kırk satır" çapasını değiştirmeden iki kez daha vurur)
+("kırk satır" odak kelimesini değiştirmeden iki kez daha vurur)
 "Koca kutunun içinde toplam kırk satır bak...
 Ve o kırk satır çalışsın diye her ay dokuz dolar bulut aboneliği kesiyorlar. İnternet gidince ev donuyor."
 
-[00:25 - 00:32]  <-- 3. ADIM (DÖNÜŞÜMLÜ YANKI + 7/8 BUZDAĞI EKSİLTMESİ)
+[00:25 - 00:32]  <-- 3. ADIM (TERS KÖŞE FİNAL + 7/8 BUZDAĞI EKSİLTMESİ)
 [Bakışı tekrar masadaki devre kartına iner, küpü avucuna hafifçe bir kez vurur]
 (Hiçbir kahramanlık taslamadan, abone olun çağrısı yapmadan doğal kapanış)
 "Neyse, sabah beş gibi lokal yamasını attım GitHub'a—on iki satır falan tuttu, biraz çirkin oldu ama internetsiz çalışıyor. Bakarsınız."

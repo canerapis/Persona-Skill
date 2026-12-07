@@ -9,7 +9,7 @@
 # `persona`
 
 **Yapay Zeka Video Karakterlerini İnsancıllaştırma ve Altın Standart Hikayeleştirme Agent Skill'i**  
-*Ters Kişilik Anketi · 12 Jung Arketipi + Gölge Bükmesi · FRP Karakter Önizleme Paneli · 8 Panelli Teknik Stüdyo Referans Tablosu · Hemingway Buzdağı (`1/8` vs `7/8`) ve Tekrar Kuralı Hikayeleştirmesi*
+*Ters Kişilik Anketi · 12 Jung Arketipi + Gölge Çatışması · Özgür FRP Karakter Atölyesi · 8 Panelli Teknik Stüdyo Referans Tablosu · Hemingway Buzdağı (`1/8` / `7/8`) ve Tekrar Kuralı Hikayeleştirmesi*
 
 [![Agent Skill](https://img.shields.io/badge/Agent_Skill-SKILL.md-111827?style=flat-square&logo=markdown)](SKILL.md)
 [![FRP Önizleme Paneli](https://img.shields.io/badge/Etkileşimli_Arayüz-FRP_Karakter_Paneli-d97706?style=flat-square)](#-özgür-frp-karakter-atölyesi-ve-önizleme-paneli)
@@ -17,23 +17,23 @@
 [![Bölgesel Modüller](https://img.shields.io/badge/Modüller-TR_(Derin)_%7C_US_%7C_UK_%7C_CN-059669?style=flat-square)](references/regional-modules.md)
 [![Lisans: MIT](https://img.shields.io/badge/Lisans-MIT-4b5563?style=flat-square)](LICENSE)
 
-[**Neden Persona?**](#-neden-bu-skill-var-yardımsever-asistan-sızıntısını-bitirmek) · [**FRP Karakter Paneli**](#-özgür-frp-karakter-atölyesi-ve-önizleme-paneli) · [**5 Aşamalı İş Akışı**](#️-5-aşamalı-insancıllaştırma-hattı) · [**Buzdağı ve Tekrar Kuralı**](#-altın-standart-hikayeleştirme-hemingway-buzdağı-ve-tekrar-kuralı) · [**8 Panelli Teknik Şema**](#-8-panelli-teknik-stüdyo-referans-tablosu-standardı) · [**4 Karakter Vitrini**](#-karakter-tabloları-ve-diyalog-vitrini) · [**Pratik Komutlar**](#-pratik-türkçe-komutlar-ve-örnek-akış) · [**Kurulum**](#-kurulum)
+[**Neden Persona?**](#-neden-bu-skill-var-yapay-asistan-tonunu-bitirmek) · [**FRP Karakter Paneli**](#-özgür-frp-karakter-atölyesi-ve-önizleme-paneli) · [**5 Aşamalı İş Akışı**](#️-5-aşamalı-insancıllaştırma-hattı) · [**Buzdağı ve Tekrar Kuralı**](#-altın-standart-hikayeleştirme-hemingway-buzdağı-ve-tekrar-kuralı) · [**8 Panelli Teknik Şema**](#-8-panelli-teknik-stüdyo-referans-tablosu-standardı) · [**4 Karakter Vitrini**](#-karakter-tabloları-ve-diyalog-vitrini) · [**Pratik Komutlar**](#-pratik-türkçe-komutlar-ve-örnek-akış) · [**Kurulum**](#-kurulum)
 
 </div>
 
 ---
 
-## 🧠 Neden Bu Skill Var? *"Yardımsever Asistan Sızıntısını"* Bitirmek
+## 🧠 Neden Bu Skill Var? *"Yapay Asistan Tonunu"* Bitirmek
 
 Günümüz yapay zeka video modelleri (**Veo 3, Sora, Kling, Runway Gen-4, Wan, HeyGen**) tek tek kirpikleri bile çizebiliyor; ancak üretilen karakterlerin %95'i konuşmaya başladığı ilk üç saniyede yapaylığını ele veriyor.
 
-Sorun görüntü çözünürlüğü değil; **Yardımsever Asistan Sızıntısı**, **Dublaj Türkçesi**, **Açıklama Yığını (Alt Metinsizlik)** ve **Planlar Arası Görsel Kimlik Kaymasıdır**:
+Sorun görüntü çözünürlüğü değil; **Yardımsever Asistan Dili**, **Dublaj Türkçesi**, **Her Şeyi Açıkça Anlatan Sığ Metinler** ve **Planlar Arası Görsel Kimlik Kaymasıdır**:
 
 | Standart Yapay Zeka Promptlarının Ürettiği ❌ | `persona` Sisteminin İnşa Ettiği ✅ |
 |---|---|
-| **Açıklama Yığını (%0 Alt Metin):** Karakter tüm geçmişini, duygusunu ve ana fikri kendi ağzıyla anlatır (*"15 yıllık bir mühendis olarak bu durum beni çok üzüyor..."*). | **Hemingway Buzdağı (`1/8` Görünen · `7/8` Gizlenen):** Ajan `7/8`'lik yarayı ve alt hikayeyi arka planda kilitler, karakterin bunu açıkça söylemesini *yasaklar*; duygu `1/8`'lik somut nesneye, sayıya ve yarım saniyelik suskunluğa yüklenir. |
-| **Yapay Eş Anlamlı Tekrarı ve Dublaj Dili:** *"Günün sonunda harika bir deneyim sunuyor"* gibi çeviri kokan cümleler ve sözlükten eş anlamlı kelime değiştirme (*"basit → sade → yalın"*). | **Tekrar Kuralı Altın Standardı ve Derin `TR` Modülü:** Eş anlamlıya kaçmadan **tek bir somut çapa kelimeyi** **3 Adımlı Kurgu (`Ekim → Sürtünme → Dönüşümlü Yankı`)** ile vurur; devrik ve zamirsiz gerçek konuşma ritmi kurar. |
-| **Düz Sıfat Listeleri:** *"Zeki, samimi, 30 yaşında mühendis"* promptu iç çatışmasız stok reklam gülüşü üretir. | **Ters Kişilik Anketi + Jung Gölgesi:** Mesleki takıntılardan, kamera açılınca kuşanılan **Persona Maskesinden** ve sabrı taştığında sızan **Gölge (Shadow)** çatışmasından geriye doğru inşa edilir. |
+| **Aşırı Açıklamacı Dil (%0 Alt Metin):** Karakter tüm geçmişini, duygusunu ve ana fikri kendi ağzıyla anlatır (*"15 yıllık bir mühendis olarak bu durum beni çok üzüyor..."*). | **Hemingway Buzdağı (`1/8` Görünen · `7/8` Gizlenen):** Ajan `7/8`'lik yarayı ve alt hikayeyi arka planda tutar, karakterin bunu açıkça söylemesini *yasaklar*; duygu `1/8`'lik somut nesneye, tek bir sayıya ve yarım saniyelik suskunluğa yüklenir. |
+| **Eş Anlamlı Kelime Değiştirme ve Dublaj Dili:** *"Günün sonunda harika bir deneyim sunuyor"* gibi çeviri kokan cümleler ve sözlükten eş anlamlı kelime çevirme (*"basit → sade → yalın"*). | **Tekrar Kuralı Altın Standardı ve Derin `TR` Modülü:** Eş anlamlıya kaçmadan **tek bir somut odak kelimeyi** **3 Adımlı Kurgu (`Yerleştirme → Gerilim → Ters Köşe Final`)** ile vurur; devrik ve zamirsiz gerçek konuşma ritmi kurar. |
+| **Düz Sıfat Listeleri:** *"Zeki, samimi, 30 yaşında mühendis"* promptu iç çatışmasız stok reklam gülüşü üretir. | **Ters Kişilik Anketi + Jung Gölgesi:** Mesleki takıntılardan, kamera açılınca takılan **Persona Maskesinden** ve sabrı taştığında açığa çıkan **Gölge** çatışmasından geriye doğru inşa edilir. |
 | **Tek Portreden Video Kayması:** Dramatik renkli ışıklar ve eksik boy/makro verisi yüzünden plan değiştiğinde karakterin boyu, gözenekleri, göz rengi ve ayakkabısı bozulur. | **8 Panelli Teknik Stüdyo Referans Tablosu:** Sol kenarda `0–200 cm` metrik boy cetveli, 3 açı tam boy, 85mm yakın portre, 100mm makro cilt/göz/saç çizgisi ve 4'lü materyal renk kartelası. |
 
 ---
@@ -45,10 +45,10 @@ Sorun görüntü çözünürlüğü değil; **Yardımsever Asistan Sızıntısı
 <img src="assets/studio-preview-tr.png" alt="Persona Özgür FRP Karakter Atölyesi ve Tam Skala Renk Seçici (Türkçe Arayüz)" width="100%" />
 
 ### Hazır Şablon Olmadan Neler Özelleştirilebilir?
-- **Tam 360° Renk Skalası Seçicisi:** Etkileşimli **2B Doygunluk-Parlaklık Tuvali + 360° Gökkuşağı Ton Çubuğu + canlı HEX / HSL / RGB** ile 6 bağımsız kanalda (**Ten Rengi**, **Göz İrisi**, **Saç Rengi**, **Dış Kıyafet**, **İç Katman**, **Aksesuar / Ayakkabı**) sınırsız renk seçin. Seçtiğiniz her ton anında tam boy silüete, canlı yakın portreye, makro cilt/göz/saç panellerine ve `08. Renk Paletine` işlenir.
-- **Canlı Boy Ölçeği, Portre ve Makrolar:** **Yaş (`18–85`)**, **Boy (`145–205 cm`)**, **Omuz Yapısı**, **Mikro-İfade Asimetrisi**, **Saç Kesimi**, **Gözlük** ve **Sakal** ayarlarını değiştirdikçe tüm `01–08` önizleme panelleri otomatik güncellenir.
-- **Otomatik + Manuel FRP Nitelik Çubukları:** İstediğiniz **Jung Sınıfı × Gölge Bükmesi (`%15–%45`)** oranını kurun veya **6 FRP Niteliğini** (`MASKE`, `SIZINTI`, `ZANAAT`, `İRONİ`, `ŞEFKAT`, `TEMPO`) doğrudan elle sürükleyip **Altıgen Psişik Radarı** anlık izleyin.
-- **Özgür Persona Özellikleri, Takıntı ve `7/8` Alt Hikaye:** İstediğiniz özel persona maskesi etiketini yazıp ekleyin, takıntı tetikleyicisini, el objesini, gizli `7/8` alt hikayeyi ve tekrar çapa kelimesini tanımlayın—veya tek tıkla **`🎲 Her Şeyi Otomatik Üret`** ile sıfırdan özgün bir karakter oluşturun.
+- **Tam 360° Renk Skalası Seçicisi:** Etkileşimli **2B Doygunluk–Parlaklık Tuvali + 360° Gökkuşağı Ton Çubuğu + canlı HEX / HSL / RGB** ile 6 bağımsız alanda (**Ten Rengi**, **Göz İrisi**, **Saç Rengi**, **Dış Kıyafet**, **İç Katman**, **Aksesuar / Ayakkabı**) sınırsız renk seçin. Seçtiğiniz her ton anında tam boy silüete, canlı yakın portreye, makro cilt/göz/saç panellerine ve `08. Renk Paletine` yansır.
+- **Canlı Boy Ölçeği, Portre ve Makrolar:** **Yaş (`18–85`)**, **Boy (`145–205 cm`)**, **Omuz Yapısı**, **Mimik Tonu**, **Saç Kesimi**, **Gözlük** ve **Sakal** ayarlarını değiştirdikçe tüm `01–08` önizleme panelleri otomatik güncellenir.
+- **Otomatik + Manuel FRP Karakter Özellikleri:** İstediğiniz **Jung Arketipi × İkincil Arketip (`%15–%45`)** oranını kurun veya **6 FRP Özelliğini** (`MASKE`, `GÖLGE`, `ZANAAT`, `İRONİ`, `ŞEFKAT`, `TEMPO`) doğrudan elle sürükleyip **Altıgen Karakter Radarını** anlık izleyin.
+- **Özgür Persona Özellikleri, Takıntı ve `7/8` Alt Hikaye:** İstediğiniz özel persona maskesi özelliğini yazıp ekleyin, takıntıyı, el objesini, görünmeyen `7/8` alt hikayeyi ve tekrar kuralı odak kelimesini tanımlayın—veya tek tıkla **`🎲 Her Şeyi Otomatik Üret`** ile sıfırdan özgün bir karakter oluşturun.
 - **Anında Otomatik Çıktı Üretimi:** Yaptığınız her değişiklik **`/persona oluştur` komutunu**, **8 Panelli Teknik Stüdyo Promptunu** ve **FRP Karakter Dosyasını** eşzamanlı günceller.
 
 👉 **[Canlı Özgür FRP Karakter Atölyesini Aç (`canerapis.github.io`)](https://canerapis.github.io/Persona-Skill/studio/?lang=tr)**
@@ -64,19 +64,19 @@ open "studio/index.html?lang=tr"
 
 ```mermaid
 flowchart LR
-    S1["1. Aşama<br/>Ters Kişilik Anketi<br/>(Takıntılar ve Kamera Kalkanı)"] --> S2["2. Aşama<br/>12 Jung Arketipi<br/>(Maske vs. Gölge + FRP Nitelikleri)"]
+    S1["1. Aşama<br/>Ters Kişilik Anketi<br/>(Takıntılar ve Kamera Kalkanı)"] --> S2["2. Aşama<br/>12 Jung Arketipi<br/>(Maske vs. Gölge + FRP Özellikleri)"]
     S2 --> S3["3. Aşama<br/>Kültürel Kalibrasyon<br/>(Derin TR / US / UK / CN)"]
     S3 --> S4["4. Aşama<br/>8 Panelli Stüdyo Tablosu<br/>(cm Cetveli · Tam Boy · Makrolar)"]
-    S4 --> S5["5. Aşama<br/>Buzdağı ve Tekrar Hikayesi<br/>(1/8 Alt Metin ve 3 Adımlı Yankı)"]
+    S4 --> S5["5. Aşama<br/>Buzdağı ve Tekrar Hikayesi<br/>(1/8 Alt Metin ve Ters Köşe Final)"]
 ```
 
 | Aşama | Referans Modülü | İnşa Ettiği Katman |
 |---|---|---|
-| **1. Aşama** | [`reverse-questionnaire.md`](references/reverse-questionnaire.md) | **Ters Kişilik Anketi:** Klasik kişilik testlerindeki idealize sıfatlar yerine 7 sürtünme sorusuyla mesleki tahammülsüzlükleri, kayıt ışığı savunmasını, `0.8` saniyelik duraksama alışkanlığını ve kör noktaları çıkarır. |
-| **2. Aşama** | [`jungian-archetypes.md`](references/jungian-archetypes.md) | **12 Jung Arketipi + Gölge + Özel Bükme:** **Persona (Kamera Maskesi)** ile **Gölge (İstemsiz Sızıntı)** çatışmasını kurar; ana arketipi `%15–%35` ikincil arketiple büker ve tam **Sızıntı Tetikleyicisini** tanımlar. |
+| **1. Aşama** | [`reverse-questionnaire.md`](references/reverse-questionnaire.md) | **Ters Kişilik Anketi:** Klasik kişilik testlerindeki idealize sıfatlar yerine 7 ters soruyla karakterin sabrını taşıran takıntıları, kayıt ışığı savunmasını, `0.8` saniyelik duraksama alışkanlığını ve kör noktalarını çıkarır. |
+| **2. Aşama** | [`jungian-archetypes.md`](references/jungian-archetypes.md) | **12 Jung Arketipi + Gölge + Özel Bükme:** **Persona (Kamera Maskesi)** ile **Gölge (Bastırılmış Tepki)** çatışmasını kurar; ana arketipi kullanıcının isteğine göre `%15–%35` ikincil arketiple büker ve kesin **Kırılma Noktasını** tanımlar. |
 | **3. Aşama** | [`regional-modules.md`](references/regional-modules.md) | **Kültürel ve Bedensel Kalibrasyon:** Derinleştirilmiş **`TR`** modülü ile dublaj kalıplarını yasaklar; zamir düşürmeyi, devrik cümleleri, bakış kaçırma yönlerini ve mikro-jestleri sabitler. |
 | **4. Aşama** | [`character-sheet-template.md`](references/character-sheet-template.md) | **8 Panelli Teknik Stüdyo Referans Tablosu:** `REFERENCE SHEET: SUBJECT {KOD}-{YAŞ}` mimarisinde metrik `cm` boy cetveli, 3 açı tam boy, yakın ön portre, makro cilt/göz/saç çizgisi ve 4'lü materyal paleti üretir. |
-| **5. Aşama** | [`storytelling-gold-standard.md`](references/storytelling-gold-standard.md) | **Hemingway Buzdağı ve Tekrar Kuralı Hikayeleştirmesi:** `7/8` gizlenen alt hikayeyi `1/8` söylenen yüzeyden ayırır, yalın **Çapa Kelimeyi** 3 adımlı dönüşümlü tekrarla işler ve zaman kodlu video senaryosu yazar. |
+| **5. Aşama** | [`storytelling-gold-standard.md`](references/storytelling-gold-standard.md) | **Hemingway Buzdağı ve Tekrar Kuralı Hikayeleştirmesi:** `7/8` görünmeyen alt hikayeyi `1/8` söylenen kısımdan ayırır, yalın **Odak Kelimeyi** 3 adımlı tekrarla işler ve zaman kodlu video senaryosu yazar. |
 
 ---
 
@@ -86,21 +86,21 @@ Görsel olarak kusursuz bir karakter bile kendi duygusunu açıkça anlatmaya ba
 
 ```text
                      ▲
-                    / \        GÖRÜNEN 1/8 (KAMERADA SÖYLENEN VE OYNANAN)
+                    / \        BUZDAĞININ GÖRÜNEN 1/8'İ (KAMERADA SÖYLENEN VE OYNANAN)
                    /   \       • Somut nesneler, net sayılar, eldeki fiziksel obje
-                  / 1/8 \      • 0.5 sn göz kaçırma, yarıda kesilen cümle, kuru itidal
-~~~~~~~~~~~~~~~~~/~~~~~~~\~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ SU ÇİZGİSİ
+                  / 1/8 \      • 0.5 sn göz kaçırma, yarıda kesilen cümle, ölçülü alay
+~~~~~~~~~~~~~~~~~/~~~~~~~\~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
                 /         \
-               /           \   GİZLENEN 7/8 (AJAN BİLİR — DİYALOGDA ASLA SÖYLENMEZ)
-              /     7/8     \  • Geçmişteki yara, gurur, yas veya ahlaki tez
-             /   SUYUN ALTI  \ • O objeyi neden sakladığı; itiraf edemediği korkusu
+               /           \   BUZDAĞININ GÖRÜNMEYEN 7/8'İ (DİYALOGDA ASLA SÖYLENMEZ)
+              /     7/8     \  • Geçmişteki yara, gurur, yas veya asıl dert
+             /   GİZLİ KISIM \ • O objeyi neden sakladığı; itiraf edemediği korkusu
             /_________________\• Adı hiç anılmadan her duraksamaya ağırlık verir
 ```
 
-1. **4 Eksiltme Bıçağı (`1/8` vs. `7/8`):** Karakterin ağzından *"çok üzüldüm / tutkuluyum"* gibi adlandırılmış duygular, *"20 yıllık tecrübemle"* gibi özgeçmiş cümleleri ve sonda ders veren özet cümleleri kesilir; duygu karakterin elindeki nesneyle kurduğu temasa aktarılır.
-2. **Tekrar Kuralı Altın Standardı (*Kelime Çapası + 3 Adımlı Dönüşümlü Tekrar*):** Yapay zekanın eş anlamlı kelimelerle yaptığı sahte tekrar (*"ezberlemiş → çalışmış → hazırlanmış"*) yasaklanır. Tek bir yalın **çapa kelime** seçilir ve **1. Ekim → 2. Sürtünme → 3. Dönüşümlü Yankı** kurgusuyla son adımda anlamı ters yüz edilerek vurulur:
+1. **4 Temel Eksiltme Kuralı (`1/8` / `7/8`):** Karakterin ağzından *"çok üzüldüm / tutkuluyum"* gibi doğrudan duygu adları, *"20 yıllık tecrübemle"* gibi özgeçmiş cümleleri ve sonda ders veren özet cümleleri kesilir; duygu karakterin elindeki nesneyle kurduğu temasa aktarılır.
+2. **Tekrar Kuralı Altın Standardı (*Odak Kelime + 3 Adımlı Kurgu*):** Yapay zekanın eş anlamlı kelimelerle yaptığı sahte çeşitlilik (*"ezberlemiş → çalışmış → hazırlanmış"*) yasaklanır. Tek bir yalın **odak kelime** seçilir ve **1. Yerleştirme → 2. Gerilim → 3. Ters Köşe Final** kurgusuyla son adımda anlamı ters yüz edilerek vurulur:
 
-| ❌ Standart Yapay Zeka Hikayesi (*Açıklama Yığını + Eş Anlamlılar*) | ✅ `persona` Buzdağı + Tekrar Kuralı Hikayesi (*`SUBJECT OO-57`*) |
+| ❌ Standart Yapay Zeka Hikayesi (*Aşırı Açıklama + Eş Anlamlılar*) | ✅ `persona` Buzdağı + Tekrar Kuralı Hikayesi (*`SUBJECT OO-57`*) |
 |---|---|
 | *"Dün seçmelere genç bir oyuncu geldi. Otuz yıllık dramaturg tecrübemle aşırı hazırlığının arkasında büyük bir kaygı sakladığını hemen anladım. Performansı çok mekanik, katı ve fazla çalışılmıştı. Sonunda rahatlayıp kırılganlığını gösterdiğinde gerçek sanatın kusurlarda saklı olduğunu bir kez daha hatırladım."* | *"Dün yirmi iki yaşında bir çocuk geldi seçmeye... Kapıdan girişini **ezberlemiş**. Sandalyeye oturuşunu **ezberlemiş**, gülüşünün hangi hecede biteceğini bile **ezberlemiş** çocuk. `[kırmızı gözlüğünün arkasından yarım saniye susar, gümüş yüzüğünü çevirir]` Dedim ki, 'Dur—baştan alma. Cebindeki ne o buruşuk?' Büfeden aldığı peçeteyi silgi gibi sıkmış avucunda, parmakları bembeyaz... `[sesi yarım ton yumuşar]` İşte o peçeteyi masaya koyarken söylediği ilk cümle var ya—onu **ezberlememiş** bak. Orada başladı oyun."* |
 
@@ -114,9 +114,9 @@ Görsel olarak kusursuz bir karakter bile kendi duygusunu açıkça anlatmaya ba
 +------+--------------------+--------------------+--------------------+-----------------------------+
 |200cm | 01. FULL-BODY      | 02. FULL-BODY      | 03. FULL-BODY      | 04. FRONTAL CLOSE-UP        |
 |  ..  | FRONT VIEW         | RIGHT SIDE PROFILE | BACK VIEW          | PORTRAIT                    |
-|174cm | Metrik cm cetveline| Tam 90° sağ profil:| Tam boy arka duruş,| Persona × Bükme mikro-      |
-|  ..  | hizalı tam boy ön  | duruş, kumaş dökümü| saç arkası, omuz   | ifadesini taşıyan çift      |
-|  ..  | görünüm + obje     | ve ayakkabı tabanı | ve ceket kesimi    | genişlikte 85mm yakın portre|
+|174cm | Metrik cm cetveline| Tam 90° sağ profil:| Tam boy arka duruş,| Persona × Bükme mimiğini    |
+|  ..  | hizalı tam boy ön  | duruş, kumaş dökümü| saç arkası, omuz   | taşıyan çift genişlikte     |
+|  ..  | görünüm + obje     | ve ayakkabı tabanı | ve ceket kesimi    | 85mm yakın portre           |
 | 0 cm |                    |                    |                    |                             |
 +------+--------------------+----+---------------+-------+------------+--------------+--------------+
 | 05. SKIN TEXTURE               | 06. EYE COLOR         | 07. HAIRCUT & HAIRLINE    | 08. COLOR    |
@@ -138,8 +138,8 @@ Yaşları **31 ile 68**, boyları **160 cm ile 193 cm** arasında değişen dör
 
 <img src="assets/tablo-kuzey-karbonlu.png" alt="REFERENCE SHEET: SUBJECT KK-31 — Kuzey Karbonlu" width="100%" />
 
-- **Gizlenen `7/8` Alt Hikaye *(Söylenmez)*:** Mühendislik onuru yüzünden yüksek maaşlı şişirme abonelik yazılımlarını reddetti; şirketlerin basit bir röle kodu için ailelerden aylık kira kesmesini saygısızlık saydığı için sabaha karşı 5'e kadar uyumayıp ücretsiz yama yazdı.
-- **Kameraya Yansıyan `1/8` Monolog (Çapa Kelime: `"kırk satır"`):**
+- **Görünmeyen `7/8` Alt Hikaye *(Söylenmez)*:** Mühendislik onuru yüzünden yüksek maaşlı şişirme abonelik yazılımlarını reddetti; şirketlerin basit bir röle kodu için ailelerden aylık kira kesmesini saygısızlık saydığı için sabaha karşı 5'e kadar uyumayıp ücretsiz yama yazdı.
+- **Kameraya Yansıyan `1/8` Monolog (Odak Kelime: `"kırk satır"`):**
   > *"Kutunun üstüne 'Derin Öğrenme Tabanlı Akıllı Termostat' basmışlar... `[şeffaf gözlüğün arkasından yukarı-sola bakar, Rubik küpünü bir tık çevirir]` Dün gece uyku tutmadı, söktüm yazılımını—bildiğin tek dosya, **kırk satır** `if-else` yazmışlar. Koca kutunun içinde toplam **kırk satır** bak. Ve o **kırk satır** çalışsın diye her ay dokuz dolar bulut kirası kesiyorlar. Sabah beş gibi lokal yamasını attım GitHub'a—**on iki satır** falan tuttu, biraz çirkin oldu ama internetsiz çalışıyor."*
 
 ---
@@ -149,8 +149,8 @@ Yaşları **31 ile 68**, boyları **160 cm ile 193 cm** arasında değişen dör
 
 <img src="assets/tablo-neriman-neonzade.png" alt="REFERENCE SHEET: SUBJECT NN-34 — Neriman Neonzade" width="100%" />
 
-- **Gizlenen `7/8` Alt Hikaye *(Söylenmez)*:** Yanıltıcı bir kampanyaya imza atmayı reddedip küresel ajanstan ayrıldı; zanaattaki korkaklığın kendisini ne kadar yaraladığını gizlemek için keskin bir mimari zırh kuşanır.
-- **Kameraya Yansıyan `1/8` Monolog (Çapa Kelime: `"güvenli"`):**
+- **Görünmeyen `7/8` Alt Hikaye *(Söylenmez)*:** Yanıltıcı bir kampanyaya imza atmayı reddedip küresel ajanstan ayrıldı; kötü işlerin kendisini ne kadar yaraladığını kimse görmesin diye sert ve mesafeli bir kabuk örer.
+- **Kameraya Yansıyan `1/8` Monolog (Odak Kelime: `"güvenli"`):**
   > *"Altı ay danışmanlık faturası, dört fokus grup... doksan yıllık armayı silmişler çünkü yönetim kurulu **güvenli** bir şey istemiş. `[yarım saniye susar, sol kaşı hafif kalkar]` Bej zemin—**güvenli**. Köşesiz küçük harf font—**güvenli**. Şimdi raftaki diğer kırk fason yulaf sütü kutusundan ayırt edemiyorsun hangisi kimdi. Çok pahalıya patlıyor bazen bu **güvenli** dedikleri şey."*
 
 ---
@@ -160,8 +160,8 @@ Yaşları **31 ile 68**, boyları **160 cm ile 193 cm** arasında değişen dör
 
 <img src="assets/tablo-hikmet-febiloglu.png" alt="REFERENCE SHEET: SUBJECT HF-68 — Hikmet Febiloğlu" width="100%" />
 
-- **Gizlenen `7/8` Alt Hikaye *(Söylenmez)*:** Artık kimsenin uğramadığı bir el yazması arşivini kırk yıl korudu; uydurma sosyal medya alıntılarının gerçek edebi hafızayı silmesinden sessizce korkuyor.
-- **Kameraya Yansıyan `1/8` Monolog (Çapa Kelime: `"yetim"`):**
+- **Görünmeyen `7/8` Alt Hikaye *(Söylenmez)*:** Artık kimsenin uğramadığı bir el yazması arşivini kırk yıl korudu; uydurma sosyal medya alıntılarının gerçek edebi hafızayı silmesinden sessizce korkuyor.
+- **Kameraya Yansıyan `1/8` Monolog (Odak Kelime: `"yetim"`):**
   > *"Geçen gün yine kırk bin kişi paylaşmış—güya o cümleyi Ahmet Hamdi yazmış... `[çenesini hafif eğip altın tel gözlüğünün üstünden bakar]` **Yetim** cümle o azizim; ne sayfa numarası var, ne baskı yılı. İnternette altına imza bulunamayan her **yetim** cümleyi dönüp dolaşıp rahmetli şairlerden birine evlatlık veriyorlar. `[cebindeki dolmakaleme parmak ucuyla dokunur]` Tanpınar sağ olsaydı bu **yetimi** kapıdan içeri almazdı, orası ayrı."*
 
 ---
@@ -171,8 +171,8 @@ Yaşları **31 ile 68**, boyları **160 cm ile 193 cm** arasında değişen dör
 
 <img src="assets/tablo-oya-opuslugil.png" alt="REFERENCE SHEET: SUBJECT OO-57 — Oya Opuslugil" width="100%" />
 
-- **Gizlenen `7/8` Alt Hikaye *(Söylenmez)*:** 22 yaşındayken korkusunu her nefesi ezberleyerek sakladığı günleri unutmadığı için, kamera önündeki sahte spiker sesini iki saniyede yakalayıp şefkatli bir dobralıkla bozar.
-- **Kameraya Yansıyan `1/8` Monolog (Çapa Kelime: `"ses"`):**
+- **Görünmeyen `7/8` Alt Hikaye *(Söylenmez)*:** 22 yaşındayken korkusunu her nefesi ezberleyerek sakladığı günleri unutmadığı için, kamera önündeki sahte spiker sesini iki saniyede yakalayıp şefkatli bir dobralıkla bozar.
+- **Kameraya Yansıyan `1/8` Monolog (Odak Kelime: `"ses"`):**
   > *"Kayıt ışığı yandığı saniye niye spiker gibi dikleşiyorsun mesela? `[başını hafif yana eğer, kırmızı gözlüğünün arkasından gülümser]` Kime satıyoruz o ütülü **sesi** şu an? Hiç nefesi kesilmeyen bir **sese** kimse inanmaz ki. Yorulmuşsun işte—bırak **sesin** biraz çatallansın, cümlenin fiilini unut ortada... karşıdaki de bir insanla konuştuğunu anlasın canım."*
 
 ---
@@ -184,12 +184,12 @@ Ajanınıza uzun açıklamalar yazmak yerine doğrudan aşağıdaki Türkçe kı
 | Türkçe Komut | Ne Zaman Kullanılır? | Ürettiği Çıktı |
 |---|---|---|
 | **`/persona oluştur <özet>`** | Tek satırdan uçtan uca karakter kurmak | **1'den 5. aşamaya tam dosya**, 8 panelli `REFERENCE SHEET` promptu ve Buzdağı + Tekrar Kuralı video monoloğu. |
-| **`/persona önizleme [karakter]`** | FRP arayüzünde yaş, boy ve özellik seçmek | Yaş, `cm` boy silüeti, 6 FRP niteliği, Persona maskesi, takıntı ve `7/8` alt hikaye seçilebilen **etkileşimli FRP Önizleme Panelini** açar. |
+| **`/persona önizleme [karakter]`** | FRP arayüzünde yaş, boy, renk ve özellik seçmek | Yaş, `cm` boy silüeti, tam 360° renk seçici, 6 FRP özelliği, Persona maskesi, takıntı ve `7/8` alt hikaye düzenlenebilen **Özgür FRP Panelini** açar. |
 | **`/persona anket [fikir]`** | Soru-cevapla adım adım karakter tasarlamak | Önce **4 Temel Ters Kişilik Sorusunu** sorar, yanıtlarınıza göre karakteri inşa eder. |
-| **`/persona hikaye <karakter> \| <konu>`** | 30–60 saniyelik çarpıcı kamera önü hikaye yazmak | **`7/8` Gizlenen vs `1/8` Görünen Buzdağı Haritası** + **3 Adımlı Tekrar Kuralı** + zaman kodlu çekim senaryosu. |
-| **`/persona insancıllaştır <metin>`** | Yapay / dublaj kokan hazır metni düzeltmek | `7/8` açıklama fazlalıklarını keser, dublaj kalıplarını temizler, çapa kelime tekrarı ekleyip **Önce / Sonra** tablosu sunar. |
+| **`/persona hikaye <karakter> \| <konu>`** | 30–60 saniyelik çarpıcı kamera önü hikaye yazmak | **`7/8` Gizli vs `1/8` Görünen Buzdağı Haritası** + **3 Adımlı Tekrar Kuralı** + zaman kodlu çekim senaryosu. |
+| **`/persona insancıllaştır <metin>`** | Yapay / dublaj kokan hazır metni düzeltmek | Aşırı açıklamaları keser, dublaj kalıplarını temizler, odak kelime tekrarı ekleyip **Önce / Sonra** tablosu sunar. |
 | **`/persona tablo <karakter>`** | Yalnızca görsel süreklilik tablosu almak | `0–200 cm` cetvelli, 3 tam boy + yakın portre + makro cilt/göz/saç + 4'lü renk paletli **8 panelli stüdyo promptu**. |
-| **`/persona bük <A> x <B> [kısıt]`** | İki Jung arketipini özel kısıtla çarpıştırmak | Özel arketip karışımını (`Bakımveren x Hükümdar` vb.), Maske/Gölge gerilimini ve **Sızıntı Tetikleyicisini** haritalar. |
+| **`/persona bük <A> x <B> [kısıt]`** | İki Jung arketipini özel kısıtla harmanlamak | Özel arketip karışımını (`Bakımveren x Hükümdar` vb.), Maske/Gölge çatışmasını ve **Kırılma Noktasını** çıkarır. |
 
 ### Adım Adım Örnek Komut Kullanımı: `/persona hikaye`
 
@@ -199,11 +199,11 @@ Ajanınıza uzun açıklamalar yazmak yerine doğrudan aşağıdaki Türkçe kı
 ```
 
 **2. `persona` Motorunun Kurguladığı Çıktı:**
-- **Gizlenen `7/8` *(Asla Söylenmez)*:** *Ortağı İsmail iki kış önce vefat etti; kiraya sıkışık olmasına rağmen o anahtarı satmak tersanedeki yılların bittiğini kabul etmek gibi geliyor.*
-- **Görünen `1/8` + Çapa Kelime (`"ayar"`):**
-  - **1. Adım (Ekim):** Koleksiyoncunun Alman malı eski anahtara iyi nakit verdiğini ama aletin **ayarının** iki milim kaçık olduğunu söyler.
-  - **2. Adım (Sürtünme):** Başparmağındaki yağı bezle silerken **`ayarı kaçık`** lafını eş anlamlıya kaçmadan tekrarlar; bozuk aleti satmanın esnaflığa sığmayacağını iddia eder.
-  - **3. Adım (Dönüşümlü Yankı):** Yan tezgahın üstündeki boş çiviye yarım saniye gözü kayar: *"Hem onun elinin **ayarına** alışık o... başkasının elinde sıyırır şimdi civatayı. Dursun orada."* — **Ölüm ya da yas kelimesi tek bir kez bile geçmez; izleyici suyun altındaki `7/8`'in tamamını hisseder.**
+- **Görünmeyen `7/8` *(Asla Söylenmez)*:** *Ortağı İsmail iki kış önce vefat etti; kiraya sıkışık olmasına rağmen o anahtarı satmak tersanedeki yılların bittiğini kabul etmek gibi geliyor.*
+- **Görünen `1/8` + Odak Kelime (`"ayar"`):**
+  - **1. Adım (Yerleştirme):** Koleksiyoncunun Alman malı eski anahtara iyi nakit verdiğini ama aletin **ayarının** iki milim kaçık olduğunu söyler.
+  - **2. Adım (Gerilim):** Başparmağındaki yağı bezle silerken **`ayarı kaçık`** lafını eş anlamlıya kaçmadan tekrarlar; bozuk aleti satmanın esnaflığa sığmayacağını iddia eder.
+  - **3. Adım (Ters Köşe Final):** Yan tezgahın üstündeki boş çiviye yarım saniye gözü kayar: *"Hem onun elinin **ayarına** alışık o... başkasının elinde sıyırır şimdi civatayı. Dursun orada."* — **Ölüm ya da yas kelimesi tek bir kez bile geçmez; izleyici buzdağının görünmeyen `7/8`'inin tamamını hisseder.**
 
 ---
 
@@ -234,11 +234,11 @@ persona/
 ├── LICENSE                                   # MIT Açık Kaynak Lisansı
 ├── .gitignore                                # Çalışma alanı ignore kuralları
 ├── studio/
-│   └── index.html                            # Etkileşimli FRP Karakter Önizleme ve Tasarım Paneli (TR / EN)
+│   └── index.html                            # Özgür FRP Karakter Atölyesi ve 360° Renk Seçici (TR / EN)
 ├── assets/
 │   ├── hero-banner.jpg                       # Proje kapak görseli
-│   ├── studio-preview-tr.png                 # FRP Karakter Paneli ekran görüntüsü (Türkçe mod)
-│   ├── studio-preview-en.png                 # FRP Karakter Paneli ekran görüntüsü (İngilizce mod)
+│   ├── studio-preview-tr.png                 # FRP Karakter Atölyesi ekran görüntüsü (Türkçe mod)
+│   ├── studio-preview-en.png                 # FRP Karakter Atölyesi ekran görüntüsü (İngilizce mod)
 │   ├── tablo-kuzey-karbonlu.png              # 8 Panelli Referans Tablosu: SUBJECT KK-31 (174 cm)
 │   ├── tablo-neriman-neonzade.png            # 8 Panelli Referans Tablosu: SUBJECT NN-34 (176 cm)
 │   ├── tablo-hikmet-febiloglu.png            # 8 Panelli Referans Tablosu: SUBJECT HF-68 (193 cm)
@@ -248,7 +248,7 @@ persona/
 │   ├── jungian-archetypes.md                 # 2. Aşama: 12 Jung Arketipi + Gölge + Persona çatışma matrisi
 │   ├── regional-modules.md                   # 3. Aşama: TR (derin), US, UK, CN konuşma ve mikro-jest kodları
 │   ├── character-sheet-template.md           # 4. Aşama: 8 panelli REFERENCE SHEET teknik şablonu
-│   └── storytelling-gold-standard.md         # 5. Aşama: Hemingway Buzdağı (1/8 vs 7/8) ve Tekrar Kuralı
+│   └── storytelling-gold-standard.md         # 5. Aşama: Hemingway Buzdağı (1/8 / 7/8) ve Tekrar Kuralı
 └── examples/
     ├── tr/
     │   ├── ornek-karakter.md                 # %100 Türkçe 5 aşamalı tam dosya (SUBJECT KK-31)
