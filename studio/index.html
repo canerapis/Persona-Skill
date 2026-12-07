@@ -1,0 +1,1972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PERSONA — FRP Character Sheet &amp; Preview Studio</title>
+  <meta name="description" content="Interactive FRP-style AI video character builder and preview studio powered by Jungian Archetypes, Shadow bending, 8-panel reference sheets, and Hemingway Iceberg storytelling." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #141517;
+      --bg-elev: #1b1d20;
+      --paper: #212428;
+      --paper-inner: #181a1d;
+      --draft-bar: #d7d8da;
+      --draft-ink: #111214;
+      --line: #31353b;
+      --line-strong: #484e57;
+      --text: #eceae4;
+      --muted: #9ca1aa;
+      --amber: #d98a3c;
+      --amber-soft: rgba(217, 138, 60, 0.14);
+      --teal: #4c9f94;
+      --crimson: #c9584c;
+      --radius: 6px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* Top Studio Header */
+    .topbar {
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      padding: 4px 8px;
+      background: var(--draft-bar);
+      color: var(--draft-ink);
+      border-radius: 3px;
+    }
+
+    .brand h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      color: var(--muted);
+      font-size: 12px;
+      border-left: 1px solid var(--line-strong);
+      padding-left: 12px;
+    }
+
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 4px;
+      border: 1px solid var(--line-strong);
+      background: var(--paper);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--amber);
+      color: #fff;
+    }
+
+    .btn.active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #121212;
+      font-weight: 600;
+    }
+
+    .btn-roll {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: #f3b574;
+    }
+
+    .btn-roll:hover {
+      background: var(--amber);
+      color: #121212;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .lang-btn {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      background: var(--paper-inner);
+      color: var(--muted);
+      border: none;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--draft-bar);
+      color: var(--draft-ink);
+    }
+
+    /* Main Two-Column FRP Layout */
+    .workspace {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 20px 22px 36px;
+      display: grid;
+      grid-template-columns: 460px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 1080px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .brand-sub { display: none; }
+    }
+
+    /* Builder Left Panel */
+    .builder-pane {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .pane-header {
+      background: var(--paper);
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .section-block {
+      padding: 15px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-block:last-child { border-bottom: none; }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #f0d0ad;
+      margin-bottom: 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .field:last-child { margin-bottom: 0; }
+
+    .field label {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 500;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .val-readout {
+      font-family: 'IBM Plex Mono', monospace;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    input[type="text"], select, textarea {
+      width: 100%;
+      background: var(--paper-inner);
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      color: var(--text);
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input[type="text"]:focus, select:focus, textarea:focus {
+      border-color: var(--amber);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 54px;
+      line-height: 1.4;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--amber);
+      cursor: pointer;
+    }
+
+    .chip-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .trait-chip {
+      font-size: 11.5px;
+      padding: 5px 9px;
+      border-radius: 4px;
+      background: var(--paper-inner);
+      border: 1px solid var(--line-strong);
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.13s ease;
+    }
+
+    .trait-chip:hover {
+      border-color: #777e88;
+      color: var(--text);
+    }
+
+    .trait-chip.selected {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: #f7c797;
+      font-weight: 500;
+    }
+
+    .swatch-inputs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .swatch-edit {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--paper-inner);
+      border: 1px solid var(--line);
+      padding: 5px 7px;
+      border-radius: 4px;
+    }
+
+    .swatch-edit input[type="color"] {
+      width: 24px;
+      height: 24px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .swatch-edit input[type="text"] {
+      border: none;
+      background: transparent;
+      padding: 2px 4px;
+      font-size: 12px;
+    }
+
+    /* Right Column: FRP Drafting Character Sheet Preview */
+    .sheet-frame {
+      background: var(--draft-bar);
+      padding: 10px;
+      border-radius: 4px;
+      color: var(--draft-ink);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+    }
+
+    .sheet-inner-border {
+      border: 1.5px solid #22252a;
+      background: var(--bg-elev);
+      color: var(--text);
+    }
+
+    .draft-title-bar {
+      background: var(--draft-bar);
+      color: var(--draft-ink);
+      border-bottom: 1.5px solid #22252a;
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .draft-title-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .crosshair {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 16px;
+      font-weight: 400;
+      color: #333;
+      line-height: 1;
+    }
+
+    .subject-headline {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .class-pill {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: #181a1d;
+      color: #f2be8b;
+      padding: 4px 10px;
+      border-radius: 3px;
+    }
+
+    /* Visual Top Grid inside FRP Sheet */
+    .frp-hero-grid {
+      display: grid;
+      grid-template-columns: 205px 1fr 270px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    @media (max-width: 900px) {
+      .frp-hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .frp-cell {
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .frp-cell:last-child { border-right: none; }
+
+    .cell-strip {
+      background: #282c31;
+      border-bottom: 1px solid var(--line);
+      padding: 5px 11px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #c9cdd4;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stature-stage {
+      background: #b9bbbe;
+      color: #151618;
+      flex: 1;
+      min-height: 270px;
+      display: flex;
+      align-items: stretch;
+      padding: 10px 10px 8px 8px;
+      position: relative;
+    }
+
+    .dossier-center {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .char-identity-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+    }
+
+    .char-name-display {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .char-role-display {
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-top: 3px;
+    }
+
+    .stat-badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mini-stat {
+      background: var(--paper-inner);
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      padding: 4px 8px;
+      text-align: center;
+      min-width: 58px;
+    }
+
+    .mini-stat span {
+      display: block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .mini-stat strong {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    /* 6-Stat FRP Attribute Modifiers */
+    .ability-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .ability-box {
+      background: var(--paper-inner);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 7px 9px;
+    }
+
+    .ability-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+    }
+
+    .ability-code {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .ability-mod {
+      color: #f3b574;
+      font-weight: 600;
+    }
+
+    .ability-bar-bg {
+      height: 5px;
+      background: #2a2e34;
+      border-radius: 3px;
+      margin-top: 5px;
+      overflow: hidden;
+    }
+
+    .ability-bar-fill {
+      height: 100%;
+      background: var(--amber);
+      border-radius: 3px;
+      transition: width 0.25s ease;
+    }
+
+    .active-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag-pill {
+      font-size: 11.5px;
+      padding: 3px 9px;
+      border-radius: 3px;
+      background: #25292f;
+      border: 1px solid var(--line-strong);
+      color: #e4dfd7;
+    }
+
+    .radar-stage {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--paper-inner);
+      flex: 1;
+    }
+
+    .palette-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+
+    .swatch-card {
+      text-align: center;
+      min-width: 0;
+    }
+
+    .swatch-square {
+      width: 100%;
+      height: 32px;
+      border-radius: 3px;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+
+    .swatch-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9.5px;
+      color: var(--muted);
+      margin-top: 3px;
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Reference Image Toggle Banner (for Official Presets) */
+    .ref-sheet-viewer {
+      border-bottom: 1px solid var(--line);
+      background: #141618;
+      padding: 12px 14px;
+      display: none;
+    }
+
+    .ref-sheet-viewer.visible { display: block; }
+
+    .ref-sheet-viewer img {
+      width: 100%;
+      height: auto;
+      border-radius: 3px;
+      display: block;
+      border: 1px solid var(--line-strong);
+    }
+
+    /* Psychological & Iceberg Cards Row */
+    .psych-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--line);
+    }
+
+    @media (max-width: 820px) {
+      .psych-grid { grid-template-columns: 1fr; }
+    }
+
+    .psych-card {
+      padding: 14px 16px;
+      border-right: 1px solid var(--line);
+    }
+
+    .psych-card:last-child { border-right: none; }
+
+    .card-kicker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kicker-amber { color: #f0ad68; }
+    .kicker-teal { color: #6ec4b8; }
+    .kicker-crimson { color: #e28379; }
+
+    .kv-item {
+      margin-bottom: 9px;
+      font-size: 12.8px;
+    }
+
+    .kv-item:last-child { margin-bottom: 0; }
+
+    .kv-item strong {
+      color: #d6d9df;
+      font-weight: 600;
+    }
+
+    .iceberg-split {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ice-box {
+      padding: 9px 11px;
+      border-radius: 4px;
+      font-size: 12.5px;
+    }
+
+    .ice-surface {
+      background: rgba(76, 159, 148, 0.11);
+      border: 1px solid rgba(76, 159, 148, 0.4);
+    }
+
+    .ice-submerged {
+      background: rgba(201, 88, 76, 0.1);
+      border: 1px dashed rgba(201, 88, 76, 0.45);
+    }
+
+    /* Export Console */
+    .export-pane {
+      padding: 14px 16px;
+      background: var(--paper-inner);
+    }
+
+    .export-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .code-output {
+      background: #111315;
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      padding: 12px 14px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      color: #dfe3ea;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 250px;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">PERSONA FRP</span>
+      <h1 id="ui-app-title">Character Sheet &amp; Preview Studio</h1>
+      <span class="brand-sub" id="ui-app-sub">Jungian Shadow · 8-Panel Blueprint · Hemingway Iceberg</span>
+    </div>
+
+    <div class="top-controls">
+      <div class="preset-bar" id="preset-buttons"></div>
+      <button type="button" class="btn btn-roll" id="btn-randomize">🎲 Roll</button>
+      <div class="lang-switch" role="group" aria-label="Language Switch">
+        <button type="button" class="lang-btn active" id="lang-en">EN</button>
+        <button type="button" class="lang-btn" id="lang-tr">TR</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- LEFT: FRP CHARACTER CREATOR CONTROLS -->
+    <section class="builder-pane" aria-label="Character Builder Controls">
+      <div class="pane-header">
+        <span id="ui-builder-header">FRP Character Parameters</span>
+        <span id="ui-points-badge">TRIADIC ENGINE</span>
+      </div>
+
+      <!-- 1. Identity, Age, Height, Region -->
+      <div class="section-block">
+        <div class="section-title">
+          <span id="ui-sec-identity">1. Identity &amp; Physical Stature</span>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="inp-name" id="lbl-name">Character Name</label>
+            <input type="text" id="inp-name" />
+          </div>
+          <div class="field">
+            <label for="inp-region" id="lbl-region">Cultural Module</label>
+            <select id="inp-region">
+              <option value="TR">TR — Turkey (Deep Anti-Dubbing)</option>
+              <option value="US">US — United States</option>
+              <option value="UK">UK — United Kingdom</option>
+              <option value="CN">CN — Mandarin / China</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="inp-role" id="lbl-role">Occupation &amp; Milieu</label>
+          <input type="text" id="inp-role" />
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="inp-age"><span id="lbl-age">Age</span> <span class="val-readout" id="val-age">31</span></label>
+            <input type="range" id="inp-age" min="18" max="82" value="31" />
+          </div>
+          <div class="field">
+            <label for="inp-height"><span id="lbl-height">Height</span> <span class="val-readout" id="val-height">174 cm</span></label>
+            <input type="range" id="inp-height" min="148" max="204" value="174" />
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="inp-build" id="lbl-build">Physique &amp; Posture</label>
+            <select id="inp-build"></select>
+          </div>
+          <div class="field">
+            <label for="inp-prop" id="lbl-prop">Signature Tactile Prop</label>
+            <select id="inp-prop"></select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Jungian Archetype & Shadow Bend -->
+      <div class="section-block">
+        <div class="section-title">
+          <span id="ui-sec-jung">2. Jungian Class &amp; Shadow Bend</span>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="inp-primary" id="lbl-primary">Primary Archetype</label>
+            <select id="inp-primary"></select>
+          </div>
+          <div class="field">
+            <label for="inp-secondary" id="lbl-secondary">Shadow / Secondary Bend</label>
+            <select id="inp-secondary"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="inp-bend"><span id="lbl-bend">Archetype Bend Ratio</span> <span class="val-readout" id="val-bend">65% / 35%</span></label>
+          <input type="range" id="inp-bend" min="15" max="45" step="5" value="35" />
+        </div>
+      </div>
+
+      <!-- 3. Persona Mask Traits -->
+      <div class="section-block">
+        <div class="section-title">
+          <span id="ui-sec-traits">3. Persona Mask Traits (Pick up to 3)</span>
+        </div>
+        <div class="chip-pool" id="trait-chips"></div>
+      </div>
+
+      <!-- 4. Obsession, Submerged 7/8 Backstory & Repetition Anchor -->
+      <div class="section-block">
+        <div class="section-title">
+          <span id="ui-sec-story">4. Obsession &amp; Submerged 7/8 Backstory</span>
+        </div>
+        <div class="field">
+          <label for="sel-obsession" id="lbl-obsession">Core Obsession / Petty Irritation (Shadow Trigger)</label>
+          <select id="sel-obsession"></select>
+          <input type="text" id="inp-obsession" style="margin-top:5px;" />
+        </div>
+
+        <div class="field">
+          <label for="sel-backstory" id="lbl-backstory">Submerged 7/8 Backstory (Omitted Under Iceberg)</label>
+          <select id="sel-backstory"></select>
+          <textarea id="inp-backstory" style="margin-top:5px;"></textarea>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="inp-anchor" id="lbl-anchor">Repetition Anchor Word</label>
+            <input type="text" id="inp-anchor" />
+          </div>
+          <div class="field">
+            <label for="inp-dermal" id="lbl-dermal">Macro Skin / Eye Detail</label>
+            <input type="text" id="inp-dermal" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. 4-Swatch Palette -->
+      <div class="section-block">
+        <div class="section-title">
+          <span id="ui-sec-palette">5. Panel 08 Material Color Palette</span>
+        </div>
+        <div class="swatch-inputs" id="swatch-editors"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT: LIVE FRP TECHNICAL REFERENCE SHEET PREVIEW -->
+    <section class="sheet-frame" aria-label="Live Character Sheet Preview">
+      <div class="sheet-inner-border">
+        <div class="draft-title-bar">
+          <div class="draft-title-left">
+            <span class="crosshair">+</span>
+            <h2 class="subject-headline" id="out-subject-header">REFERENCE SHEET: SUBJECT KK-31</h2>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button type="button" class="btn" id="btn-toggle-sheet" style="display:none;"></button>
+            <span class="class-pill" id="out-class-pill">CREATOR 65% × JESTER 35%</span>
+            <span class="crosshair">+</span>
+          </div>
+        </div>
+
+        <!-- Optional Official 8-Panel Reference Image Viewer -->
+        <div class="ref-sheet-viewer" id="ref-sheet-box">
+          <img id="ref-sheet-img" src="" alt="8-Panel Technical Reference Sheet" />
+        </div>
+
+        <!-- FRP Hero Row: Metric Stature Ruler + Dossier Stats + Radar & Swatches -->
+        <div class="frp-hero-grid">
+          <!-- Col 1: 0-200cm Metric Ruler & Scaled Silhouette -->
+          <div class="frp-cell">
+            <div class="cell-strip">
+              <span id="ui-panel01-label">01. STATURE SCALE</span>
+              <span id="out-cm-strip">174 cm</span>
+            </div>
+            <div class="stature-stage" id="stature-svg-wrap"></div>
+          </div>
+
+          <!-- Col 2: Character Identity & 6 FRP Psychological Modifiers -->
+          <div class="frp-cell">
+            <div class="cell-strip">
+              <span id="ui-panel04-label">04. PERSONA &amp; ATTRIBUTE MATRIX</span>
+              <span id="out-region-strip">MODULE: TR</span>
+            </div>
+            <div class="dossier-center">
+              <div class="char-identity-head">
+                <div>
+                  <div class="char-name-display" id="out-name">Kuzey Karbonlu</div>
+                  <div class="char-role-display" id="out-role">Embedded Systems Engineer · Kadıköy</div>
+                </div>
+                <div class="stat-badges">
+                  <div class="mini-stat"><span id="ui-stat-age">AGE</span><strong id="out-age-num">31</strong></div>
+                  <div class="mini-stat"><span id="ui-stat-cm">HEIGHT</span><strong id="out-height-num">174cm</strong></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="card-kicker kicker-amber" id="ui-frp-stats-title">FRP Psychological Modifiers</div>
+                <div class="ability-grid" id="ability-bars"></div>
+              </div>
+
+              <div>
+                <div class="card-kicker kicker-teal" id="ui-active-traits-title">Equipped Persona Mask &amp; Prop</div>
+                <div class="active-tags" id="out-equipped-tags"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Col 3: Hexagonal Radar + Panel 08 Color Swatches -->
+          <div class="frp-cell">
+            <div class="cell-strip">
+              <span id="ui-panel08-label">08. PSYCHE RADAR &amp; PALETTE</span>
+            </div>
+            <div class="radar-stage">
+              <div id="radar-svg-wrap"></div>
+              <div class="palette-row" id="out-swatches"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Psychological Friction & Hemingway Iceberg Row -->
+        <div class="psych-grid">
+          <div class="psych-card">
+            <div class="card-kicker kicker-crimson" id="ui-friction-kicker">Shadow Obsession &amp; On-Camera Leak Trigger</div>
+            <div class="kv-item" id="out-obsession-line"></div>
+            <div class="kv-item" id="out-dermal-line"></div>
+            <div class="kv-item" id="out-leak-trigger"></div>
+          </div>
+
+          <div class="psych-card">
+            <div class="card-kicker kicker-teal" id="ui-iceberg-kicker">Hemingway Iceberg (1/8 vs 7/8) &amp; Repetition Rule</div>
+            <div class="iceberg-split">
+              <div class="ice-box ice-surface" id="out-ice-surface"></div>
+              <div class="ice-box ice-submerged" id="out-ice-submerged"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Export Console (Commands, 8-Panel Sheet Prompt, Markdown Dossier) -->
+        <div class="export-pane">
+          <div class="export-header">
+            <div class="tab-group">
+              <button type="button" class="btn active" data-tab="cmd" id="tab-cmd">/persona Command</button>
+              <button type="button" class="btn" data-tab="sheet" id="tab-sheet">8-Panel Sheet Prompt</button>
+              <button type="button" class="btn" data-tab="dossier" id="tab-dossier">FRP Markdown Dossier</button>
+            </div>
+            <button type="button" class="btn active" id="btn-copy">Copy Output</button>
+          </div>
+          <pre class="code-output" id="export-box"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const I18N = {
+      en: {
+        appTitle: "Character Sheet & Preview Studio",
+        appSub: "Jungian Shadow · 8-Panel Blueprint · Hemingway Iceberg",
+        rollBtn: "🎲 Roll Character",
+        customBtn: "+ Custom",
+        builderHeader: "FRP Character Parameters",
+        pointsBadge: "TRIADIC ENGINE",
+        secIdentity: "1. Identity & Physical Stature",
+        lblName: "Character Name",
+        lblRegion: "Cultural Module",
+        lblRole: "Occupation & Milieu",
+        lblAge: "Age",
+        lblHeight: "Height",
+        lblBuild: "Physique & Posture",
+        lblProp: "Signature Tactile Prop",
+        secJung: "2. Jungian Class & Shadow Bend",
+        lblPrimary: "Primary Archetype",
+        lblSecondary: "Shadow / Secondary Bend",
+        lblBend: "Primary / Bend Ratio",
+        secTraits: "3. Persona Mask Traits (Pick up to 3)",
+        secStory: "4. Obsession & Submerged 7/8 Backstory",
+        lblObsession: "Core Obsession / Petty Irritation (Shadow Trigger)",
+        lblBackstory: "Submerged 7/8 Backstory (Omitted Under Iceberg)",
+        lblAnchor: "Repetition Anchor Word",
+        lblDermal: "Macro Skin / Eye Detail (Panels 05-07)",
+        secPalette: "5. Panel 08 Material Color Palette",
+        p01Label: "01. STATURE SCALE",
+        p04Label: "04. PERSONA & ATTRIBUTE MATRIX",
+        p08Label: "08. PSYCHE RADAR & PALETTE",
+        statAge: "AGE",
+        statCm: "HEIGHT",
+        frpStatsTitle: "FRP Psychological Modifiers",
+        activeTraitsTitle: "Equipped Persona Mask & Tactile Prop",
+        frictionKicker: "Shadow Obsession & On-Camera Leak Trigger",
+        icebergKicker: "Hemingway Iceberg (1/8 vs 7/8) & Rule of Repetition",
+        tabCmd: "/persona Command",
+        tabSheet: "8-Panel Sheet Prompt",
+        tabDossier: "FRP Markdown Dossier",
+        copyBtn: "Copy Output",
+        copiedBtn: "✓ Copied!",
+        showSheetBtn: "View 8-Panel Sheet Image",
+        hideSheetBtn: "Hide 8-Panel Image",
+        refHeaderPrefix: "REFERENCE SHEET: SUBJECT",
+        modulePrefix: "MODULE:",
+        obsLabel: "Petty Irritation / Obsession:",
+        dermalLabel: "Dermal & Ocular Anchors:",
+        leakLabel: "Shadow Leak Trigger:",
+        ice18Label: "▲ 1/8 Visible Camera Surface + 3-Beat Echo:",
+        ice78Label: "▼ 7/8 Submerged Backstory (Strictly Unspoken):",
+        regions: {
+          TR: "TR — Turkey (Anti-Dubbing Realism)",
+          US: "US — United States (Regional Deadpan)",
+          UK: "UK — United Kingdom (Dry Understatement)",
+          CN: "CN — Mandarin (Grounded Anti-Broadcast)"
+        },
+        stats: ["MASK", "LEAK", "CRAFT", "IRONY", "WARM", "PACE"],
+        archetypes: {
+          Creator: { name: "Creator", shadow: "Perfectionist Paralysis", stats: [62, 74, 94, 65, 58, 66] },
+          Ruler: { name: "Ruler", shadow: "Micromanaging Rigidity", stats: [92, 68, 86, 70, 42, 58] },
+          Sage: { name: "Sage", shadow: "Elegiac Pedantry", stats: [86, 60, 90, 74, 54, 44] },
+          Magician: { name: "Magician", shadow: "Protective Bluntness", stats: [78, 72, 82, 76, 74, 60] },
+          Outlaw: { name: "Outlaw / Rebel", shadow: "Knee-Jerk Contrarianism", stats: [46, 90, 72, 92, 48, 78] },
+          Jester: { name: "Jester", shadow: "Deflective Evasion", stats: [55, 80, 64, 95, 68, 88] },
+          Caregiver: { name: "Caregiver", shadow: "Martyr Exhaustion", stats: [74, 66, 76, 52, 96, 54] },
+          Explorer: { name: "Explorer", shadow: "Chronic Detachment", stats: [58, 70, 74, 68, 60, 74] },
+          Hero: { name: "Hero", shadow: "Impatience With Weakness", stats: [80, 76, 88, 50, 56, 82] },
+          Everyman: { name: "Everyman", shadow: "Cynical Resignation", stats: [64, 68, 70, 78, 82, 62] },
+          Lover: { name: "Lover", shadow: "Sensory Fixation", stats: [66, 78, 80, 58, 88, 56] },
+          Innocent: { name: "Innocent", shadow: "Quiet Stubborn Denial", stats: [72, 54, 66, 40, 86, 52] }
+        },
+        builds: [
+          "Wiry, agile & slightly restless posture",
+          "Poised, upright architectural stillness",
+          "Tall, courtly old-world bearing",
+          "Grounded, compact warm presence",
+          "Broad-shouldered workshop-weathered stance"
+        ],
+        props: [
+          "Scrambled 3x3 Rubik's cube in right hand",
+          "Single geometric faceted gold earring",
+          "Lowered antique-gold wire reading spectacles",
+          "Chunky handcrafted silver rings on both hands",
+          "Tarnished brass vernier caliper",
+          "Half-full thin-waisted tea glass on workbench"
+        ],
+        traits: [
+          "Crooked Self-Deprecating Grin",
+          "Deadpan Architectural Composure",
+          "Peers Over Lowered Spectacles",
+          "Warm Perceptive Head-Tilt",
+          "Breaks Gaze Up-Left When Thinking",
+          "Aborts Formal Sentences Mid-Clause",
+          "2mm Skeptical Eyebrow Arch",
+          "Zero Presenter Enthusiasm"
+        ],
+        obsessions: [
+          "40-line wrapper scripts marketed as 'Deep-Learning AI breakthroughs'",
+          "Corporate committees replacing 90-year-old heritage logos with bland oat-milk sans-serifs",
+          "Viral social-media posts attributing fake sentimental quotes to dead authors",
+          "Speakers putting on a stiff, fake news-anchor voice the second the red light turns on",
+          "Products labeled 'aerospace aluminum' hiding cheap plastic load-bearing gears inside",
+          "People rounding off critical tolerances and calling it 'close enough'"
+        ],
+        backstories: [
+          "Turned down lucrative SaaS bloatware jobs out of engineering pride; stays up till 5 a.m. writing free offline patches for strangers while claiming he 'just couldn't sleep'.",
+          "Walked out of a global ad network after refusing to greenlight a deceptive campaign; built fierce aesthetic armor so nobody sees how much bad craft bothers her.",
+          "Spent forty years guarding a manuscript archive few people visit anymore; quietly terrified that sloppy viral rumors are erasing real cultural memory.",
+          "Remembers being broke and terrified at 22, over-rehearsing to hide fear of rejection—which is why conservatory polish breaks her heart in two seconds.",
+          "Still keeps a late partner's slightly miscalibrated wrench on the wall hook; refuses every collector's cash offer without ever mentioning the bereavement aloud."
+        ]
+      },
+      tr: {
+        appTitle: "FRP Karakter Önizleme ve Tasarım Paneli",
+        appSub: "Jung Gölgesi · 8 Panelli Teknik Tablo · Hemingway Buzdağı",
+        rollBtn: "🎲 Rastgele Zar At",
+        customBtn: "+ Özel Karakter",
+        builderHeader: "FRP Karakter Parametreleri",
+        pointsBadge: "ÜÇLÜ ÇATIŞMA MOTORU",
+        secIdentity: "1. Kimlik, Yaş ve Fiziksel Boy",
+        lblName: "Karakter Adı",
+        lblRegion: "Kültürel Modül",
+        lblRole: "Meslek ve Sosyal Çevre",
+        lblAge: "Yaş",
+        lblHeight: "Boy",
+        lblBuild: "Fiziksel Yapı ve Duruş",
+        lblProp: "İmza Obje / El Alışkanlığı",
+        secJung: "2. Jung Arketip Sınıfı ve Gölge Bükmesi",
+        lblPrimary: "Ana Arketip",
+        lblSecondary: "Gölge / İkincil Bükme",
+        lblBend: "Ana / Bükme Oranı",
+        secTraits: "3. Persona (Maske) Özellikleri (En Fazla 3 Seç)",
+        secStory: "4. Takıntı ve Buzdağı Alt Hikayesi (7/8)",
+        lblObsession: "Temel Takıntı / Tahammülsüzlük (Gölge Tetikleyicisi)",
+        lblBackstory: "Suyun Altındaki 7/8 Alt Hikaye (Asla Açıkça Söylenmez)",
+        lblAnchor: "Tekrar Kuralı Çapa Kelimesi",
+        lblDermal: "Makro Cilt / Göz Detayı (Panel 05-07)",
+        secPalette: "5. Panel 08 Materyal Renk Paleti",
+        p01Label: "01. METRİK BOY ÖLÇEĞİ",
+        p04Label: "04. PERSONA VE FRP ÖZELLİK MATRİSİ",
+        p08Label: "08. PSİŞİK RADAR VE PALET",
+        statAge: "YAŞ",
+        statCm: "BOY",
+        frpStatsTitle: "FRP Psikolojik Nitelik Çarpanları",
+        activeTraitsTitle: "Kuşanılan Persona Maskesi ve Obje",
+        frictionKicker: "Gölge Takıntısı ve Kamera Önü Sızıntı Tetikleyicisi",
+        icebergKicker: "Hemingway Buzdağı (1/8 vs 7/8) ve Tekrar Kuralı",
+        tabCmd: "/persona Komutu",
+        tabSheet: "8 Panelli Tablo Promptu",
+        tabDossier: "FRP Karakter Dosyası (MD)",
+        copyBtn: "Çıktıyı Kopyala",
+        copiedBtn: "✓ Kopyalandı!",
+        showSheetBtn: "8 Panelli Referans Görselini Aç",
+        hideSheetBtn: "Referans Görselini Gizle",
+        refHeaderPrefix: "REFERANS TABLOSU: ÖZNE",
+        modulePrefix: "MODÜL:",
+        obsLabel: "Mesleki Takıntı / Tahammülsüzlük:",
+        dermalLabel: "Makro Cilt ve Göz Çapaları:",
+        leakLabel: "Gölge Sızıntı Tetikleyicisi:",
+        ice18Label: "▲ 1/8 Görünen Kamera Yüzeyi + 3 Adımlı Tekrar:",
+        ice78Label: "▼ 7/8 Gizlenen Alt Hikaye (Diyalogda Söylenmez):",
+        regions: {
+          TR: "TR — Türkiye (Derin Anti-Dublaj Gerçekçiliği)",
+          US: "US — ABD (Bölgesel Kuru Doğallık)",
+          UK: "UK — Birleşik Krallık (İronik İtidal)",
+          CN: "CN — Mandarin (Spiker Tonu Karşıtı)"
+        },
+        stats: ["MASKE", "SIZINTI", "ZANAAT", "İRONİ", "ŞEFKAT", "TEMPO"],
+        archetypes: {
+          Creator: { name: "Yaratıcı", shadow: "Mükemmeliyetçi Tahammülsüzlük", stats: [62, 74, 94, 65, 58, 66] },
+          Ruler: { name: "Hükümdar", shadow: "Mikro-Kontrolcü Katılık", stats: [92, 68, 86, 70, 42, 58] },
+          Sage: { name: "Bilge", shadow: "Hüzünlü Titizlik", stats: [86, 60, 90, 74, 54, 44] },
+          Magician: { name: "Büyücü", shadow: "Koruyucu Dobra Keskinlik", stats: [78, 72, 82, 76, 74, 60] },
+          Outlaw: { name: "Asi", shadow: "Refleks Muhaliflik", stats: [46, 90, 72, 92, 48, 78] },
+          Jester: { name: "Soytarı", shadow: "Şakayla Duygudan Kaçış", stats: [55, 80, 64, 95, 68, 88] },
+          Caregiver: { name: "Bakımveren", shadow: "Yorgun Fedakâr Sitemi", stats: [74, 66, 76, 52, 96, 54] },
+          Explorer: { name: "Kaşif", shadow: "Bağlanma Huzursuzluğu", stats: [58, 70, 74, 68, 60, 74] },
+          Hero: { name: "Kahraman", shadow: "Zayıflığa Sabırsızlık", stats: [80, 76, 88, 50, 56, 82] },
+          Everyman: { name: "Sıradan İnsan", shadow: "Alaycı Kabulleniş", stats: [64, 68, 70, 78, 82, 62] },
+          Lover: { name: "Aşık", shadow: "Estetik Saplantı", stats: [66, 78, 80, 58, 88, 56] },
+          Innocent: { name: "Masum", shadow: "Sessiz İnatçı İnkâr", stats: [72, 54, 66, 40, 86, 52] }
+        },
+        builds: [
+          "İnce yapılı, çevik ve hafif kıpır kıpır duruş",
+          "Dik omuzlu, mimari ve sarsılmaz duruş",
+          "Uzun boylu, eski İstanbul beyefendisi zarafeti",
+          "Yere sağlam basan, sıcak ve kompakt duruş",
+          "Geniş omuzlu, tezgah yorgunu zanaatkâr duruşu"
+        ],
+        props: [
+          "Sağ elinde karıştırılmış 3x3 Rubik küpü",
+          "Sol kulakta tek geometrik altın küpe",
+          "Burun ucuna indirilmiş antik altın tel gözlük",
+          "İki elde el yapımı kalın gümüş yüzükler",
+          "Kararmış pirinç kumpas",
+          "Tezgahta yarısı dolu ince belli çay bardağı"
+        ],
+        traits: [
+          "Çarpık Öz-İronik Gamzeli Gülüş",
+          "İstifini Bozmayan Mimari Soğukkanlılık",
+          "Gözlük Üstünden Süzerek Bakış",
+          "Başını Hafif Eğerek Dinleyen Sıcaklık",
+          "Kelime Ararken Yukarı-Sola Göz Kaçırma",
+          "Resmi Cümleyi Yarıda Kesip Halk Diline Dönme",
+          "2mm Tek Kaş Kaldıran Şüphecilik",
+          "Sıfır YouTuber / Sunucu Coşkusu"
+        ],
+        obsessions: [
+          "40 satırlık basit `if-else` kodunun kutusuna 'Derin Öğrenme Yapay Zeka' basılması",
+          "90 yıllık köklü marka logolarının korkak yönetim kurullarınca yulaf sütü kutusuna çevrilmesi",
+          "İnternetteki her sahipsiz arabesk cümlenin ölmüş şair ve yazarlara yamalanması",
+          "Kayıt ışığı yandığı saniye insanların sahte haber spikeri sesine bürünmesi",
+          "'Uzay sınıfı alüminyum' diye satılan cihazların yük binen yerine plastik dişli konması",
+          "Kritik ölçü toleranslarının 'idare eder' diye yuvarlanıp geçilmesi"
+        ],
+        backstories: [
+          "Mühendislik onuru yüzünden yüksek maaşlı şişirme SaaS işlerini reddetti; yabancıların mağduriyetini çözmek için sabaha karşı 5'e kadar ücretsiz açık kaynak yama yazar ama 'uyku tutmadı' der.",
+          "Yalan vaatli bir kampanyaya imza atmayı reddedip küresel ajanstan ayrıldı; kötü işin kendisini ne kadar yaraladığını kimse görmesin diye kusursuz bir estetik zırh kuşanır.",
+          "Kimsenin uğramadığı bir el yazması arşivini kırk yıl korudu; uydurma sosyal medya alıntılarının gerçek kültürel hafızayı silmesinden sessizce korkuyor.",
+          "22 yaşındayken parasızlık ve reddedilme korkusunu aşırı ezberle sakladığı günleri unutmadı; gençlerdeki sahte konservatuvar cilasını iki saniyede görüp içten içe sızlaması bundan.",
+          "İki kış önce kaybettiği ortağının ayarı iki milim kaçık tork anahtarını hâlâ duvardaki çivide tutar; koleksiyoncuların nakit tekliflerini yasından tek kelime etmeden geri çevirir."
+        ]
+      }
+    };
+
+    const PRESETS = [
+      {
+        id: "KK-31",
+        img: "../assets/tablo-kuzey-karbonlu.png",
+        age: 31, height: 174, region: "TR",
+        primary: "Creator", secondary: "Jester", bend: 35,
+        buildIdx: 0, propIdx: 0, traitIdxs: [0, 4, 5],
+        obsIdx: 0, backIdx: 0,
+        swatches: [
+          { hex: "#204648", en: "Petrol Green", tr: "Petrol Yeşili" },
+          { hex: "#9b4319", en: "Burnt Orange", tr: "Yanık Turuncu" },
+          { hex: "#efe5cf", en: "Cream", tr: "Krem" },
+          { hex: "#d6dade", en: "Crystal Clear", tr: "Şeffaf Asetat" }
+        ],
+        en: {
+          name: "Kuzey Karbonlu",
+          role: "Embedded Systems Engineer & Indie Tinkerer · Kadikoy",
+          anchor: "forty lines",
+          dermal: "Deep left-cheek dimple crease, raw pores, crystal-clear glasses rim, tousled dark curls"
+        },
+        tr: {
+          name: "Kuzey Karbonlu",
+          role: "Gömülü Sistem Mühendisi ve Bağımsız Üretici · Kadıköy",
+          anchor: "kırk satır",
+          dermal: "Derin sol yanak gamzesi, doğal gözenekler, şeffaf gözlük çerçevesi, dağınık koyu bukleler"
+        }
+      },
+      {
+        id: "NN-34",
+        img: "../assets/tablo-neriman-neonzade.png",
+        age: 34, height: 176, region: "TR",
+        primary: "Ruler", secondary: "Outlaw", bend: 30,
+        buildIdx: 1, propIdx: 1, traitIdxs: [1, 6, 7],
+        obsIdx: 1, backIdx: 1,
+        swatches: [
+          { hex: "#224d61", en: "Petrol Blue", tr: "Petrol Mavisi" },
+          { hex: "#f0f1f3", en: "White", tr: "Kırık Beyaz" },
+          { hex: "#d4af5a", en: "Gold", tr: "Mat Altın" },
+          { hex: "#b08e73", en: "Olive Skin", tr: "Buğday Ten" }
+        ],
+        en: {
+          name: "Neriman Neonzade",
+          role: "Brand Culture Critic & Ex-Network Creative Director · Beyoglu",
+          anchor: "silhouette",
+          dermal: "Warm olive cheek pores, subtle nose-bridge sun freckles, bleached pixie with dark espresso roots"
+        },
+        tr: {
+          name: "Neriman Neonzade",
+          role: "Marka Kültürü Eleştirmeni ve Kreatif Direktör · Beyoğlu",
+          anchor: "silüet",
+          dermal: "Buğday ten gözenekleri, burun üstü hafif güneş çilleri, koyu dipli platin kısa pixie saç"
+        }
+      },
+      {
+        id: "HF-68",
+        img: "../assets/tablo-hikmet-febiloglu.png",
+        age: 68, height: 193, region: "TR",
+        primary: "Sage", secondary: "Outlaw", bend: 25,
+        buildIdx: 2, propIdx: 2, traitIdxs: [2, 6, 7],
+        obsIdx: 2, backIdx: 2,
+        swatches: [
+          { hex: "#353f32", en: "Forest Tweed", tr: "Orman Tüvit" },
+          { hex: "#dfd6c3", en: "Cream", tr: "Krem Gömlek" },
+          { hex: "#541924", en: "Burgundy", tr: "Bordo Örgü" },
+          { hex: "#b99852", en: "Antique Gold", tr: "Antik Altın" }
+        ],
+        en: {
+          name: "Hikmet Febiloglu",
+          role: "Retired Comparative Philologist & Manuscript Archivist · Kuzguncuk",
+          anchor: "orphan sentence",
+          dermal: "Weathered temple wrinkles with two natural moles, pale gray-green iris, swept wavy silver hair"
+        },
+        tr: {
+          name: "Hikmet Febiloğlu",
+          role: "Emekli Filolog ve El Yazması Arşivcisi · Kuzguncuk",
+          anchor: "yetim cümle",
+          dermal: "Şakakta iki doğal ben ve derin kaz ayakları, açık gri-yeşil iris, arkaya taranmış gümüş dalgalı saç"
+        }
+      },
+      {
+        id: "OO-57",
+        img: "../assets/tablo-oya-opuslugil.png",
+        age: 57, height: 160, region: "TR",
+        primary: "Magician", secondary: "Caregiver", bend: 30,
+        buildIdx: 3, propIdx: 3, traitIdxs: [3, 5, 7],
+        obsIdx: 3, backIdx: 3,
+        swatches: [
+          { hex: "#1c1e21", en: "Black Knit", tr: "Siyah Triko" },
+          { hex: "#b61515", en: "Signal Red", tr: "Sinyal Kırmızı" },
+          { hex: "#9d5331", en: "Terracotta", tr: "Toprak Kiremit" },
+          { hex: "#b7bcc2", en: "Silver", tr: "El İşi Gümüş" }
+        ],
+        en: {
+          name: "Oya Opuslugil",
+          role: "Veteran Theater Dramaturg & Ceramicist · Cihangir",
+          anchor: "rehearsed",
+          dermal: "Sun-freckled cheek and natural laugh lines, hazel-amber iris behind red round frames, silver curls"
+        },
+        tr: {
+          name: "Oya Opuslugil",
+          role: "Tiyatro Dramaturgu, Oyuncu Koçu ve Seramikçi · Cihangir",
+          anchor: "ezberlemiş",
+          dermal: "Güneş çilli yanak ve doğal gülüş çizgileri, kırmızı yuvarlak çerçeve ardında ela-kehribar göz, gümüş bukleler"
+        }
+      }
+    ];
+
+    const params = new URLSearchParams(window.location.search);
+    let state = {
+      lang: params.get("lang") === "tr" ? "tr" : "en",
+      presetId: "KK-31",
+      showRefImg: false,
+      activeTab: "cmd",
+      name: "",
+      role: "",
+      region: "TR",
+      age: 31,
+      height: 174,
+      buildIdx: 0,
+      propIdx: 0,
+      primary: "Creator",
+      secondary: "Jester",
+      bend: 35,
+      traits: [0, 4, 5],
+      obsIdx: 0,
+      obsessionText: "",
+      backIdx: 0,
+      backstoryText: "",
+      anchor: "",
+      dermal: "",
+      swatches: []
+    };
+
+    function subjectCode(name, age) {
+      const parts = (name || "Subject X").trim().split(/\s+/);
+      const init = parts.length >= 2
+        ? (parts[0][0] + parts[parts.length - 1][0])
+        : parts[0].slice(0, 2);
+      return (init.toUpperCase().replace(/[^A-ZÇĞİÖŞÜ]/g, "X") || "XX") + "-" + age;
+    }
+
+    function loadPreset(id) {
+      const p = PRESETS.find(x => x.id === id);
+      if (!p) {
+        state.presetId = "CUSTOM";
+        state.showRefImg = false;
+        renderAll();
+        return;
+      }
+      const loc = p[state.lang];
+      state.presetId = p.id;
+      state.age = p.age;
+      state.height = p.height;
+      state.region = p.region;
+      state.primary = p.primary;
+      state.secondary = p.secondary;
+      state.bend = p.bend;
+      state.buildIdx = p.buildIdx;
+      state.propIdx = p.propIdx;
+      state.traits = [...p.traitIdxs];
+      state.obsIdx = p.obsIdx;
+      state.backIdx = p.backIdx;
+      state.name = loc.name;
+      state.role = loc.role;
+      state.anchor = loc.anchor;
+      state.dermal = loc.dermal;
+      state.obsessionText = I18N[state.lang].obsessions[p.obsIdx];
+      state.backstoryText = I18N[state.lang].backstories[p.backIdx];
+      state.swatches = p.swatches.map(s => ({ hex: s.hex, label: s[state.lang] }));
+      renderAll();
+    }
+
+    function switchLanguage(newLang) {
+      if (state.lang === newLang) return;
+      state.lang = newLang;
+      if (state.presetId !== "CUSTOM") {
+        loadPreset(state.presetId);
+      } else {
+        state.obsessionText = I18N[newLang].obsessions[state.obsIdx] || state.obsessionText;
+        state.backstoryText = I18N[newLang].backstories[state.backIdx] || state.backstoryText;
+        renderAll();
+      }
+    }
+
+    function randomizeCharacter() {
+      const L = I18N[state.lang];
+      const namesEN = ["Maren Vance", "Orhan Kantarci", "Selin Dumanli", "Arthur Pendelton", "Defne Bakirci", "Lin Wei"];
+      const rolesEN = [
+        "Forensic Botanist · Willamette Valley",
+        "Retired Marine Mechanic · Izmir Boatyard",
+        "Emergency Night Veterinarian · Alsancak",
+        "Acoustic Structural Engineer · Manchester",
+        "Industrial Watchmaker & Restorer · Karakoy",
+        "Hardware Sound Designer · Shenzhen"
+      ];
+      const anchorsEN = ["calibration", "two millimeters", "forty lines", "rehearsed", "plastic gear", "silence"];
+
+      const namesTR = ["Orhan Kantarcı", "Defne Bakırcı", "Selim Dumanlı", "Meral Kıyıoğlu", "Tarık Meriç", "Ceren Özkan"];
+      const rolesTR = [
+        "Emekli Deniz Motorları Ustası · İzmir Tersanesi",
+        "Mekanik Saat Ustası ve Restoratör · Karaköy",
+        "Gece Nöbeti Acil Veterineri · Alsancak",
+        "Akustik Yapı Mühendisi · Kadıköy",
+        "Nadir Harita ve Evrak Konservatörü · Beyoğlu",
+        "Endüstriyel Ses Tasarımcısı · Maslak"
+      ];
+      const anchorsTR = ["ayar", "iki milim", "kırk satır", "ezberlemiş", "plastik dişli", "sessizlik"];
+
+      const keys = Object.keys(L.archetypes);
+      const pKey = keys[Math.floor(Math.random() * keys.length)];
+      let sKey = keys[Math.floor(Math.random() * keys.length)];
+      if (sKey === pKey) sKey = keys[(keys.indexOf(pKey) + 5) % keys.length];
+
+      const idx = Math.floor(Math.random() * namesEN.length);
+      state.presetId = "CUSTOM";
+      state.showRefImg = false;
+      state.age = Math.floor(Math.random() * 52) + 24;
+      state.height = Math.floor(Math.random() * 44) + 154;
+      state.region = state.lang === "tr" ? "TR" : ["TR", "US", "UK", "CN"][Math.floor(Math.random() * 4)];
+      state.primary = pKey;
+      state.secondary = sKey;
+      state.bend = [20, 25, 30, 35, 40][Math.floor(Math.random() * 5)];
+      state.buildIdx = Math.floor(Math.random() * L.builds.length);
+      state.propIdx = Math.floor(Math.random() * L.props.length);
+      state.obsIdx = Math.floor(Math.random() * L.obsessions.length);
+      state.backIdx = Math.floor(Math.random() * L.backstories.length);
+      state.obsessionText = L.obsessions[state.obsIdx];
+      state.backstoryText = L.backstories[state.backIdx];
+
+      const pool = [0, 1, 2, 3, 4, 5, 6, 7].sort(() => Math.random() - 0.5);
+      state.traits = pool.slice(0, 3).sort((a, b) => a - b);
+
+      if (state.lang === "tr") {
+        state.name = namesTR[idx];
+        state.role = rolesTR[idx];
+        state.anchor = anchorsTR[idx];
+        state.dermal = "Doğal gözenek dokusu, asimetrik kaş çizgisi, ince göz çevresi kırışıklıkları";
+        state.swatches = [
+          { hex: "#2f3e46", label: "Arduvaz Keten" },
+          { hex: "#84a98c", label: "Soluk Adaçayı" },
+          { hex: "#cad2c5", label: "Kırık Krem" },
+          { hex: "#b08968", label: "Mat Pirinç" }
+        ];
+      } else {
+        state.name = namesEN[idx];
+        state.role = rolesEN[idx];
+        state.anchor = anchorsEN[idx];
+        state.dermal = "Visible unretouched cheek pores, subtle brow asymmetry, lived-in periocular lines";
+        state.swatches = [
+          { hex: "#2f3e46", label: "Slate Canvas" },
+          { hex: "#84a98c", label: "Faded Sage" },
+          { hex: "#cad2c5", label: "Raw Cream" },
+          { hex: "#b08968", label: "Tarnished Brass" }
+        ];
+      }
+      renderAll();
+    }
+
+    function computeStats() {
+      const L = I18N[state.lang];
+      const p = L.archetypes[state.primary].stats;
+      const s = L.archetypes[state.secondary].stats;
+      const w2 = state.bend / 100;
+      const w1 = 1 - w2;
+      const ageShift = Math.round((state.age - 35) * 0.18);
+      return p.map((val, i) => {
+        let v = Math.round(val * w1 + s[i] * w2);
+        if (i === 0 || i === 2) v = Math.min(99, Math.max(30, v + ageShift));
+        if (i === 5) v = Math.min(99, Math.max(28, v - ageShift));
+        return v;
+      });
+    }
+
+    function formatMod(score) {
+      const mod = Math.floor((score - 50) / 10);
+      return (mod >= 0 ? "+" : "") + mod;
+    }
+
+    function renderStatureSVG() {
+      const h = state.height;
+      const maxCm = 205;
+      const svgH = 252;
+      const floorY = 238;
+      const topY = 14;
+      const pxPerCm = (floorY - topY) / maxCm;
+      const headTopY = floorY - h * pxPerCm;
+      const figH = floorY - headTopY;
+
+      let ticks = "";
+      for (let cm = 0; cm <= 200; cm += 10) {
+        const y = (floorY - cm * pxPerCm).toFixed(1);
+        const major = cm % 20 === 0;
+        ticks += `<line x1="34" y1="${y}" x2="${major ? 46 : 41}" y2="${y}" stroke="#222" stroke-width="${major ? 1.2 : 0.8}"/>`;
+        if (major) {
+          ticks += `<text x="30" y="${Number(y) + 3.5}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="#222">${cm === 0 ? "0cm" : cm}</text>`;
+        }
+      }
+
+      // Dynamic proportional silhouette scaled to exact cm height
+      const cx = 122;
+      const headR = Math.max(9, figH * 0.062);
+      const headCy = headTopY + headR + 1;
+      const neckY = headCy + headR + 2;
+      const shoulderY = neckY + figH * 0.04;
+      const hipY = headTopY + figH * 0.52;
+      const kneeY = headTopY + figH * 0.76;
+      const shW = state.buildIdx === 4 ? 23 : (state.buildIdx === 3 ? 20 : 18.5);
+      const c1 = state.swatches[0]?.hex || "#2a3b45";
+      const c2 = state.swatches[1]?.hex || "#8c4a27";
+
+      return `
+        <svg viewBox="0 0 185 ${svgH}" width="100%" height="100%" aria-label="Metric Stature Scale">
+          <line x1="34" y1="${topY}" x2="34" y2="${floorY}" stroke="#222" stroke-width="1.2"/>
+          <line x1="34" y1="${floorY}" x2="174" y2="${floorY}" stroke="#555" stroke-width="1"/>
+          ${ticks}
+          <!-- Exact Height Indicator Line -->
+          <line x1="34" y1="${headTopY.toFixed(1)}" x2="172" y2="${headTopY.toFixed(1)}" stroke="#9b2c20" stroke-width="1.2" stroke-dasharray="3,2"/>
+          <rect x="49" y="${Math.max(2, headTopY - 14).toFixed(1)}" width="48" height="13" rx="2" fill="#16181b"/>
+          <text x="73" y="${Math.max(11.5, headTopY - 4.5).toFixed(1)}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700" fill="#f5c18c">${h} cm</text>
+
+          <!-- Scaled Orthographic Human Figure -->
+          <circle cx="${cx}" cy="${headCy.toFixed(1)}" r="${headR.toFixed(1)}" fill="#30343a"/>
+          <!-- Torso / Jacket -->
+          <path d="M ${cx - shW} ${shoulderY.toFixed(1)} Q ${cx} ${(shoulderY - 4).toFixed(1)} ${cx + shW} ${shoulderY.toFixed(1)} L ${cx + shW * 0.78} ${hipY.toFixed(1)} L ${cx - shW * 0.78} ${hipY.toFixed(1)} Z" fill="${c1}" stroke="#1f2226" stroke-width="1"/>
+          <!-- Arms -->
+          <line x1="${cx - shW}" y1="${(shoulderY + 2).toFixed(1)}" x2="${cx - shW - 3}" y2="${(hipY + 4).toFixed(1)}" stroke="${c1}" stroke-width="6.5" stroke-linecap="round"/>
+          <line x1="${cx + shW}" y1="${(shoulderY + 2).toFixed(1)}" x2="${cx + shW + 3}" y2="${(hipY + 4).toFixed(1)}" stroke="${c1}" stroke-width="6.5" stroke-linecap="round"/>
+          <!-- Legs -->
+          <line x1="${cx - 7.5}" y1="${hipY.toFixed(1)}" x2="${cx - 8}" y2="${(floorY - 6).toFixed(1)}" stroke="#25282c" stroke-width="8" stroke-linecap="round"/>
+          <line x1="${cx + 7.5}" y1="${hipY.toFixed(1)}" x2="${cx + 8}" y2="${(floorY - 6).toFixed(1)}" stroke="#25282c" stroke-width="8" stroke-linecap="round"/>
+          <!-- Footwear -->
+          <rect x="${cx - 14}" y="${(floorY - 7).toFixed(1)}" width="11" height="6.5" rx="2" fill="${c2}"/>
+          <rect x="${cx + 3}" y="${(floorY - 7).toFixed(1)}" width="11" height="6.5" rx="2" fill="${c2}"/>
+        </svg>
+      `;
+    }
+
+    function renderRadarSVG(scores) {
+      const labels = I18N[state.lang].stats;
+      const size = 215;
+      const cx = size / 2;
+      const cy = size / 2 + 2;
+      const rMax = 68;
+
+      function pt(i, ratio) {
+        const angle = (-Math.PI / 2) + (i * 2 * Math.PI / 6);
+        return [
+          (cx + Math.cos(angle) * rMax * ratio).toFixed(1),
+          (cy + Math.sin(angle) * rMax * ratio).toFixed(1)
+        ];
+      }
+
+      let rings = "";
+      [0.35, 0.68, 1].forEach(level => {
+        const poly = [0,1,2,3,4,5].map(i => pt(i, level).join(",")).join(" ");
+        rings += `<polygon points="${poly}" fill="none" stroke="#32373e" stroke-width="1"/>`;
+      });
+
+      let axes = "";
+      let lblSvg = "";
+      [0,1,2,3,4,5].forEach(i => {
+        const [x, y] = pt(i, 1);
+        axes += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#2d3138" stroke-width="1"/>`;
+        const [lx, ly] = pt(i, 1.27);
+        lblSvg += `<text x="${lx}" y="${Number(ly) + 3.5}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#b4b9c2">${labels[i]}</text>`;
+      });
+
+      const dataPoly = scores.map((sc, i) => pt(i, sc / 100).join(",")).join(" ");
+      const dots = scores.map((sc, i) => {
+        const [dx, dy] = pt(i, sc / 100);
+        return `<circle cx="${dx}" cy="${dy}" r="3" fill="#f3b574"/>`;
+      }).join("");
+
+      return `
+        <svg viewBox="0 0 ${size} ${size}" width="215" height="196" aria-label="Psyche Radar">
+          ${rings}
+          ${axes}
+          <polygon points="${dataPoly}" fill="rgba(217, 138, 60, 0.24)" stroke="#d98a3c" stroke-width="1.8"/>
+          ${dots}
+          ${lblSvg}
+        </svg>
+      `;
+    }
+
+    function buildOutputs(code, scores) {
+      const L = I18N[state.lang];
+      const pArch = L.archetypes[state.primary];
+      const sArch = L.archetypes[state.secondary];
+      const pPct = 100 - state.bend;
+      const prop = L.props[state.propIdx];
+      const build = L.builds[state.buildIdx];
+      const traitNames = state.traits.map(idx => L.traits[idx]);
+      const swNames = state.swatches.map(s => `"${s.label}"`).join(", ");
+
+      if (state.lang === "tr") {
+        const cmd = `/persona oluştur ${state.age} yaşında ${state.name} (${state.role}, ${state.height} cm, ${state.region} modülü). Ana arketip: ${pArch.name} (%${pPct}) x ${sArch.name} (%${state.bend}) bükmesi. Persona maskesi: ${traitNames.join(", ")}. İmza obje: ${prop}. Mesleki takıntı: "${state.obsessionText}". Suyun altındaki 7/8 gizli alt hikaye (asla açıkça söyleme): "${state.backstoryText}". Tekrar kuralı çapa kelimesi: "${state.anchor}". Tam 5 aşamalı dosyayı, ${code} kodlu 8 panelli teknik stüdyo referans tablosu promptunu ve Hemingway Buzdağı kamera önü monoloğunu üret.`;
+
+        const sheet = `Photorealistic 16:9 technical character continuity sheet framed in a clean light-gray (#D8D8D8) architectural drafting border with thin black 1px grid lines, corner "+" registration crosshairs, and bold uppercase top title banner reading "REFERENCE SHEET: SUBJECT ${code}". Left margin beside Panel 01 features a crisp vertical metric height scale from "0 cm" to "200 cm", highlighting "${state.height} cm" in bold aligned with crown level. Seamless neutral middle-gray (#BDBDBD) studio backdrop, flat 5600K studio lighting, 85mm portrait & 100mm macro lenses, zero airbrushing.
+
+SUBJECT (${code}): ${state.age} yaşında, ${state.height} cm boyunda, ${state.role}. Yapı/Duruş: ${build}. Cilt/Göz/Saç Çapaları: ${state.dermal}. İmza Obje: ${prop}.
+- 01. FULL-BODY FRONT VIEW (${state.height} cm boy cetveline hizalı tam boy ön görünüm)
+- 02. FULL-BODY RIGHT SIDE PROFILE VIEW (90 derece tam boy sağ profil)
+- 03. FULL-BODY BACK VIEW (tam boy arka görünüm)
+- 04. FRONTAL CLOSE-UP PORTRAIT (85mm yakın portre; ${traitNames[0] || "doğal mikro-ifade"})
+- 05. SKIN TEXTURE (100mm makro gözenek ve cilt dokusu: ${state.dermal})
+- 06. EYE COLOR (100mm makro iris lifleri, kirpik ve kaş detayı)
+- 07. HAIRCUT & HAIRLINE (saç çizgisi ve saç dokusu makro)
+- 08. COLOR PALETTE (4 kare dokulu materyal kartelası: ${swNames})`;
+
+        const dossier = `# KARAKTER ÖNİZLEME DOSYASI: ${state.name} (SUBJECT ${code})
+- **Yaş / Boy / Modül:** ${state.age} · ${state.height} cm · ${state.region}
+- **Meslek & Çevre:** ${state.role}
+- **Jung Sınıfı & Bükme:** ${pArch.name} (%${pPct}) × ${sArch.name} (%${state.bend})
+- **Gölge Sızıntısı:** ${pArch.shadow}
+- **Kuşanılan Persona Özellikleri:** ${traitNames.join(" · ")}
+- **İmza Obje:** ${prop}
+- **FRP Nitelikleri:** ${L.stats.map((st, i) => `${st} ${scores[i]} (${formatMod(scores[i])})`).join(" | ")}
+
+## Hemingway Buzdağı & Tekrar Kuralı
+- **Görünen 1/8 Yüzey + Çapa Kelime ("${state.anchor}"):** Somut nesne (${prop}) ve "${state.anchor}" kelimesinin 3 adımlı dönüşümlü tekrarı (Ekim -> Sürtünme -> Ters Yüz Edilmiş Final).
+- **Gizlenen 7/8 Alt Hikaye (Asla Söylenmez):** ${state.backstoryText}
+- **Takıntı Tetikleyicisi:** ${state.obsessionText}`;
+
+        return { cmd, sheet, dossier };
+      }
+
+      const cmd = `/persona new ${state.age}-year-old ${state.name} (${state.role}, ${state.height} cm, ${state.region} module). Archetype: ${pArch.name} (${pPct}%) x ${sArch.name} (${state.bend}%) bend. Persona mask traits: ${traitNames.join(", ")}. Signature tactile prop: ${prop}. Petty irritation trigger: "${state.obsessionText}". Submerged 7/8 backstory (strictly omit from spoken lines): "${state.backstoryText}". Rule-of-Repetition lexical anchor: "${state.anchor}". Generate the complete 5-stage dossier, 8-panel REFERENCE SHEET prompt (SUBJECT ${code}), and Hemingway Iceberg video monologue.`;
+
+      const sheet = `Photorealistic 16:9 technical character continuity sheet framed in a clean light-gray (#D8D8D8) architectural drafting border with thin black 1px grid lines, corner "+" registration crosshairs, and bold uppercase top title banner reading "REFERENCE SHEET: SUBJECT ${code}". Left margin beside Panel 01 features a crisp vertical metric height scale from "0 cm" to "200 cm", highlighting "${state.height} cm" in bold aligned with crown level. Seamless neutral middle-gray (#BDBDBD) studio backdrop, flat even 5600K studio lighting, 85mm portrait & 100mm macro cinema lenses, zero airbrushing.
+
+SUBJECT (${code}): ${state.age}-year-old (${state.role}), ${state.height} cm tall, ${build}. Dermal/Ocular/Hair Anchors: ${state.dermal}. Signature Tactile Prop: ${prop}.
+- "01. FULL-BODY FRONT VIEW": Head-to-toe front standing aligned to ${state.height} cm mark, ${prop}.
+- "02. FULL-BODY RIGHT SIDE PROFILE VIEW": Strict 90-degree head-to-toe right profile standing view.
+- "03. FULL-BODY BACK VIEW": Head-to-toe rear orthographic standing view.
+- "04. FRONTAL CLOSE-UP PORTRAIT": Double-wide 85mm shoulders-up portrait encoding ${traitNames[0] || "lived-in asymmetric micro-expression"}.
+- "05. SKIN TEXTURE": Extreme 100mm macro dermal crop (${state.dermal}).
+- "06. EYE COLOR": Extreme 100mm macro single eye, radial iris fibers, catchlight, lashes & brow.
+- "07. HAIRCUT & HAIRLINE": Tight macro of forehead hairline and natural hair texture.
+- "08. COLOR PALETTE": 4 square textured material swatches labeled: ${swNames}.`;
+
+      const dossier = `# FRP CHARACTER DOSSIER: ${state.name} (SUBJECT ${code})
+- **Age / Stature / Module:** ${state.age} · ${state.height} cm · ${state.region}
+- **Occupation & Milieu:** ${state.role}
+- **Jungian Class & Bend:** ${pArch.name} (${pPct}%) × ${sArch.name} (${state.bend}%)
+- **Repressed Shadow:** ${pArch.shadow}
+- **Equipped Persona Traits:** ${traitNames.join(" · ")}
+- **Signature Prop:** ${prop}
+- **FRP Modifiers:** ${L.stats.map((st, i) => `${st} ${scores[i]} (${formatMod(scores[i])})`).join(" | ")}
+
+## Hemingway Iceberg & Rule of Repetition
+- **Visible 1/8 Surface + Lexical Anchor ("${state.anchor}"):** Displaces emotion onto ${prop} while repeating "${state.anchor}" across 3 beats (Plant -> Friction -> Shifted Callback).
+- **Submerged 7/8 Backstory (Strictly Omitted):** ${state.backstoryText}
+- **Shadow Trigger (Obsession):** ${state.obsessionText}`;
+
+      return { cmd, sheet, dossier };
+    }
+
+    function renderControls() {
+      const L = I18N[state.lang];
+      document.documentElement.lang = state.lang;
+      document.getElementById("lang-en").classList.toggle("active", state.lang === "en");
+      document.getElementById("lang-tr").classList.toggle("active", state.lang === "tr");
+
+      document.getElementById("ui-app-title").textContent = L.appTitle;
+      document.getElementById("ui-app-sub").textContent = L.appSub;
+      document.getElementById("btn-randomize").textContent = L.rollBtn;
+      document.getElementById("ui-builder-header").textContent = L.builderHeader;
+      document.getElementById("ui-points-badge").textContent = L.pointsBadge;
+      document.getElementById("ui-sec-identity").textContent = L.secIdentity;
+      document.getElementById("lbl-name").textContent = L.lblName;
+      document.getElementById("lbl-region").textContent = L.lblRegion;
+      document.getElementById("lbl-role").textContent = L.lblRole;
+      document.getElementById("lbl-age").textContent = L.lblAge;
+      document.getElementById("lbl-height").textContent = L.lblHeight;
+      document.getElementById("lbl-build").textContent = L.lblBuild;
+      document.getElementById("lbl-prop").textContent = L.lblProp;
+      document.getElementById("ui-sec-jung").textContent = L.secJung;
+      document.getElementById("lbl-primary").textContent = L.lblPrimary;
+      document.getElementById("lbl-secondary").textContent = L.lblSecondary;
+      document.getElementById("lbl-bend").textContent = L.lblBend;
+      document.getElementById("ui-sec-traits").textContent = L.secTraits;
+      document.getElementById("ui-sec-story").textContent = L.secStory;
+      document.getElementById("lbl-obsession").textContent = L.lblObsession;
+      document.getElementById("lbl-backstory").textContent = L.lblBackstory;
+      document.getElementById("lbl-anchor").textContent = L.lblAnchor;
+      document.getElementById("lbl-dermal").textContent = L.lblDermal;
+      document.getElementById("ui-sec-palette").textContent = L.secPalette;
+
+      // Preset Buttons
+      const pWrap = document.getElementById("preset-buttons");
+      pWrap.innerHTML = "";
+      PRESETS.forEach(p => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn" + (state.presetId === p.id ? " active" : "");
+        b.textContent = p.id;
+        b.onclick = () => loadPreset(p.id);
+        pWrap.appendChild(b);
+      });
+      const customBtn = document.createElement("button");
+      customBtn.type = "button";
+      customBtn.className = "btn" + (state.presetId === "CUSTOM" ? " active" : "");
+      customBtn.textContent = L.customBtn;
+      customBtn.onclick = () => { state.presetId = "CUSTOM"; state.showRefImg = false; renderAll(); };
+      pWrap.appendChild(customBtn);
+
+      // Region Select
+      const regSel = document.getElementById("inp-region");
+      regSel.innerHTML = Object.entries(L.regions).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+      regSel.value = state.region;
+
+      // Build & Prop Selects
+      const bSel = document.getElementById("inp-build");
+      bSel.innerHTML = L.builds.map((t, i) => `<option value="${i}">${t}</option>`).join("");
+      bSel.value = String(state.buildIdx);
+
+      const prSel = document.getElementById("inp-prop");
+      prSel.innerHTML = L.props.map((t, i) => `<option value="${i}">${t}</option>`).join("");
+      prSel.value = String(state.propIdx);
+
+      // Archetype Selects
+      const archOpts = Object.entries(L.archetypes).map(([k, o]) => `<option value="${k}">${o.name}</option>`).join("");
+      const priSel = document.getElementById("inp-primary");
+      const secSel = document.getElementById("inp-secondary");
+      priSel.innerHTML = archOpts;
+      secSel.innerHTML = archOpts;
+      priSel.value = state.primary;
+      secSel.value = state.secondary;
+
+      // Inputs
+      document.getElementById("inp-name").value = state.name;
+      document.getElementById("inp-role").value = state.role;
+      document.getElementById("inp-age").value = state.age;
+      document.getElementById("val-age").textContent = state.age;
+      document.getElementById("inp-height").value = state.height;
+      document.getElementById("val-height").textContent = state.height + " cm";
+      document.getElementById("inp-bend").value = state.bend;
+      document.getElementById("val-bend").textContent = `${100 - state.bend}% / ${state.bend}%`;
+
+      // Persona Mask Trait Chips
+      const chipWrap = document.getElementById("trait-chips");
+      chipWrap.innerHTML = "";
+      L.traits.forEach((trName, idx) => {
+        const chip = document.createElement("span");
+        const active = state.traits.includes(idx);
+        chip.className = "trait-chip" + (active ? " selected" : "");
+        chip.textContent = trName;
+        chip.onclick = () => {
+          if (active) {
+            if (state.traits.length > 1) state.traits = state.traits.filter(x => x !== idx);
+          } else {
+            if (state.traits.length >= 3) state.traits.shift();
+            state.traits.push(idx);
+          }
+          renderAll();
+        };
+        chipWrap.appendChild(chip);
+      });
+
+      // Obsession & Backstory templates
+      const obsSel = document.getElementById("sel-obsession");
+      obsSel.innerHTML = L.obsessions.map((o, i) => `<option value="${i}">${o.slice(0, 62)}...</option>`).join("");
+      obsSel.value = String(state.obsIdx);
+      document.getElementById("inp-obsession").value = state.obsessionText;
+
+      const backSel = document.getElementById("sel-backstory");
+      backSel.innerHTML = L.backstories.map((b, i) => `<option value="${i}">${b.slice(0, 62)}...</option>`).join("");
+      backSel.value = String(state.backIdx);
+      document.getElementById("inp-backstory").value = state.backstoryText;
+
+      document.getElementById("inp-anchor").value = state.anchor;
+      document.getElementById("inp-dermal").value = state.dermal;
+
+      // Swatch Editors
+      const swWrap = document.getElementById("swatch-editors");
+      swWrap.innerHTML = "";
+      state.swatches.forEach((sw, i) => {
+        const div = document.createElement("div");
+        div.className = "swatch-edit";
+        const cInp = document.createElement("input");
+        cInp.type = "color";
+        cInp.value = sw.hex;
+        cInp.oninput = (e) => { state.swatches[i].hex = e.target.value; renderPreview(); };
+        const tInp = document.createElement("input");
+        tInp.type = "text";
+        tInp.value = sw.label;
+        tInp.oninput = (e) => { state.swatches[i].label = e.target.value; renderPreview(); };
+        div.appendChild(cInp);
+        div.appendChild(tInp);
+        swWrap.appendChild(div);
+      });
+    }
+
+    function renderPreview() {
+      const L = I18N[state.lang];
+      const code = state.presetId !== "CUSTOM" ? state.presetId : subjectCode(state.name, state.age);
+      const pArch = L.archetypes[state.primary];
+      const sArch = L.archetypes[state.secondary];
+      const pPct = 100 - state.bend;
+      const scores = computeStats();
+
+      document.getElementById("ui-panel01-label").textContent = L.p01Label;
+      document.getElementById("ui-panel04-label").textContent = L.p04Label;
+      document.getElementById("ui-panel08-label").textContent = L.p08Label;
+      document.getElementById("ui-stat-age").textContent = L.statAge;
+      document.getElementById("ui-stat-cm").textContent = L.statCm;
+      document.getElementById("ui-frp-stats-title").textContent = L.frpStatsTitle;
+      document.getElementById("ui-active-traits-title").textContent = L.activeTraitsTitle;
+      document.getElementById("ui-friction-kicker").textContent = L.frictionKicker;
+      document.getElementById("ui-iceberg-kicker").textContent = L.icebergKicker;
+      document.getElementById("tab-cmd").textContent = L.tabCmd;
+      document.getElementById("tab-sheet").textContent = L.tabSheet;
+      document.getElementById("tab-dossier").textContent = L.tabDossier;
+      document.getElementById("btn-copy").textContent = L.copyBtn;
+
+      document.getElementById("out-subject-header").textContent = `${L.refHeaderPrefix} ${code}`;
+      document.getElementById("out-class-pill").textContent = `${pArch.name.toUpperCase()} ${pPct}% × ${sArch.name.toUpperCase()} ${state.bend}%`;
+      document.getElementById("out-cm-strip").textContent = `${state.height} cm`;
+      document.getElementById("out-region-strip").textContent = `${L.modulePrefix} ${state.region}`;
+      document.getElementById("out-name").textContent = state.name;
+      document.getElementById("out-role").textContent = state.role;
+      document.getElementById("out-age-num").textContent = state.age;
+      document.getElementById("out-height-num").textContent = `${state.height}cm`;
+
+      // Reference Image Viewer Toggle for Presets
+      const activePreset = PRESETS.find(p => p.id === state.presetId);
+      const toggleBtn = document.getElementById("btn-toggle-sheet");
+      const viewerBox = document.getElementById("ref-sheet-box");
+      if (activePreset) {
+        toggleBtn.style.display = "inline-block";
+        toggleBtn.textContent = state.showRefImg ? L.hideSheetBtn : L.showSheetBtn;
+        document.getElementById("ref-sheet-img").src = activePreset.img;
+        viewerBox.classList.toggle("visible", state.showRefImg);
+      } else {
+        toggleBtn.style.display = "none";
+        viewerBox.classList.remove("visible");
+      }
+
+      // Stature SVG & Radar SVG
+      document.getElementById("stature-svg-wrap").innerHTML = renderStatureSVG();
+      document.getElementById("radar-svg-wrap").innerHTML = renderRadarSVG(scores);
+
+      // 6 FRP Ability Bars
+      const abWrap = document.getElementById("ability-bars");
+      abWrap.innerHTML = scores.map((sc, i) => `
+        <div class="ability-box">
+          <div class="ability-top">
+            <span class="ability-code">${L.stats[i]}</span>
+            <span class="ability-mod">${sc} (${formatMod(sc)})</span>
+          </div>
+          <div class="ability-bar-bg">
+            <div class="ability-bar-fill" style="width:${sc}%"></div>
+          </div>
+        </div>
+      `).join("");
+
+      // Equipped Persona Mask & Prop Tags
+      const eqWrap = document.getElementById("out-equipped-tags");
+      const tags = [...state.traits.map(i => L.traits[i]), "🖐️ " + L.props[state.propIdx]];
+      eqWrap.innerHTML = tags.map(t => `<span class="tag-pill">${t}</span>`).join("");
+
+      // Swatches Preview
+      document.getElementById("out-swatches").innerHTML = state.swatches.map(sw => `
+        <div class="swatch-card">
+          <div class="swatch-square" style="background:${sw.hex}"></div>
+          <span class="swatch-label">${sw.label}</span>
+        </div>
+      `).join("");
+
+      // Friction & Leak Trigger Text
+      const propText = L.props[state.propIdx];
+      const maskTrait = L.traits[state.traits[0]] || "";
+      document.getElementById("out-obsession-line").innerHTML = `<strong>${L.obsLabel}</strong> ${state.obsessionText}`;
+      document.getElementById("out-dermal-line").innerHTML = `<strong>${L.dermalLabel}</strong> ${state.dermal}`;
+
+      if (state.lang === "tr") {
+        document.getElementById("out-leak-trigger").innerHTML = `<strong>${L.leakLabel}</strong> Kayıt başladığında <em>"${maskTrait}"</em> maskesini korur; ancak konu takıntısına geldiği saniye (${propText.toLowerCase()}) hareketi kesilir, bakışını kameradan kaçırır ve <strong>${pArch.shadow}</strong> gölgesi kısa, devrik cümlelerle dışarı sızar.`;
+        document.getElementById("out-ice-surface").innerHTML = `<strong>${L.ice18Label}</strong> Duyguyu adlandırmak yerine <em>${propText.toLowerCase()}</em> ile oynar ve <strong>"${state.anchor}"</strong> çapa kelimesini eş anlamlıya kaçmadan 3 kez (<em>Ekim → Sürtünme → Ters Yüz Edilmiş Final</em>) vurup videoyu aniden bitirir.`;
+      } else {
+        document.getElementById("out-leak-trigger").innerHTML = `<strong>${L.leakLabel}</strong> Holds <em>"${maskTrait}"</em> mask on camera until encountering their trigger; at that exact beat, interacts sharply with <em>${propText.toLowerCase()}</em>, breaks lens contact for 0.5s, and leaks <strong>${pArch.shadow}</strong> through clipped understatement.`;
+        document.getElementById("out-ice-surface").innerHTML = `<strong>${L.ice18Label}</strong> Displaces unspoken emotion onto <em>${propText.toLowerCase()}</em> and hammers the plain anchor <strong>"${state.anchor}"</strong> across 3 beats (<em>Plant → Friction → Shifted Callback</em>), cutting before any moral summary.`;
+      }
+      document.getElementById("out-ice-submerged").innerHTML = `<strong>${L.ice78Label}</strong> ${state.backstoryText}`;
+
+      // Export Console
+      const outs = buildOutputs(code, scores);
+      document.querySelectorAll("[data-tab]").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === state.activeTab);
+      });
+      document.getElementById("export-box").textContent = outs[state.activeTab];
+    }
+
+    function renderAll() {
+      renderControls();
+      renderPreview();
+    }
+
+    // Wire Event Listeners
+    document.getElementById("lang-en").onclick = () => switchLanguage("en");
+    document.getElementById("lang-tr").onclick = () => switchLanguage("tr");
+    document.getElementById("btn-randomize").onclick = randomizeCharacter;
+    document.getElementById("btn-toggle-sheet").onclick = () => {
+      state.showRefImg = !state.showRefImg;
+      renderPreview();
+    };
+
+    document.getElementById("inp-name").oninput = (e) => { state.presetId = "CUSTOM"; state.name = e.target.value; renderPreview(); };
+    document.getElementById("inp-role").oninput = (e) => { state.role = e.target.value; renderPreview(); };
+    document.getElementById("inp-region").onchange = (e) => { state.region = e.target.value; renderPreview(); };
+    document.getElementById("inp-age").oninput = (e) => {
+      state.presetId = "CUSTOM";
+      state.age = Number(e.target.value);
+      document.getElementById("val-age").textContent = state.age;
+      renderPreview();
+    };
+    document.getElementById("inp-height").oninput = (e) => {
+      state.presetId = "CUSTOM";
+      state.height = Number(e.target.value);
+      document.getElementById("val-height").textContent = state.height + " cm";
+      renderPreview();
+    };
+    document.getElementById("inp-build").onchange = (e) => { state.buildIdx = Number(e.target.value); renderPreview(); };
+    document.getElementById("inp-prop").onchange = (e) => { state.propIdx = Number(e.target.value); renderPreview(); };
+    document.getElementById("inp-primary").onchange = (e) => { state.primary = e.target.value; renderPreview(); };
+    document.getElementById("inp-secondary").onchange = (e) => { state.secondary = e.target.value; renderPreview(); };
+    document.getElementById("inp-bend").oninput = (e) => {
+      state.bend = Number(e.target.value);
+      document.getElementById("val-bend").textContent = `${100 - state.bend}% / ${state.bend}%`;
+      renderPreview();
+    };
+    document.getElementById("sel-obsession").onchange = (e) => {
+      state.obsIdx = Number(e.target.value);
+      state.obsessionText = I18N[state.lang].obsessions[state.obsIdx];
+      document.getElementById("inp-obsession").value = state.obsessionText;
+      renderPreview();
+    };
+    document.getElementById("inp-obsession").oninput = (e) => { state.obsessionText = e.target.value; renderPreview(); };
+    document.getElementById("sel-backstory").onchange = (e) => {
+      state.backIdx = Number(e.target.value);
+      state.backstoryText = I18N[state.lang].backstories[state.backIdx];
+      document.getElementById("inp-backstory").value = state.backstoryText;
+      renderPreview();
+    };
+    document.getElementById("inp-backstory").oninput = (e) => { state.backstoryText = e.target.value; renderPreview(); };
+    document.getElementById("inp-anchor").oninput = (e) => { state.anchor = e.target.value; renderPreview(); };
+    document.getElementById("inp-dermal").oninput = (e) => { state.dermal = e.target.value; renderPreview(); };
+
+    document.querySelectorAll("[data-tab]").forEach(btn => {
+      btn.onclick = () => { state.activeTab = btn.dataset.tab; renderPreview(); };
+    });
+
+    document.getElementById("btn-copy").onclick = () => {
+      const txt = document.getElementById("export-box").textContent;
+      navigator.clipboard.writeText(txt).then(() => {
+        const b = document.getElementById("btn-copy");
+        b.textContent = I18N[state.lang].copiedBtn;
+        setTimeout(() => { b.textContent = I18N[state.lang].copyBtn; }, 1400);
+      });
+    };
+
+    // Initialize
+    loadPreset("KK-31");
+  </script>
+</body>
+</html>
