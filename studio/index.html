@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PERSONA — Freeform FRP Character Forge &amp; Preview Studio</title>
-  <meta name="description" content="Freeform FRP-style AI video character creator with full-spectrum interactive color picker, live metric stature & portrait preview, Jungian Shadow modifiers, and automatic Hemingway Iceberg prompt generation." />
+  <title>PERSONA — Photorealistic FRP Casting Collage &amp; Preview Studio</title>
+  <meta name="description" content="Freeform photorealistic FRP casting collage studio with full 360-degree color spectrum grading for skin, eye iris, hair, and fabric swatches, metric stature scale, Jungian Shadow modifiers, and Hemingway Iceberg prompt generation." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #131416;
-      --bg-elev: #1a1c1f;
+      --bg: #121315;
+      --bg-elev: #191b1e;
       --paper: #212429;
-      --paper-inner: #16181b;
+      --paper-inner: #15171a;
       --draft-bar: #d8d9db;
       --draft-ink: #111214;
       --line: #2e3238;
@@ -53,11 +53,7 @@
       z-index: 40;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
+    .brand { display: flex; align-items: center; gap: 11px; }
 
     .brand-mark {
       font-family: 'IBM Plex Mono', monospace;
@@ -85,12 +81,7 @@
       padding-left: 11px;
     }
 
-    .top-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
+    .top-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
     .btn {
       font-family: 'IBM Plex Mono', monospace;
@@ -113,8 +104,6 @@
       color: #121212;
       font-weight: 600;
     }
-
-    .btn.primary:hover { filter: brightness(1.06); }
 
     .btn.accent-outline {
       background: var(--amber-soft);
@@ -142,18 +131,15 @@
       cursor: pointer;
     }
 
-    .lang-btn.active {
-      background: var(--draft-bar);
-      color: var(--draft-ink);
-    }
+    .lang-btn.active { background: var(--draft-bar); color: var(--draft-ink); }
 
     /* Main Split Workspace */
     .workspace {
-      max-width: 1500px;
+      max-width: 1510px;
       margin: 0 auto;
       padding: 18px 22px 34px;
       display: grid;
-      grid-template-columns: 470px minmax(0, 1fr);
+      grid-template-columns: 455px minmax(0, 1fr);
       gap: 20px;
       align-items: start;
     }
@@ -201,16 +187,12 @@
       border-bottom-color: var(--amber);
     }
 
-    .wb-panel {
-      display: none;
-      padding: 15px 16px;
-    }
-
+    .wb-panel { display: none; padding: 15px 16px; }
     .wb-panel.active { display: block; }
 
     .group-title {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 12.5px;
+      font-size: 12.2px;
       font-weight: 600;
       letter-spacing: 0.05em;
       text-transform: uppercase;
@@ -223,25 +205,10 @@
 
     .group-title:first-child { margin-top: 0; }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      margin-bottom: 10px;
-    }
-
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
     .field:last-child { margin-bottom: 0; }
 
     .field label {
@@ -253,11 +220,7 @@
       align-items: center;
     }
 
-    .mono-val {
-      font-family: 'IBM Plex Mono', monospace;
-      color: var(--text);
-      font-weight: 600;
-    }
+    .mono-val { font-family: 'IBM Plex Mono', monospace; color: var(--text); font-weight: 600; }
 
     input[type="text"], select, textarea {
       width: 100%;
@@ -273,16 +236,33 @@
     }
 
     input[type="text"]:focus, select:focus, textarea:focus { border-color: var(--amber); }
-
     textarea { resize: vertical; min-height: 62px; line-height: 1.45; }
+    input[type="range"] { width: 100%; accent-color: var(--amber); cursor: pointer; }
 
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--amber);
-      cursor: pointer;
+    .upload-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
-    /* Full-Spectrum Interactive Color Picker UI */
+    .upload-label {
+      flex: 1;
+      text-align: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 4px;
+      border: 1px dashed var(--line-strong);
+      background: var(--paper-inner);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+
+    .upload-label:hover { border-color: var(--amber); color: var(--text); }
+
+    /* Full-Spectrum Interactive Color Picker */
     .color-slots {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -319,25 +299,9 @@
       flex-shrink: 0;
     }
 
-    .slot-meta {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .slot-name {
-      font-size: 11px;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .slot-hex {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 9.5px;
-      opacity: 0.8;
-    }
+    .slot-meta { min-width: 0; display: flex; flex-direction: column; }
+    .slot-name { font-size: 11px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .slot-hex { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; opacity: 0.8; }
 
     .spectrum-shell {
       background: var(--paper-inner);
@@ -357,11 +321,7 @@
       touch-action: none;
     }
 
-    #sv-canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
+    #sv-canvas { display: block; width: 100%; height: 100%; }
 
     .sv-cursor {
       position: absolute;
@@ -374,12 +334,7 @@
       pointer-events: none;
     }
 
-    .hue-row {
-      margin-top: 11px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .hue-row { margin-top: 11px; display: flex; align-items: center; gap: 10px; }
 
     .hue-bar-wrap {
       position: relative;
@@ -413,93 +368,25 @@
       flex-shrink: 0;
     }
 
-    .spectrum-readout {
-      margin-top: 10px;
-      display: grid;
-      grid-template-columns: 112px 1fr;
-      gap: 8px;
-      align-items: center;
-    }
+    .spectrum-readout { margin-top: 10px; display: grid; grid-template-columns: 110px 1fr; gap: 8px; align-items: center; }
+    .hsl-strip { margin-top: 7px; display: flex; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--muted); }
 
-    .hsl-strip {
-      margin-top: 7px;
-      display: flex;
-      justify-content: space-between;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10.5px;
-      color: var(--muted);
-    }
+    /* Stat Sliders & Traits */
+    .stat-slider-list { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .stat-slider-item { background: var(--paper-inner); border: 1px solid var(--line); border-radius: 4px; padding: 7px 9px; }
+    .tag-add-row { display: flex; gap: 6px; margin-bottom: 8px; }
+    .chip-pool { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { font-size: 11.5px; padding: 4px 8px; border-radius: 4px; background: var(--amber-soft); border: 1px solid var(--amber); color: #f7c99b; display: inline-flex; align-items: center; gap: 6px; }
+    .chip button { background: none; border: none; color: #f7c99b; cursor: pointer; font-weight: 700; font-size: 12px; line-height: 1; }
+    .quick-sug { font-size: 11px; padding: 4px 8px; border-radius: 4px; background: var(--paper-inner); border: 1px dashed var(--line-strong); color: var(--muted); cursor: pointer; }
+    .quick-sug:hover { border-color: var(--amber); color: var(--text); }
 
-    /* Interactive Stat Allocator */
-    .stat-slider-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-    }
-
-    .stat-slider-item {
-      background: var(--paper-inner);
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      padding: 7px 9px;
-    }
-
-    /* Custom Trait Builder */
-    .tag-add-row {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-
-    .chip-pool {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .chip {
-      font-size: 11.5px;
-      padding: 4px 8px;
-      border-radius: 4px;
-      background: var(--amber-soft);
-      border: 1px solid var(--amber);
-      color: #f7c99b;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .chip button {
-      background: none;
-      border: none;
-      color: #f7c99b;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 12px;
-      line-height: 1;
-    }
-
-    .quick-sug {
-      font-size: 11px;
-      padding: 4px 8px;
-      border-radius: 4px;
-      background: var(--paper-inner);
-      border: 1px dashed var(--line-strong);
-      color: var(--muted);
-      cursor: pointer;
-    }
-
-    .quick-sug:hover {
-      border-color: var(--amber);
-      color: var(--text);
-    }
-
-    /* Right Column: Live FRP Character Sheet Preview */
+    /* RIGHT COLUMN: PHOTOREALISTIC CINEMA CASTING COLLAGE BOARD */
     .sheet-frame {
-      background: var(--draft-bar);
+      background: #d2d1cd;
       padding: 9px;
       border-radius: 4px;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.52);
     }
 
     .sheet-inner {
@@ -509,7 +396,7 @@
     }
 
     .draft-title {
-      background: var(--draft-bar);
+      background: #d8d7d3;
       color: var(--draft-ink);
       border-bottom: 1.5px solid #22252a;
       padding: 8px 14px;
@@ -538,10 +425,10 @@
       border-radius: 3px;
     }
 
-    /* Visual Top Strip: 01 Stature | 04 Live Portrait + FRP Stats | 08 Radar + Swatches */
+    /* Visual Top Strip: 01 Photographic Stature | 04 Photographic Casting Polaroid + FRP Stats | Radar */
     .visual-grid {
       display: grid;
-      grid-template-columns: 185px 1fr 245px;
+      grid-template-columns: 205px 1fr 228px;
       border-bottom: 1px solid var(--line);
     }
 
@@ -559,7 +446,7 @@
     .v-col:last-child { border-right: none; }
 
     .strip-head {
-      background: #272b30;
+      background: #25282d;
       border-bottom: 1px solid var(--line);
       padding: 5px 10px;
       font-family: 'IBM Plex Mono', monospace;
@@ -573,135 +460,159 @@
       align-items: center;
     }
 
-    .stature-canvas-box {
-      background: #b9bbbe;
+    /* Photorealistic Full-Body Stature Stage */
+    .stature-photo-stage {
+      position: relative;
+      background: #9f9fa1;
       flex: 1;
-      min-height: 270px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 6px;
+      min-height: 295px;
+      overflow: hidden;
+      user-select: none;
     }
 
+    .stature-figure-wrap {
+      position: absolute;
+      left: 40px;
+      right: 4px;
+      top: 4.75%;
+      bottom: 3.39%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .stature-photo-scaler {
+      position: relative;
+      height: 85.7%;
+      transition: height 0.14s ease-out;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .stature-photo-scaler img {
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+      display: block;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    }
+
+    .ruler-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* Editorial Polaroid / Contact-Sheet Casting Print */
     .center-card {
-      padding: 12px 14px;
+      padding: 13px 15px;
       display: flex;
       flex-direction: column;
       gap: 11px;
     }
 
-    .portrait-identity-row {
+    .collage-header-row {
       display: grid;
-      grid-template-columns: 108px 1fr;
-      gap: 12px;
+      grid-template-columns: 122px 1fr;
+      gap: 14px;
       align-items: center;
-      padding-bottom: 10px;
+      padding-bottom: 11px;
       border-bottom: 1px solid var(--line);
     }
 
-    .portrait-box {
-      width: 108px;
-      height: 118px;
-      border-radius: 4px;
-      background: #bdbec0;
-      border: 1px solid var(--line-strong);
+    .polaroid-frame {
+      position: relative;
+      background: #e8e5dd;
+      padding: 5px 5px 17px 5px;
+      border-radius: 2px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+      transform: rotate(-1.3deg);
+    }
+
+    .polaroid-tape {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%) rotate(2deg);
+      width: 38px;
+      height: 11px;
+      background: rgba(236, 224, 196, 0.58);
+      border-left: 1px dashed rgba(0,0,0,0.12);
+      border-right: 1px dashed rgba(0,0,0,0.12);
+      z-index: 5;
+    }
+
+    .polaroid-photo-wrap {
+      position: relative;
+      width: 112px;
+      height: 114px;
       overflow: hidden;
+      background: #9c9ea1;
     }
 
-    .char-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 20px;
-      font-weight: 700;
-      line-height: 1.15;
+    .polaroid-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
     }
 
-    .char-role {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
+    .polaroid-grade {
+      position: absolute;
+      inset: 0;
+      mix-blend-mode: soft-light;
+      opacity: 0.25;
+      pointer-events: none;
     }
 
-    .meta-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 7px;
-    }
-
-    .meta-pill {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10.5px;
-      padding: 2px 7px;
-      border-radius: 3px;
-      background: var(--paper-inner);
-      border: 1px solid var(--line-strong);
-      color: #e4e1da;
-    }
-
-    .ability-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-    }
-
-    .ability-card {
-      background: var(--paper-inner);
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      padding: 6px 8px;
-    }
-
-    .ability-head {
+    .polaroid-caption {
+      position: absolute;
+      bottom: 2px;
+      left: 6px;
+      right: 6px;
       display: flex;
       justify-content: space-between;
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 10.5px;
+      font-size: 8.2px;
+      font-weight: 600;
+      color: #2b2d30;
+      letter-spacing: 0.04em;
     }
 
+    .char-title { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; line-height: 1.15; }
+    .char-role { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .meta-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .meta-pill { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; padding: 2px 7px; border-radius: 3px; background: var(--paper-inner); border: 1px solid var(--line-strong); color: #e4e1da; }
+
+    .ability-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .ability-card { background: var(--paper-inner); border: 1px solid var(--line); border-radius: 4px; padding: 6px 8px; }
+    .ability-head { display: flex; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; }
     .ability-mod { color: #f4b97c; font-weight: 600; }
+    .bar-track { height: 4.5px; background: #2b2f36; border-radius: 3px; margin-top: 4px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--amber); border-radius: 3px; transition: width 0.2s ease; }
 
-    .bar-track {
-      height: 4.5px;
-      background: #2b2f36;
-      border-radius: 3px;
-      margin-top: 4px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      background: var(--amber);
-      border-radius: 3px;
-      transition: width 0.2s ease;
-    }
-
-    .equipped-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    .eq-pill {
-      font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 3px;
-      background: #252930;
-      border: 1px solid var(--line-strong);
-      color: #e3dfd6;
-    }
+    .equipped-strip { display: flex; flex-wrap: wrap; gap: 5px; }
+    .eq-pill { font-size: 11px; padding: 3px 8px; border-radius: 3px; background: #252930; border: 1px solid var(--line-strong); color: #e3dfd6; }
 
     .radar-col-body {
-      padding: 10px 10px 12px;
+      padding: 10px 8px 12px;
       background: var(--paper-inner);
       flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
 
-    /* Live Macro Row (Panels 05 Skin, 06 Eye, 07 Hair, 08 Swatches) */
+    /* PHOTOREALISTIC MACRO COLLAGE ROW (Panels 05 Skin, 06 Eye, 07 Hair, 08 Tactile Fabric Swatches) */
     .macro-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -721,34 +632,151 @@
 
     .macro-cell:last-child { border-right: none; }
 
-    .macro-stage {
-      height: 82px;
+    .macro-photo-box {
+      position: relative;
+      height: 102px;
       background: #141619;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       overflow: hidden;
-      padding: 6px;
     }
 
-    .palette-4 {
+    .macro-photo-box img {
       width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Live Photorealistic Macro Tint Overlays */
+    .skin-tint-color {
+      position: absolute;
+      inset: 0;
+      mix-blend-mode: color;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .skin-tint-lum {
+      position: absolute;
+      inset: 0;
+      mix-blend-mode: soft-light;
+      opacity: 0.48;
+      pointer-events: none;
+    }
+
+    /* Exact 1:1 Circular Mask strictly over the real Eye Iris in macro-eye.jpg */
+    .eye-iris-tint-color {
+      position: absolute;
+      height: 47%;
+      aspect-ratio: 1 / 1;
+      top: 52.5%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      mix-blend-mode: color;
+      opacity: 0.95;
+      pointer-events: none;
+      -webkit-mask-image: radial-gradient(circle, #000 66%, transparent 94%);
+      mask-image: radial-gradient(circle, #000 66%, transparent 94%);
+    }
+
+    .eye-iris-tint-depth {
+      position: absolute;
+      height: 46%;
+      aspect-ratio: 1 / 1;
+      top: 52.5%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      mix-blend-mode: multiply;
+      opacity: 0.42;
+      pointer-events: none;
+      -webkit-mask-image: radial-gradient(circle, #000 62%, transparent 92%);
+      mask-image: radial-gradient(circle, #000 62%, transparent 92%);
+    }
+
+    /* Split Linear Mask for real Hair fibers (top 74%) + Forehead skin (bottom 26%) */
+    .hair-tint-mult {
+      position: absolute;
+      inset: 0;
+      mix-blend-mode: multiply;
+      opacity: 0.82;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 82%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 82%);
+    }
+
+    .hair-tint-color {
+      position: absolute;
+      inset: 0;
+      mix-blend-mode: color;
+      opacity: 0.72;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 64%, transparent 84%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 64%, transparent 84%);
+    }
+
+    .macro-film-tag {
+      position: absolute;
+      bottom: 4px;
+      right: 5px;
+      background: rgba(14, 15, 18, 0.72);
+      color: #e4dfd6;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9px;
+      padding: 1px 5px;
+      border-radius: 2px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Tactile Woven Material Swatches (Panel 08) */
+    .palette-stage {
+      height: 102px;
+      background: #cfd0d2;
+      padding: 10px 8px 6px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
+      gap: 6px;
+      align-items: center;
     }
 
     .sw-item { text-align: center; min-width: 0; }
-    .sw-box {
-      height: 36px;
-      border-radius: 3px;
-      border: 1px solid rgba(255,255,255,0.2);
+
+    .sw-fabric {
+      position: relative;
+      height: 54px;
+      border-radius: 2px;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.22);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.18);
     }
+
+    .sw-fabric img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .sw-fabric-mult {
+      position: absolute;
+      inset: 0;
+      mix-blend-mode: multiply;
+      opacity: 0.88;
+    }
+
+    .sw-fabric-col {
+      position: absolute;
+      inset: 0;
+      mix-blend-mode: color;
+      opacity: 0.72;
+    }
+
     .sw-lbl {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 9px;
-      color: var(--muted);
-      margin-top: 3px;
+      font-size: 8.8px;
+      font-weight: 600;
+      color: #202226;
+      margin-top: 4px;
       display: block;
       white-space: nowrap;
       overflow: hidden;
@@ -756,84 +784,30 @@
     }
 
     /* Psychological & Iceberg Row */
-    .psych-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      border-bottom: 1px solid var(--line);
-    }
-
-    @media (max-width: 820px) {
-      .psych-row { grid-template-columns: 1fr; }
-    }
-
-    .psych-box {
-      padding: 12px 14px;
-      border-right: 1px solid var(--line);
-      font-size: 12.4px;
-    }
-
+    .psych-row { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
+    @media (max-width: 820px) { .psych-row { grid-template-columns: 1fr; } }
+    .psych-box { padding: 12px 14px; border-right: 1px solid var(--line); font-size: 12.4px; }
     .psych-box:last-child { border-right: none; }
-
-    .kicker {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 7px;
-    }
-
+    .kicker { font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 7px; }
     .k-red { color: #e6867c; }
     .k-teal { color: #6fc7bc; }
-
-    .ice-card {
-      padding: 8px 10px;
-      border-radius: 4px;
-      margin-bottom: 7px;
-    }
-
+    .ice-card { padding: 8px 10px; border-radius: 4px; margin-bottom: 7px; }
     .ice-card:last-child { margin-bottom: 0; }
-
     .ice-up { background: rgba(78, 165, 154, 0.11); border: 1px solid rgba(78, 165, 154, 0.38); }
     .ice-dn { background: rgba(208, 93, 81, 0.09); border: 1px dashed rgba(208, 93, 81, 0.42); }
 
     /* Export Bar */
-    .export-area {
-      padding: 12px 14px;
-      background: var(--paper-inner);
-    }
-
-    .export-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .code-box {
-      background: #101214;
-      border: 1px solid var(--line-strong);
-      border-radius: 4px;
-      padding: 11px 12px;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11.5px;
-      line-height: 1.5;
-      color: #dde1e8;
-      white-space: pre-wrap;
-      word-break: break-word;
-      max-height: 190px;
-      overflow-y: auto;
-    }
+    .export-area { padding: 12px 14px; background: var(--paper-inner); }
+    .export-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .code-box { background: #101214; border: 1px solid var(--line-strong); border-radius: 4px; padding: 11px 12px; font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; line-height: 1.5; color: #dde1e8; white-space: pre-wrap; word-break: break-word; max-height: 180px; overflow-y: auto; }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
       <span class="brand-mark">PERSONA FRP</span>
-      <h1 id="ui-title">Freeform Character Forge &amp; Preview Studio</h1>
-      <span class="brand-sub" id="ui-sub">Zero Fixed Templates · Full-Spectrum Color Forge · Auto-Synced FRP Sheet</span>
+      <h1 id="ui-title">Freeform Casting Collage &amp; FRP Studio</h1>
+      <span class="brand-sub" id="ui-sub">Photorealistic Macro Collage · Full 360° Color Forge · Auto-Synced Sheet</span>
     </div>
     <div class="top-controls">
       <button type="button" class="btn accent-outline" id="btn-auto-roll">🎲 Auto-Generate All</button>
@@ -849,14 +823,14 @@
     <!-- LEFT: FREEFORM INTERACTIVE WORKBENCH -->
     <section class="workbench" aria-label="Freeform Character Customizer">
       <nav class="wb-tabs" role="tablist">
-        <button type="button" class="wb-tab active" data-wb="body" id="wbt-body">1. Body</button>
-        <button type="button" class="wb-tab" data-wb="colors" id="wbt-colors">2. Colors</button>
+        <button type="button" class="wb-tab" data-wb="body" id="wbt-body">1. Body</button>
+        <button type="button" class="wb-tab active" data-wb="colors" id="wbt-colors">2. Colors</button>
         <button type="button" class="wb-tab" data-wb="psyche" id="wbt-psyche">3. FRP Stats</button>
         <button type="button" class="wb-tab" data-wb="story" id="wbt-story">4. Iceberg</button>
       </nav>
 
-      <!-- TAB 1: IDENTITY, STATURE & APPEARANCE -->
-      <div class="wb-panel active" id="wbp-body">
+      <!-- TAB 1: IDENTITY, STATURE & CASTING PHOTO -->
+      <div class="wb-panel" id="wbp-body">
         <div class="group-title" id="gt-identity">Identity &amp; Cultural Module</div>
         <div class="grid-2">
           <div class="field">
@@ -873,29 +847,26 @@
           <input type="text" id="inp-role" />
         </div>
 
+        <div class="group-title" id="gt-casting">Casting Reference &amp; Custom Photo</div>
+        <div class="upload-strip">
+          <select id="inp-silhouette" style="flex:1;"></select>
+          <label class="upload-label" for="inp-photo-file" id="lbl-upload">📷 Upload Photo</label>
+          <input type="file" id="inp-photo-file" accept="image/*" style="display:none;" />
+        </div>
+
         <div class="group-title" id="gt-stature">Physical Dimensions (Live Scaled)</div>
         <div class="grid-2">
           <div class="field">
-            <label for="inp-age"><span id="lbl-age">Age</span> <span class="mono-val" id="val-age">36</span></label>
-            <input type="range" id="inp-age" min="18" max="85" value="36" />
+            <label for="inp-age"><span id="lbl-age">Age</span> <span class="mono-val" id="val-age">44</span></label>
+            <input type="range" id="inp-age" min="18" max="85" value="44" />
           </div>
           <div class="field">
             <label for="inp-height"><span id="lbl-height">Height</span> <span class="mono-val" id="val-height">178 cm</span></label>
             <input type="range" id="inp-height" min="145" max="205" value="178" />
           </div>
         </div>
-        <div class="grid-2">
-          <div class="field">
-            <label for="inp-frame"><span id="lbl-frame">Shoulder Build</span> <span class="mono-val" id="val-frame">52%</span></label>
-            <input type="range" id="inp-frame" min="20" max="90" value="52" />
-          </div>
-          <div class="field">
-            <label for="inp-asym"><span id="lbl-asym">Micro-Expression</span> <span class="mono-val" id="val-asym">Wry</span></label>
-            <input type="range" id="inp-asym" min="-100" max="100" value="35" />
-          </div>
-        </div>
 
-        <div class="group-title" id="gt-features">Hair, Eyewear &amp; Facial Features</div>
+        <div class="group-title" id="gt-features">Hair, Eyewear &amp; Tactile Prop</div>
         <div class="grid-3">
           <div class="field">
             <label for="inp-hair" id="lbl-hair">Hair Style</label>
@@ -916,10 +887,10 @@
         </div>
       </div>
 
-      <!-- TAB 2: FULL-SPECTRUM COLOR FORGE -->
-      <div class="wb-panel" id="wbp-colors">
+      <!-- TAB 2: FULL-SPECTRUM 360° COLOR FORGE -->
+      <div class="wb-panel active" id="wbp-colors">
         <div class="group-title">
-          <span id="gt-slots">Select Channel to Paint (Full Spectrum)</span>
+          <span id="gt-slots">Select Channel to Grade (Full 360° Spectrum)</span>
         </div>
         <div class="color-slots" id="color-slots"></div>
 
@@ -964,7 +935,7 @@
             <select id="inp-primary"></select>
           </div>
           <div class="field">
-            <label for="inp-secondary" id="lbl-secondary">Shadow Bend</label>
+            <label for="inp-secondary" id="lbl-secondary">Secondary Bend</label>
             <select id="inp-secondary"></select>
           </div>
         </div>
@@ -999,7 +970,7 @@
           <textarea id="inp-backstory" style="min-height:86px;"></textarea>
         </div>
 
-        <div class="group-title" id="gt-repetition">Rule of Repetition (3-Beat Lexical Anchor)</div>
+        <div class="group-title" id="gt-repetition">Rule of Repetition (3-Beat Anchor)</div>
         <div class="field">
           <label for="inp-anchor" id="lbl-anchor">Plain concrete word repeated across 3 beats</label>
           <input type="text" id="inp-anchor" />
@@ -1007,13 +978,13 @@
       </div>
     </section>
 
-    <!-- RIGHT: LIVE AUTO-UPDATING FRP DRAFTING SHEET -->
-    <section class="sheet-frame" aria-label="Live Character Sheet Preview">
+    <!-- RIGHT: PHOTOREALISTIC CINEMA CASTING COLLAGE BOARD -->
+    <section class="sheet-frame" aria-label="Live Photorealistic Casting Collage">
       <div class="sheet-inner">
         <div class="draft-title">
           <div style="display:flex;align-items:center;gap:9px;">
             <span style="font-family:IBM Plex Mono,monospace;font-size:16px;">+</span>
-            <h2 class="subject-code-title" id="out-header">REFERENCE SHEET: SUBJECT OK-36</h2>
+            <h2 class="subject-code-title" id="out-header">REFERENCE SHEET: SUBJECT MV-36</h2>
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
             <span class="class-pill" id="out-class">CREATOR 70% × OUTLAW 30%</span>
@@ -1021,26 +992,43 @@
           </div>
         </div>
 
-        <!-- TOP VISUAL GRID -->
+        <!-- TOP PHOTOGRAPHIC COLLAGE ROW -->
         <div class="visual-grid">
-          <!-- 01. LIVE STATURE SILHOUETTE -->
+          <!-- 01. PHOTOREALISTIC FULL-BODY STATURE COLLAGE -->
           <div class="v-col">
             <div class="strip-head">
-              <span id="sh-01">01. STATURE</span>
+              <span id="sh-01">01. FULL-BODY SCALE</span>
               <span id="out-cm-badge">178 cm</span>
             </div>
-            <div class="stature-canvas-box" id="stature-svg"></div>
+            <div class="stature-photo-stage">
+              <div class="stature-figure-wrap">
+                <div class="stature-photo-scaler" id="stature-scaler">
+                  <img id="img-fullbody" src="../assets/collage/casting-body-m.jpg" alt="Studio Full-Body Reference" />
+                </div>
+              </div>
+              <div class="ruler-overlay" id="ruler-svg"></div>
+            </div>
           </div>
 
-          <!-- 04. LIVE PORTRAIT + FRP ATTRIBUTES -->
+          <!-- 04. TAPED POLAROID CASTING PRINT + FRP ATTRIBUTES -->
           <div class="v-col">
             <div class="strip-head">
-              <span id="sh-04">04. LIVE PORTRAIT &amp; FRP SHEET</span>
+              <span id="sh-04">04. CASTING PRINT &amp; FRP SHEET</span>
               <span id="out-mod-badge">MODULE: TR</span>
             </div>
             <div class="center-card">
-              <div class="portrait-identity-row">
-                <div class="portrait-box" id="portrait-svg"></div>
+              <div class="collage-header-row">
+                <div class="polaroid-frame">
+                  <div class="polaroid-tape"></div>
+                  <div class="polaroid-photo-wrap">
+                    <img id="img-portrait" src="../assets/collage/casting-portrait-m.jpg" alt="85mm Casting Portrait" />
+                    <div class="polaroid-grade" id="portrait-grade"></div>
+                  </div>
+                  <div class="polaroid-caption">
+                    <span>85MM · 5600K</span>
+                    <span id="polaroid-code">OK-44</span>
+                  </div>
+                </div>
                 <div style="min-width:0;">
                   <div class="char-title" id="out-name"></div>
                   <div class="char-role" id="out-role"></div>
@@ -1056,42 +1044,58 @@
           <!-- RADAR -->
           <div class="v-col">
             <div class="strip-head">
-              <span id="sh-radar">PSYCHE RADAR</span>
-              <span id="out-total-pts">PTS</span>
+              <span id="sh-radar">CHARACTER RADAR</span>
+              <span id="out-total-pts">422 PTS</span>
             </div>
             <div class="radar-col-body">
               <div id="radar-svg"></div>
-              <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);text-align:center;" id="out-shadow-badge"></div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:9.8px;color:var(--muted);text-align:center;" id="out-shadow-badge"></div>
             </div>
           </div>
         </div>
 
-        <!-- LIVE MACRO ROW: 05 SKIN | 06 EYE | 07 HAIR | 08 PALETTE -->
+        <!-- PHOTOREALISTIC MACRO COLLAGE ROW: 05 SKIN | 06 EYE | 07 HAIR | 08 WOVEN SWATCHES -->
         <div class="macro-row">
           <div class="macro-cell">
             <div class="strip-head" id="sh-05">05. SKIN TEXTURE</div>
-            <div class="macro-stage" id="macro-skin"></div>
+            <div class="macro-photo-box">
+              <img id="img-macro-skin" src="../assets/collage/macro-skin.jpg" alt="100mm Macro Skin Texture" />
+              <div class="skin-tint-color" id="tint-skin-col"></div>
+              <div class="skin-tint-lum" id="tint-skin-lum"></div>
+              <span class="macro-film-tag" id="tag-skin-hex">#C89D7C</span>
+            </div>
           </div>
+
           <div class="macro-cell">
             <div class="strip-head" id="sh-06">06. EYE COLOR</div>
-            <div class="macro-stage" id="macro-eye"></div>
-          </div>
-          <div class="macro-cell">
-            <div class="strip-head" id="sh-07">07. HAIRCUT</div>
-            <div class="macro-stage" id="macro-hair"></div>
-          </div>
-          <div class="macro-cell">
-            <div class="strip-head" id="sh-08">08. COLOR PALETTE</div>
-            <div class="macro-stage" style="padding:8px 8px 4px;">
-              <div class="palette-4" id="out-palette"></div>
+            <div class="macro-photo-box">
+              <img id="img-macro-eye" src="../assets/collage/macro-eye.jpg" alt="100mm Macro Eye Iris" />
+              <div class="eye-iris-tint-color" id="tint-eye-col"></div>
+              <div class="eye-iris-tint-depth" id="tint-eye-depth"></div>
+              <span class="macro-film-tag" id="tag-eye-hex">#4D6B53</span>
             </div>
+          </div>
+
+          <div class="macro-cell">
+            <div class="strip-head" id="sh-07">07. HAIRCUT &amp; HAIRLINE</div>
+            <div class="macro-photo-box">
+              <img id="img-macro-hair" src="../assets/collage/macro-hair.jpg" alt="100mm Macro Hairline" />
+              <div class="hair-tint-mult" id="tint-hair-mult"></div>
+              <div class="hair-tint-color" id="tint-hair-col"></div>
+              <span class="macro-film-tag" id="tag-hair-hex">#2F2621</span>
+            </div>
+          </div>
+
+          <div class="macro-cell">
+            <div class="strip-head" id="sh-08">08. MATERIAL PALETTE</div>
+            <div class="palette-stage" id="out-palette"></div>
           </div>
         </div>
 
-        <!-- LIVE SHADOW TRIGGER + HEMINGWAY ICEBERG -->
+        <!-- SHADOW BREAKPOINT + HEMINGWAY ICEBERG -->
         <div class="psych-row">
           <div class="psych-box">
-            <div class="kicker k-red" id="k-shadow">Shadow Obsession &amp; On-Camera Leak</div>
+            <div class="kicker k-red" id="k-shadow">Shadow Obsession &amp; On-Camera Trigger</div>
             <div id="out-obs-text" style="margin-bottom:8px;"></div>
             <div id="out-leak-text"></div>
           </div>
@@ -1119,30 +1123,25 @@
   </main>
 
   <script>
-    /* ========= FULL-SPECTRUM HSV <-> RGB <-> HEX ENGINE ========= */
+    /* ========= FULL-SPECTRUM HSV <-> RGB <-> HEX ========= */
     function hsvToRgb(h, s, v) {
       s /= 100; v /= 100;
-      const c = v * s;
-      const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
-      const m = v - c;
+      const c = v * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = v - c;
       let r = 0, g = 0, b = 0;
-      if (h < 60) { r = c; g = x; }
-      else if (h < 120) { r = x; g = c; }
-      else if (h < 180) { g = c; b = x; }
-      else if (h < 240) { g = x; b = c; }
-      else if (h < 300) { r = x; b = c; }
-      else { r = c; b = x; }
+      if (h < 60) [r, g] = [c, x];
+      else if (h < 120) [r, g] = [x, c];
+      else if (h < 180) [g, b] = [c, x];
+      else if (h < 240) [g, b] = [x, c];
+      else if (h < 300) [r, b] = [x, c];
+      else [r, b] = [c, x];
       return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
     }
 
-    function rgbToHex(r, g, b) {
-      return "#" + [r, g, b].map(v => Math.max(0, Math.min(255, v)).toString(16).padStart(2, "0")).join("");
-    }
-
-    function hexToRgb(hex) {
+    const rgbToHex = (r, g, b) => "#" + [r, g, b].map(v => Math.max(0, Math.min(255, v)).toString(16).padStart(2, "0")).join("");
+    const hexToRgb = hex => {
       const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
       return m ? [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)] : [128, 128, 128];
-    }
+    };
 
     function rgbToHsv(r, g, b) {
       r /= 255; g /= 255; b /= 255;
@@ -1154,8 +1153,7 @@
         else h = 60 * ((r - g) / d + 4);
       }
       if (h < 0) h += 360;
-      const s = max === 0 ? 0 : (d / max) * 100;
-      return [Math.round(h), Math.round(s), Math.round(max * 100)];
+      return [Math.round(h), Math.round(max === 0 ? 0 : (d / max) * 100), Math.round(max * 100)];
     }
 
     function rgbToHsl(r, g, b) {
@@ -1165,70 +1163,56 @@
       if (max !== min) {
         const d = max - min;
         s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-        if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
-        else if (max === g) h = (b - r) / d + 2;
-        else h = (r - g) / d + 4;
-        h *= 60;
+        h = (max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60;
       }
       return [Math.round(h), Math.round(s * 100), Math.round(l * 100)];
     }
 
-    /* ========= PURE EN & PURE TR DICTIONARIES ========= */
     const I18N = {
       en: {
-        title: "Freeform Character Forge & Preview Studio",
-        sub: "Zero Fixed Templates · Full-Spectrum Color Forge · Auto-Synced FRP Sheet",
-        roll: "🎲 Auto-Generate All",
-        reset: "↺ Reset Blank",
-        wbTabs: { body: "1. Body", colors: "2. Colors", psyche: "3. FRP Stats", story: "4. Iceberg" },
+        title: "Freeform Casting Collage & FRP Studio",
+        sub: "Photorealistic Macro Collage · Full 360° Color Forge · Auto-Synced Sheet",
+        roll: "🎲 Auto-Generate All", reset: "↺ Reset Blank",
+        wbTabs: { body: "1. Casting", colors: "2. Colors", psyche: "3. FRP Stats", story: "4. Iceberg" },
         gtIdentity: "Identity & Cultural Module",
-        lblName: "Character Name",
-        lblRegion: "Regional Module",
-        lblRole: "Occupation & Milieu",
-        gtStature: "Physical Dimensions (Live Scaled)",
-        lblAge: "Age",
-        lblHeight: "Height",
-        lblFrame: "Shoulder Build",
-        lblAsym: "Micro-Expression",
-        gtFeatures: "Hair, Eyewear & Facial Features",
-        lblHair: "Hair Style",
-        lblGlasses: "Eyewear",
-        lblBeard: "Facial Hair",
-        lblProp: "Signature Tactile Prop / Hand Habit",
-        gtSlots: "Select Channel to Paint (Full 360° Spectrum)",
+        lblName: "Character Name", lblRegion: "Regional Module", lblRole: "Occupation & Milieu",
+        gtCasting: "Studio Casting Figure & Custom Upload",
+        silOpts: { f: "Female Studio Reference", m: "Male Studio Reference" },
+        lblUpload: "📷 Upload Photo",
+        gtStature: "Age & Metric Height (Live Scaled)",
+        lblAge: "Age", lblHeight: "Height",
+        gtFeatures: "Hair, Eyewear & Tactile Prop",
+        lblHair: "Hair Cut", lblGlasses: "Eyewear", lblBeard: "Facial Hair", lblProp: "Signature Tactile Prop / Hand Habit",
+        gtSlots: "Select Area to Color-Grade (360° Spectrum)",
         gtDermal: "Dermal & Macro Texture Notes",
-        gtJung: "Jungian Class & Shadow Bend",
-        btnSync: "Auto-Sync Stats",
-        lblPrimary: "Primary Archetype",
-        lblSecondary: "Shadow Bend",
-        lblBend: "Primary / Bend Ratio",
-        gtManualStats: "Direct FRP Attribute Sliders (Auto + Manual)",
-        gtTraits: "Persona Mask Traits (Type & Add Any Trait)",
-        traitPh: "Type a custom Persona trait and press Enter...",
-        gtObs: "Core Obsession / Shadow Trigger",
+        gtJung: "Jungian Archetype & Secondary Bend", btnSync: "Auto-Sync Stats",
+        lblPrimary: "Primary Archetype", lblSecondary: "Secondary Bend", lblBend: "Blend Ratio",
+        gtManualStats: "FRP Attribute Sliders (Auto + Manual)",
+        gtTraits: "Persona Mask Traits (Type & Add Any)",
+        traitPh: "Type a custom trait and press Enter...",
+        gtObs: "Core Obsession & Breakpoint",
         lblObs: "What instantly breaks their composure on camera?",
         gtBack: "Submerged 7/8 Iceberg Backstory",
         lblBack: "Hidden emotional history (NEVER spoken aloud)",
-        gtRep: "Rule of Repetition (3-Beat Lexical Anchor)",
+        gtRep: "Rule of Repetition (3-Beat Anchor Word)",
         lblAnc: "Plain concrete word repeated across 3 beats",
-        sh01: "01. STATURE", sh04: "04. LIVE PORTRAIT & FRP SHEET", shRadar: "PSYCHE RADAR",
-        sh05: "05. SKIN TEXTURE", sh06: "06. EYE COLOR", sh07: "07. HAIRCUT", sh08: "08. COLOR PALETTE",
-        kShadow: "Shadow Obsession & On-Camera Leak",
+        sh01: "01. FULL-BODY SCALE", sh04: "04. CASTING PRINT & FRP SHEET", shRadar: "CHARACTER RADAR",
+        sh05: "05. SKIN TEXTURE", sh06: "06. EYE COLOR", sh07: "07. HAIRCUT & HAIRLINE", sh08: "08. MATERIAL PALETTE",
+        kShadow: "Obsession & On-Camera Breakpoint",
         kIce: "Hemingway Iceberg (1/8 vs 7/8) & Repetition",
         expCmd: "/persona Command", expSheet: "8-Panel Sheet Prompt", expDossier: "FRP Markdown",
         copy: "Copy Output", copied: "✓ Copied!",
         refPrefix: "REFERENCE SHEET: SUBJECT", modPrefix: "MODULE:",
-        exprLabels: ["Guarded", "Neutral", "Wry Half-Smirk"],
         regions: { TR: "TR — Turkey", US: "US — United States", UK: "UK — United Kingdom", CN: "CN — Mandarin" },
         hairOpts: ["Short Textured", "Curly Tousled", "Swept Wavy", "Low Bun / Tied", "Cropped / Buzz"],
         glassOpts: ["None", "Clear Acetate", "Round Bold", "Thin Wire", "Horn-Rimmed"],
         beardOpts: ["Clean", "3-Day Stubble", "Neat Moustache", "Full Short Beard"],
-        slotNames: { skin: "Skin Tone", eye: "Eye Iris", hair: "Hair Color", jacket: "Outerwear", inner: "Inner Base", accent: "Accent / Shoes" },
-        stats: ["MASK", "LEAK", "CRAFT", "IRONY", "WARM", "PACE"],
-        suggestedTraits: ["Breaks Gaze Up-Left", "2mm Eyebrow Arch", "Aborts Formal Clauses", "Zero Presenter Hype", "Peers Over Glasses", "Crooked Dry Smirk"],
+        slotNames: { skin: "Skin Tone", eye: "Eye Iris", hair: "Hair Color", jacket: "Outerwear", inner: "Inner Base", accent: "Accent / Boots" },
+        stats: ["MASK", "SHADOW", "CRAFT", "IRONY", "WARM", "PACE"],
+        suggestedTraits: ["Breaks Gaze Up-Left", "2mm Eyebrow Arch", "Aborts Formal Clauses", "Zero Presenter Hype", "Peers Over Glasses", "Dry Half-Smirk"],
         archetypes: {
           Creator: { n: "Creator", sh: "Perfectionist Paralysis", s: [64, 72, 94, 66, 58, 65] },
-          Ruler: { n: "Ruler", sh: "Micromanaging Rigidity", s: [92, 68, 86, 70, 44, 58] },
+          Ruler: { n: "Ruler", sh: "Over-Controlling Rigidity", s: [92, 68, 86, 70, 44, 58] },
           Sage: { n: "Sage", sh: "Elegiac Pedantry", s: [86, 62, 90, 74, 54, 46] },
           Magician: { n: "Magician", sh: "Protective Bluntness", s: [78, 72, 82, 76, 74, 60] },
           Outlaw: { n: "Outlaw", sh: "Knee-Jerk Contrarianism", s: [48, 90, 72, 92, 48, 78] },
@@ -1242,32 +1226,23 @@
         }
       },
       tr: {
-        title: "Özgür FRP Karakter Atölyesi ve Önizleme Paneli",
-        sub: "Hazır Şablon Yok · Tam Skala Renk Seçici · Otomatik FRP Kartı",
-        roll: "🎲 Her Şeyi Otomatik Üret",
-        reset: "↺ Formu Temizle",
+        title: "Özgür FRP Kolaj ve Karakter Atölyesi",
+        sub: "Gerçekçi Stüdyo Kolajı · Tam 360° Renk Skalası · Otomatik FRP Kartı",
+        roll: "🎲 Her Şeyi Otomatik Üret", reset: "↺ Formu Temizle",
         wbTabs: { body: "1. Fizik", colors: "2. Renkler", psyche: "3. FRP Güç", story: "4. Buzdağı" },
         gtIdentity: "Kimlik ve Kültürel Modül",
-        lblName: "Karakter Adı",
-        lblRegion: "Kültürel Modül",
-        lblRole: "Meslek ve Sosyal Çevre",
-        gtStature: "Fiziksel Ölçüler (Canlı Ölçeklenir)",
-        lblAge: "Yaş",
-        lblHeight: "Boy",
-        lblFrame: "Omuz / Vücut Yapısı",
-        lblAsym: "Mimik Tonu",
-        gtFeatures: "Saç, Gözlük ve Yüz Detayları",
-        lblHair: "Saç Kesimi",
-        lblGlasses: "Gözlük",
-        lblBeard: "Sakal / Bıyık",
-        lblProp: "İmza Obje / El Alışkanlığı",
+        lblName: "Karakter Adı", lblRegion: "Kültürel Modül", lblRole: "Meslek ve Sosyal Çevre",
+        gtCasting: "Stüdyo Silüeti ve Kendi Fotoğrafın",
+        silOpts: { m: "Erkek Stüdyo Referansı", f: "Kadın Stüdyo Referansı" },
+        lblUpload: "📷 Fotoğraf Yükle",
+        gtStature: "Yaş ve Metrik Boy (Canlı Ölçeklenir)",
+        lblAge: "Yaş", lblHeight: "Boy",
+        gtFeatures: "Saç, Gözlük ve İmza Obje",
+        lblHair: "Saç Kesimi", lblGlasses: "Gözlük", lblBeard: "Sakal / Bıyık", lblProp: "İmza Obje / El Alışkanlığı",
         gtSlots: "Rengini Değiştireceğin Alanı Seç (360° Skala)",
         gtDermal: "Makro Cilt ve Göz Dokusu Notu",
-        gtJung: "Jung Arketipi ve İkincil Bükme",
-        btnSync: "Arketipten Eşitle",
-        lblPrimary: "Ana Arketip",
-        lblSecondary: "İkincil Arketip",
-        lblBend: "Karışım Oranı",
+        gtJung: "Jung Arketipi ve İkincil Bükme", btnSync: "Arketipten Eşitle",
+        lblPrimary: "Ana Arketip", lblSecondary: "İkincil Arketip", lblBend: "Karışım Oranı",
         gtManualStats: "FRP Karakter Özellikleri (Otomatik + Manuel)",
         gtTraits: "Persona Maskesi Özellikleri (İstediğini Yaz & Ekle)",
         traitPh: "Yeni persona özelliği yazıp Enter'a bas...",
@@ -1277,19 +1252,18 @@
         lblBack: "Gizli duygusal geçmiş (Diyalogda ASLA söylenmez)",
         gtRep: "Tekrar Kuralı (3 Adımlı Odak Kelime)",
         lblAnc: "3 adımda eş anlamlıya kaçmadan tekrarlanacak somut kelime",
-        sh01: "01. BOY ÖLÇEĞİ", sh04: "04. CANLI PORTRE VE FRP KARTI", shRadar: "KARAKTER RADARI",
-        sh05: "05. CİLT DOKUSU", sh06: "06. GÖZ RENGİ", sh07: "07. SAÇ ÇİZGİSİ", sh08: "08. RENK PALETİ",
+        sh01: "01. TAM BOY ÖLÇEĞİ", sh04: "04. STÜDYO PORTRE VE FRP KARTI", shRadar: "KARAKTER RADARI",
+        sh05: "05. CİLT DOKUSU", sh06: "06. GÖZ RENGİ", sh07: "07. SAÇ ÇİZGİSİ", sh08: "08. KUMAŞ PALETİ",
         kShadow: "Takıntı ve Kamera Önü Kırılma Noktası",
-        kIce: "Hemingway Buzdağı (1/8 vs 7/8) ve Tekrar Kuralı",
+        kIce: "Hemingway Buzdağı (1/8 / 7/8) ve Tekrar Kuralı",
         expCmd: "/persona Komutu", expSheet: "8 Panelli Tablo Promptu", expDossier: "FRP Dosyası (MD)",
         copy: "Çıktıyı Kopyala", copied: "✓ Kopyalandı!",
         refPrefix: "REFERANS TABLOSU: ÖZNE", modPrefix: "MODÜL:",
-        exprLabels: ["Mesafeli", "Nötr", "Hafif Alaycı"],
         regions: { TR: "TR — Türkiye", US: "US — ABD", UK: "UK — Birleşik Krallık", CN: "CN — Mandarin" },
         hairOpts: ["Kısa Dokulu", "Dağınık Kıvırcık", "Arkaya Dalgalı", "Ense Topuz", "Çok Kısa / Kazınmış"],
         glassOpts: ["Yok", "Şeffaf Asetat", "Yuvarlak Kalın", "İnce Tel Çerçeve", "Kemik Çerçeve"],
         beardOpts: ["Temiz Tıraş", "3 Günlük Kirli Sakal", "İnce Bıyık", "Kısa Tam Sakal"],
-        slotNames: { skin: "Ten Rengi", eye: "Göz İrisi", hair: "Saç Rengi", jacket: "Dış Kıyafet", inner: "İç Katman", accent: "Aksesuar / Ayakkabı" },
+        slotNames: { skin: "Ten Rengi", eye: "Göz İrisi", hair: "Saç Rengi", jacket: "Dış Kıyafet", inner: "İç Katman", accent: "Aksesuar / Bot" },
         stats: ["MASKE", "GÖLGE", "ZANAAT", "İRONİ", "ŞEFKAT", "TEMPO"],
         suggestedTraits: ["Yukarı-Sola Göz Kaçırma", "2mm Tek Kaş Kaldırma", "Resmi Cümleyi Yarıda Kesme", "Sıfır Sunucu Coşkusu", "Gözlük Üstünden Bakış", "Hafif Alaycı Tebessüm"],
         archetypes: {
@@ -1314,20 +1288,20 @@
 
     let state = {
       lang: initialLang,
-      wbTab: "colors", // Open on Colors or Body? Let's start on body, but keep Colors 1 click away (and we can showcase Colors in screenshot!)
+      wbTab: params.get("tab") || "colors",
       expTab: "cmd",
-      activeSlot: "jacket",
+      activeSlot: "eye",
+      silhouette: initialLang === "tr" ? "m" : "f",
+      customPhotoUrl: null,
       name: initialLang === "tr" ? "Orhan Kantarcı" : "Maren Vance",
       role: initialLang === "tr" ? "Emekli Deniz Motorları Ustası · İzmir" : "Forensic Botanist · Willamette Valley",
       region: initialLang === "tr" ? "TR" : "US",
-      age: 44,
-      height: 178,
-      frame: 54,
-      asym: 35,
-      hairStyle: 1,
-      glasses: 1,
+      age: initialLang === "tr" ? 42 : 36,
+      height: initialLang === "tr" ? 180 : 171,
+      hairStyle: 0,
+      glasses: 0,
       beard: initialLang === "tr" ? 1 : 0,
-      prop: initialLang === "tr" ? "Kararmış pirinç kumpas" : "Steel field tweezers & moss notebook",
+      prop: initialLang === "tr" ? "Kararmış pirinç kumpas" : "Steel specimen tweezers & field notebook",
       primary: "Creator",
       secondary: "Outlaw",
       bend: 30,
@@ -1340,25 +1314,22 @@
         : "True-crime podcasts claiming one rare fern spore gives an exact GPS street address before lunch.",
       backstory: initialLang === "tr"
         ? "İki kış önce kaybettiği ortağının ayarı kaçık tork anahtarını hâlâ tezgah çivisinde tutar; kiraya sıkışsa da yasından tek kelime etmeden koleksiyoncuları geri çevirir."
-        : "Spent four unpaid winters logging creek weeds nobody funded; keeps every sample jar labeled in her own shorthand so nobody can flatten messy field reality into a neat soundbite.",
+        : "Spent four unpaid winters logging creek weeds nobody funded; keeps every sample jar labeled in her own shorthand so nobody flattens field reality into a soundbite.",
       anchor: initialLang === "tr" ? "iki milim" : "forty thousand",
       dermal: initialLang === "tr"
         ? "Doğal yanak gözenekleri, güneş görmüş göz çevresi çizgileri, hafif asimetrik kaş"
         : "Unretouched cheek pores, faint left-brow scar, fine periocular lines",
       colors: {
         skin:   { hex: "#c89d7c", label: initialLang === "tr" ? "Buğday Ten" : "Warm Olive" },
-        eye:    { hex: "#4d6b53", label: initialLang === "tr" ? "Ela Yeşil" : "Hazel Green" },
-        hair:   { hex: "#2f2621", label: initialLang === "tr" ? "Koyu Kestane" : "Dark Chestnut" },
-        jacket: { hex: "#2e4a56", label: initialLang === "tr" ? "Petrol Kanvas" : "Slate Canvas" },
-        inner:  { hex: "#d6cfc2", label: initialLang === "tr" ? "Ham Keten" : "Raw Linen" },
-        accent: { hex: "#a85428", label: initialLang === "tr" ? "Yanık Deri" : "Rust Leather" }
+        eye:    { hex: "#2f7a5f", label: initialLang === "tr" ? "Zümrüt Ela" : "Emerald Hazel" },
+        hair:   { hex: "#2b221e", label: initialLang === "tr" ? "Koyu Kestane" : "Dark Chestnut" },
+        jacket: { hex: "#2f5463", label: initialLang === "tr" ? "Petrol Kanvas" : "Slate Canvas" },
+        inner:  { hex: "#dfd8cb", label: initialLang === "tr" ? "Ham Keten" : "Raw Linen" },
+        accent: { hex: "#9c4b22", label: initialLang === "tr" ? "Yanık Deri" : "Rust Leather" }
       }
     };
 
-    if (params.get("tab")) state.wbTab = params.get("tab");
-
-    /* Active HSV tracked for the currently selected color channel */
-    let activeHSV = [200, 47, 34];
+    let activeHSV = [158, 61, 48];
 
     function syncActiveHsvFromSlot() {
       const rgb = hexToRgb(state.colors[state.activeSlot].hex);
@@ -1392,130 +1363,62 @@
       return (m >= 0 ? "+" : "") + m;
     }
 
-    /* ========= PROCEDURAL AUTO-GENERATOR (ZERO PRESET LISTS) ========= */
     function autoGenerateAll() {
       const isTR = state.lang === "tr";
-      const firstTR = ["Tarık", "Selin", "Kerem", "Defne", "Meral", "Ercan", "Zeynep", "Haluk"];
-      const lastTR = ["Kantarcı", "Bakırcı", "Kıyıoğlu", "Dumanlı", "Meriç", "Alkan", "Sözeri", "Yalçın"];
-      const jobsTR = [
-        "Mekanik Saat Restoratörü · Karaköy",
-        "Gece Acil Veterineri · Alsancak",
-        "Akustik Yapı Mühendisi · Kadıköy",
-        "Nadir Harita Konservatörü · Beyoğlu",
-        "Deniz Motorları Ustası · Urla",
-        "Bağımsız Ses Tasarımcısı · Moda"
-      ];
-      const propsTR = ["Pirinç kumpas", "Yarım dolu ince belli çay bardağı", "Çizik deri not defteri", "Mekanik kurşun kalem", "Gümüş işaret parmağı yüzüğü"];
-      const obsTR = [
-        "Yük binen dişliye plastik koyup kutuya 'ömürlük döküm' yazılması.",
-        "İnternet forumu okuyup profesyonel müdahaleyi üç gün geciktirenler.",
-        "Doksan yıllık zanaatı 'eski moda' deyip ucuz şablonla değiştiren kurullar.",
-        "Kamera ışığı yandığı an spiker sesine geçen yapay sunucular."
-      ];
-      const backTR = [
-        "Ustasından kalan tezgahı kirası yüzünden kapatmamak için gece işlerini kabul ediyor ama bunu kimseye belli etmiyor.",
-        "Gençliğinde bir ihmal yüzünden kaybettiği ilk vakayı hiç unutmadı; sert görünmesinin tek sebebi aynı hatayı tekrar görmemek.",
-        "On yıl çalıştığı kurumsal ajanstan yalan bir kampanyaya imza atmayı reddedip ayrıldı; estetik katılığı aslında bir savunma kalkanı."
-      ];
-      const ancTR = ["iki milim", "kırk satır", "ayar", "ezber", "güvenli", "ses"];
-
-      const firstEN = ["Maren", "Arthur", "Clara", "Devon", "Nadia", "Gideon", "Hannah", "Tomas"];
-      const lastEN = ["Vance", "Pendelton", "Kowalski", "Mercer", "Okafor", "Harrow", "Lindqvist", "Bramwell"];
-      const jobsEN = [
-        "Forensic Botanist · Oregon",
-        "Acoustic Structural Engineer · Manchester",
-        "Vintage Camera Restorer · Brooklyn",
-        "Maritime Cartographer · Bristol",
-        "Night-Shift ER Triage Nurse · Chicago",
-        "Analog Synth Technician · Portland"
-      ];
-      const propsEN = ["Steel specimen tweezers", "Brass vernier caliper", "Dog-eared grid notebook", "Chipped ceramic mug", "Mechanical drafting pencil"];
-      const obsEN = [
-        "40-line wrapper scripts marketed as 'proprietary neural breakthroughs'.",
-        "TV forensics claiming one crushed leaf reveals an exact street address by noon.",
-        "Boards replacing 90-year-old typographic crests with beige oat-milk minimalism.",
-        "People switching into fake broadcast-anchor cadence the second a lens powers on."
-      ];
-      const backEN = [
-        "Turned down high-salary corporate work out of quiet craft pride; stays up past midnight fixing strangers' tools while claiming they just couldn't sleep.",
-        "Kept a late mentor's slightly miscalibrated wrench on the bench hook for three years; turns down every collector without ever naming the loss.",
-        "Remembers being terrified and over-rehearsed at twenty-two, which is why stiff polish immediately makes them drop their guard."
-      ];
-      const ancEN = ["forty lines", "two millimeters", "safe", "rehearsed", "calibration", "voice"];
-
       const pick = arr => arr[Math.floor(Math.random() * arr.length)];
       const archKeys = Object.keys(I18N[state.lang].archetypes);
-      const pKey = pick(archKeys);
-      let sKey = pick(archKeys);
-      if (sKey === pKey) sKey = archKeys[(archKeys.indexOf(pKey) + 4) % archKeys.length];
-
-      state.age = 22 + Math.floor(Math.random() * 52);
-      state.height = 154 + Math.floor(Math.random() * 44);
-      state.frame = 32 + Math.floor(Math.random() * 48);
-      state.asym = Math.floor(Math.random() * 160) - 80;
+      state.primary = pick(archKeys);
+      state.secondary = archKeys[(archKeys.indexOf(state.primary) + 4) % archKeys.length];
+      state.silhouette = pick(["m", "f"]);
+      state.customPhotoUrl = null;
+      state.age = 24 + Math.floor(Math.random() * 44);
+      state.height = state.silhouette === "m" ? (170 + Math.floor(Math.random() * 24)) : (156 + Math.floor(Math.random() * 24));
       state.hairStyle = Math.floor(Math.random() * 5);
       state.glasses = Math.floor(Math.random() * 5);
-      state.beard = Math.floor(Math.random() * 4);
-      state.primary = pKey;
-      state.secondary = sKey;
-      state.bend = [20, 25, 30, 35, 40][Math.floor(Math.random() * 5)];
+      state.beard = state.silhouette === "m" ? Math.floor(Math.random() * 4) : 0;
+      state.bend = pick([20, 25, 30, 35, 40]);
       autoSyncStatsFromArchetype();
 
-      // Generate cohesive full-spectrum palette
       const mainHue = Math.floor(Math.random() * 360);
-      const accentHue = (mainHue + 150 + Math.floor(Math.random() * 60)) % 360;
-      const skinRgb = hsvToRgb(22 + Math.floor(Math.random() * 14), 24 + Math.floor(Math.random() * 28), 58 + Math.floor(Math.random() * 32));
-      const eyeRgb = hsvToRgb(pick([28, 38, 110, 155, 205]), 28 + Math.floor(Math.random() * 32), 34 + Math.floor(Math.random() * 24));
-      const hairRgb = state.age > 56
-        ? hsvToRgb(35, 6, 72 + Math.floor(Math.random() * 18))
-        : hsvToRgb(22 + Math.floor(Math.random() * 20), 25 + Math.floor(Math.random() * 35), 14 + Math.floor(Math.random() * 28));
-      const jackRgb = hsvToRgb(mainHue, 32 + Math.floor(Math.random() * 35), 26 + Math.floor(Math.random() * 24));
-      const innRgb = hsvToRgb((mainHue + 20) % 360, 8 + Math.floor(Math.random() * 14), 76 + Math.floor(Math.random() * 16));
-      const accRgb = hsvToRgb(accentHue, 48 + Math.floor(Math.random() * 34), 48 + Math.floor(Math.random() * 28));
+      const accHue = (mainHue + 150 + Math.floor(Math.random() * 60)) % 360;
+      state.colors.skin.hex = rgbToHex(...hsvToRgb(22 + Math.floor(Math.random() * 14), 24 + Math.floor(Math.random() * 28), 62 + Math.floor(Math.random() * 26)));
+      state.colors.eye.hex = rgbToHex(...hsvToRgb(pick([28, 42, 130, 165, 205]), 45 + Math.floor(Math.random() * 30), 38 + Math.floor(Math.random() * 24)));
+      state.colors.hair.hex = rgbToHex(...hsvToRgb(24 + Math.floor(Math.random() * 18), 25 + Math.floor(Math.random() * 32), state.age > 56 ? 78 : 16 + Math.floor(Math.random() * 26)));
+      state.colors.jacket.hex = rgbToHex(...hsvToRgb(mainHue, 38 + Math.floor(Math.random() * 34), 28 + Math.floor(Math.random() * 26)));
+      state.colors.inner.hex = rgbToHex(...hsvToRgb((mainHue + 20) % 360, 8 + Math.floor(Math.random() * 14), 78 + Math.floor(Math.random() * 14)));
+      state.colors.accent.hex = rgbToHex(...hsvToRgb(accHue, 48 + Math.floor(Math.random() * 32), 46 + Math.floor(Math.random() * 26)));
 
-      state.colors.skin.hex = rgbToHex(...skinRgb);
-      state.colors.eye.hex = rgbToHex(...eyeRgb);
-      state.colors.hair.hex = rgbToHex(...hairRgb);
-      state.colors.jacket.hex = rgbToHex(...jackRgb);
-      state.colors.inner.hex = rgbToHex(...innRgb);
-      state.colors.accent.hex = rgbToHex(...accRgb);
-
-      const sug = [...I18N[state.lang].suggestedTraits].sort(() => Math.random() - 0.5);
-      state.traits = sug.slice(0, 3);
-
+      state.traits = [...I18N[state.lang].suggestedTraits].sort(() => Math.random() - 0.5).slice(0, 3);
       if (isTR) {
-        state.name = pick(firstTR) + " " + pick(lastTR);
-        state.role = pick(jobsTR);
+        const fNames = state.silhouette === "m" ? ["Tarık", "Kerem", "Orhan", "Ercan", "Haluk"] : ["Selin", "Defne", "Meral", "Zeynep", "Nihan"];
+        state.name = pick(fNames) + " " + pick(["Kantarcı", "Bakırcı", "Kıyıoğlu", "Dumanlı", "Alkan"]);
+        state.role = pick(["Saat Restoratörü · Karaköy", "Acil Veterineri · Alsancak", "Akustik Mühendis · Kadıköy", "Harita Konservatörü · Beyoğlu", "Deniz Motorları Ustası · Urla"]);
         state.region = "TR";
-        state.prop = pick(propsTR);
-        state.obsession = pick(obsTR);
-        state.backstory = pick(backTR);
-        state.anchor = pick(ancTR);
+        state.prop = pick(["Kararmış pirinç kumpas", "İnce belli çay bardağı", "Çizik deri not defteri", "Mekanik kurşun kalem"]);
+        state.obsession = pick(["Yük binen dişliye plastik koyup kutuya 'ömürlük' yazılması.", "Kayıt ışığı yanınca yapay spiker sesine geçilmesi.", "İnternet forumu okuyup tedaviyi üç gün geciktirenler."]);
+        state.backstory = pick(["Ustasından kalan tezgahı kapatmamak için gece işlerini kabul ediyor ama bunu kimseye belli etmiyor.", "Gençliğinde bir ihmal yüzünden kaybettiği ilk vakayı unutmadı; sert duruşu aynı hatayı bir daha görmemek için."]);
+        state.anchor = pick(["iki milim", "kırk satır", "ayar", "ezber", "ses"]);
       } else {
-        state.name = pick(firstEN) + " " + pick(lastEN);
-        state.role = pick(jobsEN);
+        const fNames = state.silhouette === "m" ? ["Arthur", "Devon", "Gideon", "Tomas"] : ["Maren", "Clara", "Nadia", "Hannah"];
+        state.name = pick(fNames) + " " + pick(["Vance", "Pendelton", "Mercer", "Harrow", "Okafor"]);
+        state.role = pick(["Forensic Botanist · Oregon", "Acoustic Engineer · Manchester", "Vintage Camera Restorer · Brooklyn", "Maritime Cartographer · Bristol"]);
         state.region = pick(["US", "UK", "TR", "CN"]);
-        state.prop = pick(propsEN);
-        state.obsession = pick(obsEN);
-        state.backstory = pick(backEN);
-        state.anchor = pick(ancEN);
+        state.prop = pick(["Steel specimen tweezers", "Brass vernier caliper", "Dog-eared grid notebook", "Chipped ceramic mug"]);
+        state.obsession = pick(["40-line wrapper scripts marketed as 'proprietary neural breakthroughs'.", "TV forensics pretending one leaf reveals a street address by lunch.", "People switching to fake anchor cadence the second a lens powers on."]);
+        state.backstory = pick(["Turned down corporate bloatware out of craft pride; stays up till 5 a.m. coding free fixes while blaming insomnia.", "Keeps a late mentor's slightly miscalibrated wrench on the hook without ever naming the loss."]);
+        state.anchor = pick(["forty lines", "two millimeters", "calibration", "rehearsed", "safe"]);
       }
-
       syncActiveHsvFromSlot();
       renderAll();
     }
 
     function resetBlank() {
       const isTR = state.lang === "tr";
+      state.customPhotoUrl = null;
       state.name = isTR ? "Yeni Karakter" : "New Subject";
       state.role = isTR ? "Meslek ve şehir girin..." : "Enter occupation & milieu...";
       state.age = 35;
       state.height = 175;
-      state.frame = 50;
-      state.asym = 0;
-      state.hairStyle = 0;
-      state.glasses = 0;
-      state.beard = 0;
       state.prop = isTR ? "İmza el objesi..." : "Signature tactile prop...";
       state.traits = isTR ? ["Doğal Göz Kaçırma"] : ["Natural Gaze Break"];
       state.obsession = isTR ? "Karakterin tahammül edemediği temel takıntı..." : "Core petty irritation that cracks their mask...";
@@ -1526,36 +1429,25 @@
       renderAll();
     }
 
-    /* ========= SPECTRUM CANVAS RENDER & INTERACTION ========= */
+    /* ========= SPECTRUM CANVAS ========= */
     function drawSpectrumCanvas() {
       const canvas = document.getElementById("sv-canvas");
       const ctx = canvas.getContext("2d");
       const w = canvas.width, h = canvas.height;
       const [hVal, sVal, vVal] = activeHSV;
 
-      const pureHue = rgbToHex(...hsvToRgb(hVal, 100, 100));
-      ctx.fillStyle = pureHue;
+      ctx.fillStyle = rgbToHex(...hsvToRgb(hVal, 100, 100));
       ctx.fillRect(0, 0, w, h);
+      const wg = ctx.createLinearGradient(0, 0, w, 0);
+      wg.addColorStop(0, "#fff"); wg.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = wg; ctx.fillRect(0, 0, w, h);
+      const bg = ctx.createLinearGradient(0, 0, 0, h);
+      bg.addColorStop(0, "rgba(0,0,0,0)"); bg.addColorStop(1, "#000");
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
 
-      const whiteGrad = ctx.createLinearGradient(0, 0, w, 0);
-      whiteGrad.addColorStop(0, "rgba(255,255,255,1)");
-      whiteGrad.addColorStop(1, "rgba(255,255,255,0)");
-      ctx.fillStyle = whiteGrad;
-      ctx.fillRect(0, 0, w, h);
-
-      const blackGrad = ctx.createLinearGradient(0, 0, 0, h);
-      blackGrad.addColorStop(0, "rgba(0,0,0,0)");
-      blackGrad.addColorStop(1, "rgba(0,0,0,1)");
-      ctx.fillStyle = blackGrad;
-      ctx.fillRect(0, 0, w, h);
-
-      // Update cursor positions
-      const cur = document.getElementById("sv-cursor");
-      cur.style.left = `${sVal}%`;
-      cur.style.top = `${100 - vVal}%`;
-
-      const thumb = document.getElementById("hue-thumb");
-      thumb.style.left = `${(hVal / 360) * 100}%`;
+      document.getElementById("sv-cursor").style.left = `${sVal}%`;
+      document.getElementById("sv-cursor").style.top = `${100 - vVal}%`;
+      document.getElementById("hue-thumb").style.left = `${(hVal / 360) * 100}%`;
 
       const hex = state.colors[state.activeSlot].hex;
       const rgb = hexToRgb(hex);
@@ -1568,8 +1460,7 @@
     }
 
     function applyActiveHsv() {
-      const rgb = hsvToRgb(...activeHSV);
-      state.colors[state.activeSlot].hex = rgbToHex(...rgb);
+      state.colors[state.activeSlot].hex = rgbToHex(...hsvToRgb(...activeHSV));
       drawSpectrumCanvas();
       renderColorSlots();
       renderPreview();
@@ -1578,244 +1469,69 @@
     function bindSpectrumDrag() {
       const svWrap = document.getElementById("sv-wrap");
       const hueBar = document.getElementById("hue-bar");
-
-      const updateSV = (clientX, clientY) => {
-        const rect = svWrap.getBoundingClientRect();
-        const s = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
-        const v = Math.max(0, Math.min(100, (1 - (clientY - rect.top) / rect.height) * 100));
-        activeHSV[1] = Math.round(s);
-        activeHSV[2] = Math.round(v);
+      const updSV = (cx, cy) => {
+        const r = svWrap.getBoundingClientRect();
+        activeHSV[1] = Math.round(Math.max(0, Math.min(100, ((cx - r.left) / r.width) * 100)));
+        activeHSV[2] = Math.round(Math.max(0, Math.min(100, (1 - (cy - r.top) / r.height) * 100)));
         applyActiveHsv();
       };
-
-      const updateHue = (clientX) => {
-        const rect = hueBar.getBoundingClientRect();
-        const h = Math.max(0, Math.min(359, ((clientX - rect.left) / rect.width) * 360));
-        activeHSV[0] = Math.round(h);
+      const updH = cx => {
+        const r = hueBar.getBoundingClientRect();
+        activeHSV[0] = Math.round(Math.max(0, Math.min(359, ((cx - r.left) / r.width) * 360)));
         applyActiveHsv();
       };
-
-      let draggingSV = false, draggingHue = false;
-      svWrap.addEventListener("pointerdown", e => { draggingSV = true; svWrap.setPointerCapture(e.pointerId); updateSV(e.clientX, e.clientY); });
-      svWrap.addEventListener("pointermove", e => { if (draggingSV) updateSV(e.clientX, e.clientY); });
-      svWrap.addEventListener("pointerup", () => { draggingSV = false; });
-
-      hueBar.addEventListener("pointerdown", e => { draggingHue = true; hueBar.setPointerCapture(e.pointerId); updateHue(e.clientX); });
-      hueBar.addEventListener("pointermove", e => { if (draggingHue) updateHue(e.clientX); });
-      hueBar.addEventListener("pointerup", () => { draggingHue = false; });
+      let dSV = false, dH = false;
+      svWrap.addEventListener("pointerdown", e => { dSV = true; svWrap.setPointerCapture(e.pointerId); updSV(e.clientX, e.clientY); });
+      svWrap.addEventListener("pointermove", e => { if (dSV) updSV(e.clientX, e.clientY); });
+      svWrap.addEventListener("pointerup", () => { dSV = false; });
+      hueBar.addEventListener("pointerdown", e => { dH = true; hueBar.setPointerCapture(e.pointerId); updH(e.clientX); });
+      hueBar.addEventListener("pointermove", e => { if (dH) updH(e.clientX); });
+      hueBar.addEventListener("pointerup", () => { dH = false; });
     }
 
-    /* ========= LIVE SVG GENERATORS (STATURE, PORTRAIT, MACROS, RADAR) ========= */
-    function buildStatureSVG() {
+    /* ========= PRECISION METRIC RULER OVERLAY & RADAR ========= */
+    function buildRulerOverlaySVG() {
       const h = state.height;
-      const floorY = 238, topY = 12, px = (floorY - topY) / 208;
-      const headTop = floorY - h * px;
-      const figH = floorY - headTop;
-      const cx = 112;
-      const headR = Math.max(8.5, figH * 0.062);
-      const headCy = headTop + headR + 1;
-      const shY = headCy + headR + figH * 0.045;
-      const hipY = headTop + figH * 0.53;
-      const shW = 14 + (state.frame / 100) * 13;
+      const svgH = 295, floorY = 285, topY = 14;
+      const pxPerCm = (floorY - topY) / 210;
+      const crownY = floorY - h * pxPerCm;
 
       let ticks = "";
       for (let cm = 0; cm <= 200; cm += 10) {
-        const y = (floorY - cm * px).toFixed(1);
+        const y = (floorY - cm * pxPerCm).toFixed(1);
         const maj = cm % 20 === 0;
-        ticks += `<line x1="30" y1="${y}" x2="${maj ? 42 : 36}" y2="${y}" stroke="#222" stroke-width="${maj ? 1.2 : 0.7}"/>`;
-        if (maj) ticks += `<text x="27" y="${Number(y) + 3.2}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#222">${cm}</text>`;
+        ticks += `<line x1="28" y1="${y}" x2="${maj ? 39 : 34}" y2="${y}" stroke="#1c1e22" stroke-width="${maj ? 1.15 : 0.7}"/>`;
+        if (maj) {
+          ticks += `<text x="25" y="${Number(y) + 3}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8.2" font-weight="600" fill="#1c1e22">${cm}</text>`;
+        }
       }
 
-      const cSkin = state.colors.skin.hex;
-      const cHair = state.colors.hair.hex;
-      const cJack = state.colors.jacket.hex;
-      const cInn = state.colors.inner.hex;
-      const cAcc = state.colors.accent.hex;
-
-      return `<svg viewBox="0 0 165 250" width="100%" height="248">
-        <line x1="30" y1="${topY}" x2="30" y2="${floorY}" stroke="#222" stroke-width="1.2"/>
-        <line x1="30" y1="${floorY}" x2="156" y2="${floorY}" stroke="#555" stroke-width="1"/>
+      return `<svg viewBox="0 0 205 ${svgH}" width="100%" height="100%" preserveAspectRatio="none">
+        <rect x="0" y="0" width="38" height="${svgH}" fill="rgba(216,217,219,0.72)"/>
+        <line x1="38" y1="0" x2="38" y2="${svgH}" stroke="rgba(28,30,34,0.45)" stroke-width="1"/>
         ${ticks}
-        <line x1="30" y1="${headTop.toFixed(1)}" x2="154" y2="${headTop.toFixed(1)}" stroke="#9f2a20" stroke-width="1.2" stroke-dasharray="3,2"/>
-        <rect x="44" y="${Math.max(2, headTop - 13).toFixed(1)}" width="46" height="12.5" rx="2" fill="#15171a"/>
-        <text x="67" y="${Math.max(11, headTop - 4).toFixed(1)}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#f5c18c">${h} cm</text>
-
-        <!-- Hair & Head -->
-        <circle cx="${cx}" cy="${(headCy - 1.5).toFixed(1)}" r="${(headR + 1.8).toFixed(1)}" fill="${cHair}"/>
-        <circle cx="${cx}" cy="${headCy.toFixed(1)}" r="${headR.toFixed(1)}" fill="${cSkin}"/>
-        <path d="M ${cx - headR} ${(headCy - 1).toFixed(1)} A ${headR} ${headR} 0 0 1 ${cx + headR} ${(headCy - 1).toFixed(1)} Z" fill="${cHair}"/>
-        <!-- Neck -->
-        <rect x="${cx - 3.5}" y="${(headCy + headR - 1).toFixed(1)}" width="7" height="7" fill="${cSkin}"/>
-        <!-- Jacket & Inner Shirt -->
-        <path d="M ${cx - shW} ${shY.toFixed(1)} Q ${cx} ${(shY - 4).toFixed(1)} ${cx + shW} ${shY.toFixed(1)} L ${cx + shW * 0.8} ${hipY.toFixed(1)} L ${cx - shW * 0.8} ${hipY.toFixed(1)} Z" fill="${cJack}" stroke="#1c1e22" stroke-width="0.9"/>
-        <polygon points="${cx - 5.5},${shY.toFixed(1)} ${cx + 5.5},${shY.toFixed(1)} ${cx + 4},${hipY.toFixed(1)} ${cx - 4},${hipY.toFixed(1)}" fill="${cInn}"/>
-        <!-- Sleeves & Hands -->
-        <line x1="${cx - shW}" y1="${(shY + 2).toFixed(1)}" x2="${cx - shW - 2.5}" y2="${(hipY + 3).toFixed(1)}" stroke="${cJack}" stroke-width="6.5" stroke-linecap="round"/>
-        <line x1="${cx + shW}" y1="${(shY + 2).toFixed(1)}" x2="${cx + shW + 2.5}" y2="${(hipY + 3).toFixed(1)}" stroke="${cJack}" stroke-width="6.5" stroke-linecap="round"/>
-        <circle cx="${cx - shW - 2.5}" cy="${(hipY + 6).toFixed(1)}" r="3.2" fill="${cSkin}"/>
-        <circle cx="${cx + shW + 2.5}" cy="${(hipY + 6).toFixed(1)}" r="3.2" fill="${cSkin}"/>
-        <!-- Trousers & Accent Shoes -->
-        <line x1="${cx - 7}" y1="${hipY.toFixed(1)}" x2="${cx - 7.5}" y2="${(floorY - 6).toFixed(1)}" stroke="#22252a" stroke-width="7.5" stroke-linecap="round"/>
-        <line x1="${cx + 7}" y1="${hipY.toFixed(1)}" x2="${cx + 7.5}" y2="${(floorY - 6).toFixed(1)}" stroke="#22252a" stroke-width="7.5" stroke-linecap="round"/>
-        <rect x="${cx - 13}" y="${(floorY - 6.5).toFixed(1)}" width="10.5" height="6" rx="2" fill="${cAcc}"/>
-        <rect x="${cx + 2.5}" y="${(floorY - 6.5).toFixed(1)}" width="10.5" height="6" rx="2" fill="${cAcc}"/>
+        <line x1="28" y1="${crownY.toFixed(1)}" x2="200" y2="${crownY.toFixed(1)}" stroke="#b02a20" stroke-width="1.25" stroke-dasharray="3,2"/>
+        <rect x="42" y="${Math.max(3, crownY - 13).toFixed(1)}" width="48" height="13" rx="2" fill="#15171a"/>
+        <text x="66" y="${Math.max(12, crownY - 3.8).toFixed(1)}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#f5c18c">${h} cm</text>
       </svg>`;
-    }
-
-    function buildPortraitSVG() {
-      const cSkin = state.colors.skin.hex;
-      const cEye = state.colors.eye.hex;
-      const cHair = state.colors.hair.hex;
-      const cJack = state.colors.jacket.hex;
-      const cInn = state.colors.inner.hex;
-      const cAcc = state.colors.accent.hex;
-      const ageOp = Math.max(0, Math.min(0.65, (state.age - 30) / 70)).toFixed(2);
-      const asymVal = state.asym / 100; // -1 to +1
-      const browTilt = (asymVal * 3.5).toFixed(1);
-      const mouthRightY = (76 - asymVal * 4).toFixed(1);
-
-      let hairBack = "", hairTop = "";
-      if (state.hairStyle === 0) { // Short textured
-        hairTop = `<path d="M 27 42 Q 30 14 54 14 Q 78 14 81 42 Q 66 26 54 27 Q 41 26 27 42 Z" fill="${cHair}"/>`;
-      } else if (state.hairStyle === 1) { // Curly tousled
-        hairBack = `<circle cx="33" cy="36" r="14" fill="${cHair}"/><circle cx="75" cy="36" r="14" fill="${cHair}"/><circle cx="54" cy="22" r="20" fill="${cHair}"/>`;
-        hairTop = `<path d="M 26 42 Q 34 22 44 29 Q 54 19 65 29 Q 74 22 82 42 Q 72 32 62 34 Q 52 29 42 35 Q 32 31 26 42 Z" fill="${cHair}"/>`;
-      } else if (state.hairStyle === 2) { // Swept wavy
-        hairBack = `<path d="M 22 44 Q 20 70 30 74 L 78 74 Q 88 70 86 44 Q 84 13 54 13 Q 24 13 22 44 Z" fill="${cHair}"/>`;
-        hairTop = `<path d="M 26 40 Q 34 15 54 16 Q 74 15 82 40 Q 67 24 54 25 Q 40 24 26 40 Z" fill="${cHair}"/>`;
-      } else if (state.hairStyle === 3) { // Low bun
-        hairBack = `<circle cx="54" cy="64" r="16" fill="${cHair}"/>`;
-        hairTop = `<path d="M 28 42 Q 32 16 54 16 Q 76 16 80 42 Q 66 25 54 24 Q 42 25 28 42 Z" fill="${cHair}"/>`;
-      } else { // Cropped / buzz
-        hairTop = `<path d="M 30 39 Q 34 18 54 18 Q 74 18 78 39 Q 65 27 54 27 Q 43 27 30 39 Z" fill="${cHair}" opacity="0.82"/>`;
-      }
-
-      let glassesSvg = "";
-      if (state.glasses === 1) { // Clear acetate
-        glassesSvg = `<rect x="33" y="47" width="17" height="11" rx="3" fill="rgba(255,255,255,0.16)" stroke="#eef2f6" stroke-width="1.8"/><rect x="58" y="47" width="17" height="11" rx="3" fill="rgba(255,255,255,0.16)" stroke="#eef2f6" stroke-width="1.8"/><line x1="50" y1="52" x2="58" y2="52" stroke="#eef2f6" stroke-width="1.8"/>`;
-      } else if (state.glasses === 2) { // Round bold (uses accent color!)
-        glassesSvg = `<circle cx="42" cy="53" r="8.5" fill="rgba(255,255,255,0.08)" stroke="${cAcc}" stroke-width="2.4"/><circle cx="66" cy="53" r="8.5" fill="rgba(255,255,255,0.08)" stroke="${cAcc}" stroke-width="2.4"/><line x1="50.5" y1="53" x2="57.5" y2="53" stroke="${cAcc}" stroke-width="2.2"/>`;
-      } else if (state.glasses === 3) { // Thin wire lowered
-        glassesSvg = `<ellipse cx="42" cy="56" rx="8" ry="5.5" fill="none" stroke="${cAcc}" stroke-width="1.2"/><ellipse cx="66" cy="56" rx="8" ry="5.5" fill="none" stroke="${cAcc}" stroke-width="1.2"/><line x1="50" y1="56" x2="58" y2="56" stroke="${cAcc}" stroke-width="1.1"/>`;
-      } else if (state.glasses === 4) { // Horn rimmed
-        glassesSvg = `<rect x="33" y="47" width="17" height="11" rx="2.5" fill="none" stroke="#1f2023" stroke-width="2.2"/><rect x="58" y="47" width="17" height="11" rx="2.5" fill="none" stroke="#1f2023" stroke-width="2.2"/><line x1="50" y1="51" x2="58" y2="51" stroke="#1f2023" stroke-width="2.2"/>`;
-      }
-
-      let beardSvg = "";
-      if (state.beard === 1) { // Stubble
-        beardSvg = `<path d="M 33 64 Q 35 87 54 88 Q 73 87 75 64 Q 65 73 54 73 Q 43 73 33 64 Z" fill="${cHair}" opacity="0.28"/>`;
-      } else if (state.beard === 2) { // Moustache
-        beardSvg = `<path d="M 43 70 Q 54 66 65 70 Q 62 73 54 71 Q 46 73 43 70 Z" fill="${cHair}" opacity="0.88"/>`;
-      } else if (state.beard === 3) { // Full short beard
-        beardSvg = `<path d="M 32 62 Q 34 89 54 90 Q 74 89 76 62 Q 67 74 54 74 Q 41 74 32 62 Z" fill="${cHair}" opacity="0.72"/>`;
-      }
-
-      return `<svg viewBox="0 0 108 118" width="108" height="118">
-        ${hairBack}
-        <!-- Shoulders & Collar -->
-        <path d="M 6 118 Q 14 96 36 93 L 72 93 Q 94 96 102 118 Z" fill="${cJack}"/>
-        <path d="M 39 93 L 54 114 L 69 93 Z" fill="${cInn}"/>
-        <!-- Neck & Ears -->
-        <rect x="44" y="79" width="20" height="20" rx="6" fill="${cSkin}"/>
-        <ellipse cx="29" cy="56" rx="4.5" ry="7.5" fill="${cSkin}"/>
-        <ellipse cx="79" cy="56" rx="4.5" ry="7.5" fill="${cSkin}"/>
-        <!-- Face Oval -->
-        <path d="M 30 47 Q 30 22 54 22 Q 78 22 78 47 Q 78 86 54 87 Q 30 86 30 47 Z" fill="${cSkin}"/>
-        ${beardSvg}
-        <!-- Age Lines -->
-        <path d="M 42 36 Q 54 34 66 36" stroke="#472c1c" stroke-width="0.9" fill="none" opacity="${ageOp}"/>
-        <path d="M 38 66 Q 42 74 44 78" stroke="#472c1c" stroke-width="0.9" fill="none" opacity="${ageOp}"/>
-        <path d="M 70 66 Q 66 74 64 78" stroke="#472c1c" stroke-width="0.9" fill="none" opacity="${ageOp}"/>
-        <!-- Eyes -->
-        <ellipse cx="42" cy="53" rx="5.2" ry="3.2" fill="#f5f5f5"/>
-        <ellipse cx="66" cy="53" rx="5.2" ry="3.2" fill="#f5f5f5"/>
-        <circle cx="42" cy="53" r="2.7" fill="${cEye}"/>
-        <circle cx="66" cy="53" r="2.7" fill="${cEye}"/>
-        <circle cx="42" cy="53" r="1.2" fill="#111"/>
-        <circle cx="66" cy="53" r="1.2" fill="#111"/>
-        <circle cx="43" cy="52" r="0.6" fill="#fff"/>
-        <circle cx="67" cy="52" r="0.6" fill="#fff"/>
-        <!-- Eyebrows (asymmetric) -->
-        <path d="M 35 46 Q 42 44 48 46" stroke="${cHair}" stroke-width="2.1" fill="none" stroke-linecap="round"/>
-        <path d="M 60 46 Q 66 ${(44 - Number(browTilt)).toFixed(1)} 73 46" stroke="${cHair}" stroke-width="2.1" fill="none" stroke-linecap="round"/>
-        <!-- Nose & Mouth -->
-        <path d="M 54 53 L 52.5 64 Q 54 66 56.5 64" stroke="rgba(40,22,12,0.42)" stroke-width="1.3" fill="none" stroke-linecap="round"/>
-        <path d="M 44 76 Q 54 78.5 64 ${mouthRightY}" stroke="#6c3a32" stroke-width="2" fill="none" stroke-linecap="round"/>
-        ${hairTop}
-        ${glassesSvg}
-      </svg>`;
-    }
-
-    function buildMacroSVGs() {
-      const cSkin = state.colors.skin.hex;
-      const cEye = state.colors.eye.hex;
-      const cHair = state.colors.hair.hex;
-      const ageLines = state.age > 40 ? `<path d="M 10 24 Q 65 20 128 29" stroke="rgba(45,25,12,0.22)" stroke-width="1.2" fill="none"/><path d="M 12 46 Q 60 42 125 52" stroke="rgba(45,25,12,0.18)" stroke-width="1" fill="none"/>` : "";
-
-      // 05. Skin Texture Macro
-      let pores = "";
-      for (let i = 0; i < 36; i++) {
-        const px = 10 + ((i * 37) % 120);
-        const py = 8 + ((i * 23) % 58);
-        pores += `<circle cx="${px}" cy="${py}" r="${(i % 3 === 0 ? 1.1 : 0.7)}" fill="rgba(45,22,10,0.24)"/>`;
-      }
-      const skinSvg = `<svg viewBox="0 0 140 72" width="100%" height="70" style="border-radius:3px;">
-        <rect width="140" height="72" fill="${cSkin}"/>
-        <rect width="140" height="72" fill="url(#skGrad)"/>
-        <defs><radialGradient id="skGrad" cx="35%" cy="30%"><stop offset="0%" stop-color="rgba(255,255,255,0.18)"/><stop offset="100%" stop-color="rgba(0,0,0,0.18)"/></radialGradient></defs>
-        ${pores}
-        ${ageLines}
-      </svg>`;
-
-      // 06. Eye Color Macro
-      let fibers = "";
-      for (let a = 0; a < 360; a += 20) {
-        const rad = a * Math.PI / 180;
-        const x1 = (70 + Math.cos(rad) * 7).toFixed(1), y1 = (38 + Math.sin(rad) * 7).toFixed(1);
-        const x2 = (70 + Math.cos(rad) * 16).toFixed(1), y2 = (38 + Math.sin(rad) * 16).toFixed(1);
-        fibers += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="rgba(255,255,255,0.26)" stroke-width="0.9"/>`;
-      }
-      const eyeSvg = `<svg viewBox="0 0 140 72" width="100%" height="70" style="border-radius:3px;">
-        <rect width="140" height="72" fill="${cSkin}"/>
-        <path d="M 14 14 Q 70 4 126 16" stroke="${cHair}" stroke-width="6.5" fill="none" stroke-linecap="round" opacity="0.88"/>
-        <path d="M 22 39 Q 70 16 118 39 Q 70 60 22 39 Z" fill="#f2efec" stroke="rgba(40,20,12,0.5)" stroke-width="1.5"/>
-        <circle cx="70" cy="38" r="16.5" fill="${cEye}" stroke="#1c1c1c" stroke-width="1.2"/>
-        ${fibers}
-        <circle cx="70" cy="38" r="6.8" fill="#101113"/>
-        <rect x="73" y="31" width="4.5" height="3.5" rx="1" fill="rgba(255,255,255,0.85)"/>
-      </svg>`;
-
-      // 07. Hairline Macro
-      let strands = "";
-      for (let x = 6; x <= 134; x += 8) {
-        const curve = state.hairStyle === 1 ? 14 : 5;
-        strands += `<path d="M ${x} 0 Q ${x + curve} 22 ${x - 3} 48" stroke="rgba(255,255,255,0.16)" stroke-width="1.6" fill="none"/>`;
-      }
-      const hairSvg = `<svg viewBox="0 0 140 72" width="100%" height="70" style="border-radius:3px;">
-        <rect width="140" height="72" fill="${cSkin}"/>
-        <path d="M 0 0 L 140 0 L 140 44 Q 105 56 70 44 Q 35 56 0 44 Z" fill="${cHair}"/>
-        ${strands}
-      </svg>`;
-
-      return { skinSvg, eyeSvg, hairSvg };
     }
 
     function buildRadarSVG() {
       const labels = I18N[state.lang].stats;
-      const size = 200, cx = 100, cy = 100, rM = 62;
+      const size = 196, cx = 98, cy = 98, rM = 60;
       const pt = (i, r) => {
         const a = -Math.PI / 2 + i * (Math.PI / 3);
         return [(cx + Math.cos(a) * rM * r).toFixed(1), (cy + Math.sin(a) * rM * r).toFixed(1)];
       };
       const rings = [0.35, 0.68, 1].map(lv => `<polygon points="${[0,1,2,3,4,5].map(i => pt(i,lv).join(",")).join(" ")}" fill="none" stroke="#30353d" stroke-width="1"/>`).join("");
       const axes = [0,1,2,3,4,5].map(i => { const [x,y] = pt(i,1); return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#2a2e35" stroke-width="1"/>`; }).join("");
-      const lbls = [0,1,2,3,4,5].map(i => { const [x,y] = pt(i,1.28); return `<text x="${x}" y="${Number(y)+3.5}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.2" font-weight="600" fill="#b4bac3">${labels[i]}</text>`; }).join("");
+      const lbls = [0,1,2,3,4,5].map(i => { const [x,y] = pt(i,1.29); return `<text x="${x}" y="${Number(y)+3.2}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.8" font-weight="600" fill="#b4bac3">${labels[i]}</text>`; }).join("");
       const poly = state.stats.map((s, i) => pt(i, s / 100).join(",")).join(" ");
       const dots = state.stats.map((s, i) => { const [x,y] = pt(i, s / 100); return `<circle cx="${x}" cy="${y}" r="2.8" fill="#f5c18d"/>`; }).join("");
-      return `<svg viewBox="0 0 ${size} ${size}" width="198" height="190">${rings}${axes}<polygon points="${poly}" fill="rgba(223,141,62,0.25)" stroke="#df8d3e" stroke-width="1.8"/>${dots}${lbls}</svg>`;
+      return `<svg viewBox="0 0 ${size} ${size}" width="192" height="186">${rings}${axes}<polygon points="${poly}" fill="rgba(223,141,62,0.25)" stroke="#df8d3e" stroke-width="1.8"/>${dots}${lbls}</svg>`;
     }
 
-    /* ========= AUTO-GENERATED EXPORTS ========= */
+    /* ========= EXPORTS ========= */
     function buildExports(code) {
       const L = I18N[state.lang];
       const pA = L.archetypes[state.primary], sA = L.archetypes[state.secondary];
@@ -1824,15 +1540,13 @@
 
       if (state.lang === "tr") {
         const cmd = `/persona oluştur ${state.age} yaşında ${state.name} (${state.role}, ${state.height} cm, ${state.region} modülü). Arketip: ${pA.n} (%${pPct}) x ${sA.n} (%${state.bend}). FRP Özellikleri: ${L.stats.map((s, i) => `${s}:${state.stats[i]}`).join(", ")}. Maske özellikleri: ${state.traits.join(", ")}. İmza obje: ${state.prop}. Renk paleti: Ten ${state.colors.skin.hex}, Göz ${state.colors.eye.hex}, Saç ${state.colors.hair.hex}, Kıyafet ${state.colors.jacket.hex}/${state.colors.inner.hex}, Aksesuar ${state.colors.accent.hex}. Takıntı: "${state.obsession}". Gizli 7/8 alt hikaye (söyleme): "${state.backstory}". Odak kelime: "${state.anchor}".`;
-
         const sheet = `Photorealistic 16:9 technical character continuity sheet framed in light-gray (#D8D8D8) architectural drafting borders with "+" registration crosshairs and bold header "REFERENCE SHEET: SUBJECT ${code}". Left vertical metric ruler from "0 cm" to "200 cm" highlighting "${state.height} cm" in bold. Neutral #BDBDBD studio gray backdrop, flat 5600K studio light, 85mm portrait & 100mm macro lenses, zero airbrushing.
 
-SUBJECT (${code}): ${state.age} yaşında, ${state.height} cm, ${state.role}. Ten: ${state.colors.skin.label} (${state.colors.skin.hex}), Göz: ${state.colors.eye.label} (${state.colors.eye.hex}), Saç: ${L.hairOpts[state.hairStyle]} ${state.colors.hair.label} (${state.colors.hair.hex}), Gözlük: ${L.glassOpts[state.glasses]}, Sakal: ${L.beardOpts[state.beard]}. Kıyafet: ${state.colors.jacket.label} (${state.colors.jacket.hex}) & ${state.colors.inner.label} (${state.colors.inner.hex}), Aksesuar/Ayakkabı: ${state.colors.accent.label} (${state.colors.accent.hex}). Obje: ${state.prop}.
+SUBJECT (${code}): ${state.age} yaşında, ${state.height} cm, ${state.role}. Ten: ${state.colors.skin.label} (${state.colors.skin.hex}), Göz: ${state.colors.eye.label} (${state.colors.eye.hex}), Saç: ${L.hairOpts[state.hairStyle]} ${state.colors.hair.label} (${state.colors.hair.hex}), Gözlük: ${L.glassOpts[state.glasses]}, Sakal: ${L.beardOpts[state.beard]}. Kıyafet: ${state.colors.jacket.label} (${state.colors.jacket.hex}) & ${state.colors.inner.label} (${state.colors.inner.hex}), Aksesuar/Bot: ${state.colors.accent.label} (${state.colors.accent.hex}). Obje: ${state.prop}.
 - 01. FULL-BODY FRONT VIEW (${state.height} cm) | 02. FULL-BODY RIGHT SIDE PROFILE VIEW | 03. FULL-BODY BACK VIEW
 - 04. FRONTAL CLOSE-UP PORTRAIT (${state.traits[0] || "doğal asimetrik ifade"})
 - 05. SKIN TEXTURE (${state.dermal}) | 06. EYE COLOR (${state.colors.eye.hex}) | 07. HAIRCUT & HAIRLINE
 - 08. COLOR PALETTE: ${paletteStr}`;
-
         const dossier = `# FRP KARAKTER DOSYASI: ${state.name} (SUBJECT ${code})
 - **Yaş / Boy / Modül:** ${state.age} · ${state.height} cm · ${state.region}
 - **Arketip ve Karışım:** ${pA.n} (%${pPct}) × ${sA.n} (%${state.bend}) — Gölge: ${pA.sh}
@@ -1841,20 +1555,17 @@ SUBJECT (${code}): ${state.age} yaşında, ${state.height} cm, ${state.role}. Te
 - **Sabrını Taşıran Takıntı:** ${state.obsession}
 - **Buzdağı 7/8 (Gizli Alt Hikaye):** ${state.backstory}
 - **Tekrar Kuralı Odak Kelimesi:** "${state.anchor}"`;
-
         return { cmd, sheet, dossier };
       }
 
-      const cmd = `/persona new ${state.age}-year-old ${state.name} (${state.role}, ${state.height} cm, ${state.region} module). Archetype: ${pA.n} (${pPct}%) x ${sA.n} (${state.bend}%). FRP Stats: ${L.stats.map((s, i) => `${s}:${state.stats[i]}`).join(", ")}. Mask traits: ${state.traits.join(", ")}. Prop: ${state.prop}. Full-spectrum colors: Skin ${state.colors.skin.hex}, Eye ${state.colors.eye.hex}, Hair ${state.colors.hair.hex}, Outfit ${state.colors.jacket.hex}/${state.colors.inner.hex}, Accent ${state.colors.accent.hex}. Obsession: "${state.obsession}". Submerged 7/8 backstory (omit): "${state.backstory}". Repetition anchor: "${state.anchor}".`;
-
+      const cmd = `/persona new ${state.age}-year-old ${state.name} (${state.role}, ${state.height} cm, ${state.region} module). Archetype: ${pA.n} (${pPct}%) x ${sA.n} (${state.bend}%). FRP Stats: ${L.stats.map((s, i) => `${s}:${state.stats[i]}`).join(", ")}. Mask traits: ${state.traits.join(", ")}. Prop: ${state.prop}. Full-spectrum colors: Skin ${state.colors.skin.hex}, Eye ${state.colors.eye.hex}, Hair ${state.colors.hair.hex}, Outfit ${state.colors.jacket.hex}/${state.colors.inner.hex}, Accent ${state.colors.accent.hex}. Obsession: "${state.obsession}". Submerged 7/8 backstory (omit): "${state.backstory}". Anchor: "${state.anchor}".`;
       const sheet = `Photorealistic 16:9 technical character continuity sheet framed in light-gray (#D8D8D8) architectural drafting borders with "+" registration crosshairs and bold header "REFERENCE SHEET: SUBJECT ${code}". Left vertical metric ruler from "0 cm" to "200 cm" highlighting "${state.height} cm" in bold. Neutral #BDBDBD studio gray backdrop, flat 5600K studio light, 85mm portrait & 100mm macro lenses, zero airbrushing.
 
-SUBJECT (${code}): ${state.age}-year-old, ${state.height} cm tall, ${state.role}. Skin: ${state.colors.skin.label} (${state.colors.skin.hex}), Eye Iris: ${state.colors.eye.label} (${state.colors.eye.hex}), Hair: ${L.hairOpts[state.hairStyle]} ${state.colors.hair.label} (${state.colors.hair.hex}), Eyewear: ${L.glassOpts[state.glasses]}, Facial Hair: ${L.beardOpts[state.beard]}. Wardrobe: ${state.colors.jacket.label} (${state.colors.jacket.hex}) over ${state.colors.inner.label} (${state.colors.inner.hex}), Accent/Shoes: ${state.colors.accent.label} (${state.colors.accent.hex}). Prop: ${state.prop}.
+SUBJECT (${code}): ${state.age}-year-old, ${state.height} cm tall, ${state.role}. Skin: ${state.colors.skin.label} (${state.colors.skin.hex}), Eye Iris: ${state.colors.eye.label} (${state.colors.eye.hex}), Hair: ${L.hairOpts[state.hairStyle]} ${state.colors.hair.label} (${state.colors.hair.hex}), Eyewear: ${L.glassOpts[state.glasses]}, Facial Hair: ${L.beardOpts[state.beard]}. Wardrobe: ${state.colors.jacket.label} (${state.colors.jacket.hex}) over ${state.colors.inner.label} (${state.colors.inner.hex}), Accent/Boots: ${state.colors.accent.label} (${state.colors.accent.hex}). Prop: ${state.prop}.
 - 01. FULL-BODY FRONT VIEW (${state.height} cm) | 02. FULL-BODY RIGHT SIDE PROFILE VIEW | 03. FULL-BODY BACK VIEW
 - 04. FRONTAL CLOSE-UP PORTRAIT (${state.traits[0] || "lived-in asymmetric micro-expression"})
 - 05. SKIN TEXTURE (${state.dermal}) | 06. EYE COLOR (${state.colors.eye.hex}) | 07. HAIRCUT & HAIRLINE
 - 08. COLOR PALETTE: ${paletteStr}`;
-
       const dossier = `# FRP CHARACTER DOSSIER: ${state.name} (SUBJECT ${code})
 - **Age / Height / Module:** ${state.age} · ${state.height} cm · ${state.region}
 - **Class & Shadow Bend:** ${pA.n} (${pPct}%) × ${sA.n} (${state.bend}%) — Shadow: ${pA.sh}
@@ -1863,11 +1574,10 @@ SUBJECT (${code}): ${state.age}-year-old, ${state.height} cm tall, ${state.role}
 - **Obsession Trigger:** ${state.obsession}
 - **Iceberg 7/8 (Submerged Backstory):** ${state.backstory}
 - **Repetition Anchor Word:** "${state.anchor}"`;
-
       return { cmd, sheet, dossier };
     }
 
-    /* ========= RENDER CONTROLS & LIVE PREVIEW ========= */
+    /* ========= RENDER UI ========= */
     function renderColorSlots() {
       const L = I18N[state.lang];
       const wrap = document.getElementById("color-slots");
@@ -1922,11 +1632,7 @@ SUBJECT (${code}): ${state.age}-year-old, ${state.height} cm tall, ${state.role}
         const span = document.createElement("span");
         span.className = "chip";
         span.innerHTML = `<span>${t}</span><button type="button" aria-label="Remove">×</button>`;
-        span.querySelector("button").onclick = () => {
-          state.traits.splice(idx, 1);
-          renderTraitsUI();
-          renderPreview();
-        };
+        span.querySelector("button").onclick = () => { state.traits.splice(idx, 1); renderTraitsUI(); renderPreview(); };
         activeWrap.appendChild(span);
       });
 
@@ -1938,11 +1644,7 @@ SUBJECT (${code}): ${state.age}-year-old, ${state.height} cm tall, ${state.role}
         b.type = "button";
         b.className = "quick-sug";
         b.textContent = "+ " + t;
-        b.onclick = () => {
-          if (state.traits.length < 5) state.traits.push(t);
-          renderTraitsUI();
-          renderPreview();
-        };
+        b.onclick = () => { if (state.traits.length < 5) state.traits.push(t); renderTraitsUI(); renderPreview(); };
         sugWrap.appendChild(b);
       });
     }
@@ -1968,11 +1670,11 @@ SUBJECT (${code}): ${state.age}-year-old, ${state.height} cm tall, ${state.role}
       document.getElementById("lbl-name").textContent = L.lblName;
       document.getElementById("lbl-region").textContent = L.lblRegion;
       document.getElementById("lbl-role").textContent = L.lblRole;
+      document.getElementById("gt-casting").textContent = L.gtCasting;
+      document.getElementById("lbl-upload").textContent = L.lblUpload;
       document.getElementById("gt-stature").textContent = L.gtStature;
       document.getElementById("lbl-age").textContent = L.lblAge;
       document.getElementById("lbl-height").textContent = L.lblHeight;
-      document.getElementById("lbl-frame").textContent = L.lblFrame;
-      document.getElementById("lbl-asym").textContent = L.lblAsym;
       document.getElementById("gt-features").textContent = L.gtFeatures;
       document.getElementById("lbl-hair").textContent = L.lblHair;
       document.getElementById("lbl-glasses").textContent = L.lblGlasses;
@@ -2001,6 +1703,7 @@ SUBJECT (${code}): ${state.age}-year-old, ${state.height} cm tall, ${state.role}
         el.value = String(val);
       };
       fillSel("inp-region", Object.entries(L.regions), state.region);
+      fillSel("inp-silhouette", Object.entries(L.silOpts), state.silhouette);
       fillSel("inp-hair", L.hairOpts.map((v, i) => [i, v]), state.hairStyle);
       fillSel("inp-glasses", L.glassOpts.map((v, i) => [i, v]), state.glasses);
       fillSel("inp-beard", L.beardOpts.map((v, i) => [i, v]), state.beard);
@@ -2013,10 +1716,6 @@ SUBJECT (${code}): ${state.age}-year-old, ${state.height} cm tall, ${state.role}
       document.getElementById("val-age").textContent = state.age;
       document.getElementById("inp-height").value = state.height;
       document.getElementById("val-height").textContent = state.height + " cm";
-      document.getElementById("inp-frame").value = state.frame;
-      document.getElementById("val-frame").textContent = state.frame + "%";
-      document.getElementById("inp-asym").value = state.asym;
-      document.getElementById("val-asym").textContent = state.asym < -20 ? L.exprLabels[0] : (state.asym > 20 ? L.exprLabels[2] : L.exprLabels[1]);
       document.getElementById("inp-prop").value = state.prop;
       document.getElementById("inp-dermal").value = state.dermal;
       document.getElementById("inp-bend").value = state.bend;
@@ -2055,6 +1754,7 @@ SUBJECT (${code}): ${state.age}-year-old, ${state.height} cm tall, ${state.role}
       document.getElementById("out-class").textContent = `${pA.n.toUpperCase()} ${pPct}% × ${sA.n.toUpperCase()} ${state.bend}%`;
       document.getElementById("out-cm-badge").textContent = `${state.height} cm`;
       document.getElementById("out-mod-badge").textContent = `${L.modPrefix} ${state.region}`;
+      document.getElementById("polaroid-code").textContent = code;
       document.getElementById("out-name").textContent = state.name || "—";
       document.getElementById("out-role").textContent = state.role || "—";
 
@@ -2065,12 +1765,55 @@ SUBJECT (${code}): ${state.age}-year-old, ${state.height} cm tall, ${state.role}
         <span class="meta-pill">${L.hairOpts[state.hairStyle]}</span>
         <span class="meta-pill">${L.glassOpts[state.glasses]}</span>`;
 
-      document.getElementById("stature-svg").innerHTML = buildStatureSVG();
-      document.getElementById("portrait-svg").innerHTML = buildPortraitSVG();
-      document.getElementById("radar-svg").innerHTML = buildRadarSVG();
+      /* Live Photorealistic Stature Scaling & Garment Color Grading */
+      const bodySrc = state.silhouette === "f" ? "../assets/collage/casting-body-f.jpg" : "../assets/collage/casting-body-m.jpg";
+      const portSrc = state.customPhotoUrl || (state.silhouette === "f" ? "../assets/collage/casting-portrait-f.jpg" : "../assets/collage/casting-portrait-m.jpg");
+      document.getElementById("img-fullbody").src = bodySrc;
+      document.getElementById("img-portrait").src = portSrc;
 
-      const total = state.stats.reduce((a, b) => a + b, 0);
-      document.getElementById("out-total-pts").textContent = `${total} PTS`;
+      // Exact percentage height aligned to 0..210 cm ruler span (top: 4.75%, bottom: 3.39%)
+      const exactPctHeight = ((state.height / 210) * 100).toFixed(2);
+      document.getElementById("stature-scaler").style.height = `${exactPctHeight}%`;
+      document.getElementById("portrait-grade").style.background = state.colors.jacket.hex;
+      document.getElementById("ruler-svg").innerHTML = buildRulerOverlaySVG();
+
+      /* Live Photorealistic Skin, Eye Iris & Hairline Macro Grading */
+      const skinContrast = (1 + Math.max(0, state.age - 30) * 0.004).toFixed(2);
+      document.getElementById("img-macro-skin").style.filter = `contrast(${skinContrast})`;
+      document.getElementById("tint-skin-col").style.background = state.colors.skin.hex;
+      document.getElementById("tint-skin-lum").style.background = state.colors.skin.hex;
+      document.getElementById("tag-skin-hex").textContent = state.colors.skin.hex.toUpperCase();
+
+      document.getElementById("tint-eye-col").style.background = state.colors.eye.hex;
+      document.getElementById("tint-eye-depth").style.background = state.colors.eye.hex;
+      document.getElementById("tag-eye-hex").textContent = state.colors.eye.hex.toUpperCase();
+
+      document.getElementById("tint-hair-mult").style.background = state.colors.hair.hex;
+      document.getElementById("tint-hair-col").style.background = state.colors.hair.hex;
+      document.getElementById("tag-hair-hex").textContent = state.colors.hair.hex.toUpperCase();
+
+      /* Panel 08: Tactile Woven Material Swatches */
+      const swDefs = [
+        { key: "jacket", tex: "../assets/collage/fabric-weave.jpg" },
+        { key: "inner",  tex: "../assets/collage/fabric-weave.jpg" },
+        { key: "accent", tex: "../assets/collage/fabric-weave.jpg" },
+        { key: "skin",   tex: "../assets/collage/macro-skin.jpg" }
+      ];
+      document.getElementById("out-palette").innerHTML = swDefs.map(d => {
+        const c = state.colors[d.key];
+        return `<div class="sw-item">
+          <div class="sw-fabric">
+            <img src="${d.tex}" alt="${c.label}" />
+            <div class="sw-fabric-mult" style="background:${c.hex}"></div>
+            <div class="sw-fabric-col" style="background:${c.hex}"></div>
+          </div>
+          <span class="sw-lbl">${c.label}</span>
+        </div>`;
+      }).join("");
+
+      /* FRP Stats & Radar */
+      document.getElementById("radar-svg").innerHTML = buildRadarSVG();
+      document.getElementById("out-total-pts").textContent = `${state.stats.reduce((a, b) => a + b, 0)} PTS`;
       document.getElementById("out-shadow-badge").textContent = (state.lang === "tr" ? "GÖLGE: " : "SHADOW: ") + pA.sh.toUpperCase();
 
       document.getElementById("out-abilities").innerHTML = state.stats.map((sc, i) => `
@@ -2085,18 +1828,7 @@ SUBJECT (${code}): ${state.age}-year-old, ${state.height} cm tall, ${state.role}
       const eqItems = [...state.traits, "🖐️ " + state.prop].filter(Boolean);
       document.getElementById("out-equipped").innerHTML = eqItems.map(x => `<span class="eq-pill">${x}</span>`).join("");
 
-      const { skinSvg, eyeSvg, hairSvg } = buildMacroSVGs();
-      document.getElementById("macro-skin").innerHTML = skinSvg;
-      document.getElementById("macro-eye").innerHTML = eyeSvg;
-      document.getElementById("macro-hair").innerHTML = hairSvg;
-
-      const swKeys = ["jacket", "inner", "accent", "skin"];
-      document.getElementById("out-palette").innerHTML = swKeys.map(k => `
-        <div class="sw-item">
-          <div class="sw-box" style="background:${state.colors[k].hex}"></div>
-          <span class="sw-lbl">${state.colors[k].label}</span>
-        </div>`).join("");
-
+      /* Narrative Shadow & Iceberg Cards */
       const topTrait = state.traits[0] || (state.lang === "tr" ? "Soğukkanlı maske" : "Composed mask");
       if (state.lang === "tr") {
         document.getElementById("out-obs-text").innerHTML = `<strong>Takıntı:</strong> ${state.obsession}`;
@@ -2105,31 +1837,20 @@ SUBJECT (${code}): ${state.age}-year-old, ${state.height} cm tall, ${state.role}
         document.getElementById("out-ice78").innerHTML = `<strong>▼ 7/8 Görünmeyen Alt Hikaye (Söylenmez):</strong> ${state.backstory}`;
       } else {
         document.getElementById("out-obs-text").innerHTML = `<strong>Obsession:</strong> ${state.obsession}`;
-        document.getElementById("out-leak-text").innerHTML = `<strong>Leak Trigger:</strong> Holds <em>"${topTrait}"</em> mask on camera until hitting their trigger; at that beat, reacts through <em>${state.prop.toLowerCase()}</em>, breaks eye contact, and leaks <strong>${pA.sh}</strong>.`;
+        document.getElementById("out-leak-text").innerHTML = `<strong>Breakpoint:</strong> Holds <em>"${topTrait}"</em> mask on camera until hitting their trigger; at that beat, reacts through <em>${state.prop.toLowerCase()}</em>, breaks eye contact, and reveals <strong>${pA.sh}</strong>.`;
         document.getElementById("out-ice18").innerHTML = `<strong>▲ 1/8 Visible Surface + Echo ("${state.anchor}"):</strong> Never names the emotion; channels tension into <em>${state.prop.toLowerCase()}</em> and repeats <strong>"${state.anchor}"</strong> across 3 beats (Plant → Friction → Shifted Callback).`;
         document.getElementById("out-ice78").innerHTML = `<strong>▼ 7/8 Submerged Backstory (Strictly Omitted):</strong> ${state.backstory}`;
       }
 
       const exps = buildExports(code);
-      document.querySelectorAll("[data-exp]").forEach(b => {
-        b.classList.toggle("primary", b.dataset.exp === state.expTab);
-      });
+      document.querySelectorAll("[data-exp]").forEach(b => b.classList.toggle("primary", b.dataset.exp === state.expTab));
       document.getElementById("out-export").textContent = exps[state.expTab];
     }
 
-    function renderAll() {
-      renderControls();
-      renderPreview();
-    }
+    function renderAll() { renderControls(); renderPreview(); }
 
-    /* ========= EVENT WIRING ========= */
-    document.querySelectorAll("[data-wb]").forEach(btn => {
-      btn.onclick = () => {
-        state.wbTab = btn.dataset.wb;
-        renderControls();
-      };
-    });
-
+    /* ========= EVENTS ========= */
+    document.querySelectorAll("[data-wb]").forEach(btn => { btn.onclick = () => { state.wbTab = btn.dataset.wb; renderControls(); }; });
     document.getElementById("lang-en").onclick = () => { if (state.lang !== "en") { state.lang = "en"; autoGenerateAll(); } };
     document.getElementById("lang-tr").onclick = () => { if (state.lang !== "tr") { state.lang = "tr"; autoGenerateAll(); } };
     document.getElementById("btn-auto-roll").onclick = autoGenerateAll;
@@ -2138,27 +1859,22 @@ SUBJECT (${code}): ${state.age}-year-old, ${state.height} cm tall, ${state.role}
     document.getElementById("inp-name").oninput = e => { state.name = e.target.value; renderPreview(); };
     document.getElementById("inp-role").oninput = e => { state.role = e.target.value; renderPreview(); };
     document.getElementById("inp-region").onchange = e => { state.region = e.target.value; renderPreview(); };
+    document.getElementById("inp-silhouette").onchange = e => { state.silhouette = e.target.value; state.customPhotoUrl = null; renderPreview(); };
+    document.getElementById("inp-photo-file").onchange = e => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = ev => { state.customPhotoUrl = ev.target.result; renderPreview(); };
+      reader.readAsDataURL(f);
+    };
     document.getElementById("inp-age").oninput = e => {
       state.age = Number(e.target.value);
       document.getElementById("val-age").textContent = state.age;
-      autoSyncStatsFromArchetype();
-      renderStatSliders();
-      renderPreview();
+      autoSyncStatsFromArchetype(); renderStatSliders(); renderPreview();
     };
     document.getElementById("inp-height").oninput = e => {
       state.height = Number(e.target.value);
       document.getElementById("val-height").textContent = state.height + " cm";
-      renderPreview();
-    };
-    document.getElementById("inp-frame").oninput = e => {
-      state.frame = Number(e.target.value);
-      document.getElementById("val-frame").textContent = state.frame + "%";
-      renderPreview();
-    };
-    document.getElementById("inp-asym").oninput = e => {
-      state.asym = Number(e.target.value);
-      const L = I18N[state.lang];
-      document.getElementById("val-asym").textContent = state.asym < -20 ? L.exprLabels[0] : (state.asym > 20 ? L.exprLabels[2] : L.exprLabels[1]);
       renderPreview();
     };
     document.getElementById("inp-hair").onchange = e => { state.hairStyle = Number(e.target.value); renderPreview(); };
@@ -2172,20 +1888,14 @@ SUBJECT (${code}): ${state.age}-year-old, ${state.height} cm tall, ${state.role}
     document.getElementById("inp-bend").oninput = e => {
       state.bend = Number(e.target.value);
       document.getElementById("val-bend").textContent = `${100 - state.bend}% / ${state.bend}%`;
-      autoSyncStatsFromArchetype();
-      renderStatSliders();
-      renderPreview();
+      autoSyncStatsFromArchetype(); renderStatSliders(); renderPreview();
     };
     document.getElementById("btn-sync-stats").onclick = () => { autoSyncStatsFromArchetype(); renderStatSliders(); renderPreview(); };
 
     const addCustomTrait = () => {
-      const inp = document.getElementById("inp-new-trait");
-      const val = inp.value.trim();
+      const inp = document.getElementById("inp-new-trait"), val = inp.value.trim();
       if (val && !state.traits.includes(val) && state.traits.length < 5) {
-        state.traits.push(val);
-        inp.value = "";
-        renderTraitsUI();
-        renderPreview();
+        state.traits.push(val); inp.value = ""; renderTraitsUI(); renderPreview();
       }
     };
     document.getElementById("btn-add-trait").onclick = addCustomTrait;
@@ -2199,21 +1909,12 @@ SUBJECT (${code}): ${state.age}-year-old, ${state.height} cm tall, ${state.role}
       const v = e.target.value.trim();
       if (/^#[0-9a-fA-F]{6}$/.test(v)) {
         state.colors[state.activeSlot].hex = v.toLowerCase();
-        syncActiveHsvFromSlot();
-        drawSpectrumCanvas();
-        renderColorSlots();
-        renderPreview();
+        syncActiveHsvFromSlot(); drawSpectrumCanvas(); renderColorSlots(); renderPreview();
       }
     };
-    document.getElementById("inp-color-label").oninput = e => {
-      state.colors[state.activeSlot].label = e.target.value;
-      renderPreview();
-    };
+    document.getElementById("inp-color-label").oninput = e => { state.colors[state.activeSlot].label = e.target.value; renderPreview(); };
 
-    document.querySelectorAll("[data-exp]").forEach(btn => {
-      btn.onclick = () => { state.expTab = btn.dataset.exp; renderPreview(); };
-    });
-
+    document.querySelectorAll("[data-exp]").forEach(btn => { btn.onclick = () => { state.expTab = btn.dataset.exp; renderPreview(); }; });
     document.getElementById("btn-copy").onclick = () => {
       navigator.clipboard.writeText(document.getElementById("out-export").textContent).then(() => {
         const b = document.getElementById("btn-copy");
