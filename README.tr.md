@@ -50,8 +50,10 @@ Sorun görüntü çözünürlüğü değil; **Yardımsever Asistan Sızıntısı
 - **Persona Özellikleri, Takıntı ve Gizli `7/8` Alt Hikaye Seçimi:** En fazla 3 adet **Kamera Maskesi Özelliği** kuşanabilir, karakterin sabrını taşıran **Mesleki Takıntıyı**, diyalogda asla açıkça söylenmeyecek **`7/8` Buzdağı Alt Hikayesini**, elindeki **İmza Objeyi** ve **4'lü Materyal Renk Paletini** seçebilir veya kendi metninizi yazabilirsiniz.
 - **🎲 Rastgele Zar At & Tek Tıkla Çıktı Kopyalama:** Rastgele tutarlı karakter üretebilir; tek tıkla hazır **`/persona oluştur` komutunu**, **8 Panelli Stüdyo Tablo Promptunu** veya **FRP Karakter Dosyasını** kopyalayabilirsiniz.
 
+👉 **[Canlı FRP Karakter Önizleme ve Tasarım Panelini Aç (`canerapis.github.io`)](https://canerapis.github.io/Persona-Skill/studio/?lang=tr)**
+
 ```bash
-# Klonladıktan sonra doğrudan Türkçe arayüzle açmak için:
+# Veya klonladıktan sonra çevrimdışı Türkçe arayüzle açmak için:
 open "studio/index.html?lang=tr"
 ```
 

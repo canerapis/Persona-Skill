@@ -50,8 +50,10 @@ The failure isn't pixel count—it's **Helpful Assistant Bleed**, **Exposition D
 - **Selectable Persona Mask Traits, Core Obsessions & Submerged `7/8` Backstories:** Equip up to 3 camera-mask chips, select (or write) a petty domain obsession, lock a hidden `7/8` Iceberg backstory, pick a signature tactile prop, and customize the 4-swatch material color palette.
 - **One-Click Prompt & Command Export:** Instantly copy the generated `/persona new ...` command, the **8-Panel `REFERENCE SHEET: SUBJECT XX-##` Prompt**, or the complete **FRP Markdown Dossier**.
 
+👉 **[Launch Live FRP Character Sheet & Preview Studio (`canerapis.github.io`)](https://canerapis.github.io/Persona-Skill/studio/)**
+
 ```bash
-# Run locally after cloning — zero build step required:
+# Or open locally after cloning — zero build step required:
 open studio/index.html
 ```
 
