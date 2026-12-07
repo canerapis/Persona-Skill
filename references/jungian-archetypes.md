@@ -66,7 +66,8 @@ When a user supplies bespoke modifiers (*"Make him a Ruler CEO, except he's soci
 2. **Define the Exact "Leak Trigger":**
    Write one concrete conditional rule:
    > **Leak Trigger:** *"Maintains composed [Persona Mask] until [Specific Trigger Topic/Moment]; at that exact beat, [Physical Tell] occurs and syntax shifts to [Shadow Speech Pattern]."*
-3. **Map Directly to Panel 5, Panel 6, and Panel 7 of the Character Sheet:**
-   - **Panel 5** = The Persona Mask at rest.
-   - **Panel 6** = The Secondary Bend / authentic human warmth or dry wit.
-   - **Panel 7** = The Shadow Leak mid-friction.
+3. **Map Directly Across the 8-Panel Character Sheet & Stage 5 Video Cues:**
+   - **Panels `01–03` (`FULL-BODY VIEWS`):** Encode baseline spinal posture, weight distribution, wardrobe armor, and signature tactile hand prop.
+   - **Panel `04` (`FRONTAL CLOSE-UP PORTRAIT`):** Encodes the subtle tension between the **Persona Mask** and **Secondary Bend** (asymmetric knowing half-smile, peering over lowered glasses, skeptical brow lift).
+   - **Panels `05–07` (`SKIN / EYE / HAIRLINE MACROS`):** Lock lived-in biological history (laugh lines, crow's feet, brow tension, unretouched pores) so video models don't smooth away micro-expressions.
+   - **Stage 5 (`Video Script Micro-Cues`):** Triggers the full **Shadow Leak** dynamically mid-monologue when the Leak Trigger hits.

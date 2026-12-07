@@ -1,134 +1,130 @@
-# Sample Character Dossier (`TR` Module): Kerem Alkan
+# Sample Character Dossier (`TR` Deep Module): Kuzey Karbonlu (`SUBJECT KK-31`)
 
-> **End-to-End Walkthrough** — Complete output of the `persona` 5-Stage Humanization Pipeline for a Turkish video character, moving from Reverse Personality Questionnaire to Jungian Shadow Bending, `TR` Soma-Linguistic Calibration, 8-Panel Studio Reference Sheet, and Natural Spoken Turkish Video Dialogue (with English performance translation).
+> **End-to-End Walkthrough** — Complete output of the `persona` 5-Stage Humanization Pipeline for a Turkish video character, moving from Reverse Personality Questionnaire to Jungian Shadow Bending, `TR` Soma-Linguistic Calibration, 8-Panel Technical Studio Reference Sheet (`SUBJECT KK-31`), and Natural Spoken Video Dialogue (Turkish + English director's subtext translation).
 
 | Field | Specification |
 |---|---|
-| **Character Name** | **Kerem Alkan** |
-| **Age & Milieu** | 38 · Industrial Product Restorer & Precision Metalworker · Karaköy, Istanbul |
-| **Regional Module** | `TR` (Urban Craft / Industrial Realism) |
-| **Core Contradiction** | Started filming object teardowns purely so clients would stop bringing him glued plastic junk—visibly allergic to "YouTuber energy," yet softens quietly whenever he encounters honest 1970s mechanical engineering. |
+| **Character Name & Code** | **Kuzey Karbonlu** · `SUBJECT KK-31` |
+| **Age, Stature & Milieu** | 31 · `174 cm` · Embedded Systems Engineer & Indie Hardware Tinkerer · Moda, Kadıköy (Istanbul) |
+| **Regional Module** | `TR` (Urban Tech / Maker Realism — Anti-Hype Register) |
+| **Core Contradiction** | Brilliant low-level systems solver whose brain runs 30% faster than his mouth—fidgets constantly with a scrambled Rubik's cube to stay anchored on camera and deflects praise with crooked, self-deprecating humor, yet turns surgical whenever tech founders pass off wrapper apps as "AI breakthroughs." |
 
-![Kerem Alkan — 8-Panel Technical Studio Character Reference Sheet](../assets/tr-character-sheet.jpg)
+![Kuzey Karbonlu — 8-Panel Technical Studio Reference Sheet (SUBJECT KK-31)](../assets/tablo-kuzey-karbonlu.png)
 
 ---
 
 ## Stage 1: Reverse Personality Questionnaire Profile
 
 *Mode: Constraint-First User Brief + Reverse Friction Inference*
-> **User Input Brief:** *"38-year-old Turkish industrial craftsman in Istanbul who reviews everyday hardware and vintage appliances. Make him smart and trustworthy, EXCEPT he hates influencer hype, never smiles on cue, and gets quietly irritated by fake 'premium' marketing."*
+> **User Input Brief:** *"31-year-old Turkish indie hardware/software developer from Kadıköy explaining how tech products actually work under the hood. Smart and warm, EXCEPT he's slightly restless on camera, aborts his own sentences when he gets excited, carries pens in his shirt pocket and a Rubik's cube in his hand, and hates Silicon Valley LinkedIn buzzwords."*
 
 | Reverse Prompt | Psychological & Somatic Deduction |
 |---|---|
-| **Q1. Petty Irritation Trigger** | Products advertised as *"aerospace-grade aluminum"* that use 0.4mm stamped zinc housing hiding plastic gears underneath. |
-| **Q2. Camera-On Defense (Mask)** | Keeps a brass caliper or disassembled part in his hands for the first 8 seconds so he has an excuse not to stare awkwardly into the lens like a news anchor. |
-| **Q3. Cognitive Stall Habit** | Breaks eye contact toward the workbench (down-left), exhales once through his nose, and pivots with *"Yani... öyle demeyeyim de—"* before choosing a blunter workshop noun. |
-| **Q4. Unflattering Blind Spot** | Claims he "doesn't care about aesthetics, only tolerances," yet spends 25 minutes aligning tools on his pegboard before hitting record—and denies doing it. |
-| **Q5. Tactile & Bodily History** | Subtle bump on nasal bridge from an old workshop kickback; faint scar nick on right eyebrow; 3-day salt-and-pepper stubble; calloused thumb pads; left shoulder sits 1cm lower from leaning over a vise. |
-| **Q6. Secret Soft Spot** | Cheap, unpretentious 40-year-old household switches or hinges designed so anyone with a flathead screwdriver could repair them at home. His voice drops half an octave in genuine respect. |
-| **Q7. Hard Lexicon Boundary** | Would rather unplug the camera than say *"Merhaba arkadaşlar kanalıma hoş geldiniz"*, *"fiyat/performans canavarı"*, *"oyun değiştirici"*, or *"günün sonunda."* |
+| **Q1. Petty Irritation Trigger** | Pitch decks calling a 40-line API wrapper *"proprietary neural architecture"* while ignoring basic memory leaks and latency. |
+| **Q2. Camera-On Defense (Mask)** | Holds a 3×3 Rubik's cube in his right hand (`Panels 01–03`) so his fingers stay occupied, flashing a slightly crooked, dimpled *"don't take me too seriously"* grin (`Panel 04`) when the lens turns on. |
+| **Q3. Cognitive Stall Habit** | Blinks twice behind his crystal-clear acetate glasses, glances up-left at the ceiling corner, clicks a face of the Rubik's cube by quarter-turn, and pivots mid-clause: *"Dur, oradan girersem çorba olacak—şöyle düşün:"* |
+| **Q4. Unflattering Blind Spot** | Keeps three color-coded pens (blue, red, green) clipped in his corduroy overshirt pocket *"for circuit diagrams,"* yet scribbles all his math on crumpled delivery receipts anyway. |
+| **Q5. Tactile & Bodily History** | `174 cm` wiry lean frame; unruly dark espresso curls falling across his forehead (`Panel 07`); deep left-cheek dimple crease + faint late-afternoon stubble follicles (`Panel 05`); subtle natural front tooth gap (`Panel 04`); burnt-orange suede sneakers (`Panels 01–03`). |
+| **Q6. Secret Soft Spot** | Weird, constraint-obsessed 1990s demos and 8-bit microcontrollers where engineers squeezed miracles out of 4 kilobytes of RAM. His restless energy suddenly goes quiet and reverent. |
+| **Q7. Hard Lexicon Boundary** | Would rather delete his GitHub account than say *"Yapay zeka devrimi kapıda!"*, *"Ekosistemimizi ölçekliyoruz"*, *"Günün sonunda"*, or *"Muhteşem bir kullanıcı deneyimi."* |
 
 ---
 
 ## Stage 2: Jungian Triadic Matrix & Custom Archetype Bend
 
-- **Primary Archetype (75%): `The Creator`** — Driven by structural integrity, material honesty, and things built to outlast their maker.
-- **Secondary Custom Bend (25%): `The Outlaw (Cynical Realist)`** — Quietly subversive toward consumer marketing and planned obsolescence; refuses to flatter brands or audiences.
-- **The Persona (Panel 5 Camera Mask):** *Measured, unbothered Karaköy workshop veteran.* Calm posture, level voice, matter-of-fact objectivity.
-- **The Shadow (Panel 7 Involuntary Leak):** *Perfectionist Resentment & Craft Fatigue.* When confronted with lazy engineering or viral hype, a brief tired grimace surfaces—as if personally insulted by wasted metal.
+- **Primary Archetype (65%): `The Creator`** — Obsessed with how mechanisms and code actually fit together down at the metal/register level.
+- **Secondary Custom Bend (35%): `The Jester (Self-Deprecating Tangentialist)`** — Punctures his own technical authority before it can ever sound pretentious; treats his own 3 a.m. debugging disasters as comedy.
+- **The Persona (`Panel 04` Camera Mask):** *Approachable, wide-eyed, slightly sheepish tinkerer.* Asymmetric crooked half-smile, raised curious brows behind clear frames.
+- **The Shadow (Stage 5 Involuntary Leak):** *Impatient Purist & Restless Over-Thinker.* When confronting lazy hype or explaining an ugly bottleneck, his smile drops abruptly, his speech speeds up into clipped fragments, and he forgets to look at the camera entirely.
 - **Exact Leak Trigger:**
-  > *Maintains composed `Creator` objectivity until quoting a marketing brochure claim; at that exact beat, his eyebrows draw together, he lets out a short closed-mouth nasal exhale (`Panel 7`), lifts his chin 2mm in a classic Turkish micro-negation, and drops into clipped, devrik (inverted) colloquial syntax.*
+  > *Maintains disarming `Creator × Jester` warmth until quoting a bloated corporate tech claim; at that exact beat, his right thumb snaps one Rubik's cube layer sharply, his smile flattens for 0.6s, and he drops into fast, elliptic Turkish workshop realism.*
 
 ---
 
 ## Stage 3: `TR` Soma-Linguistic Calibration
 
-- **Syntax Geometry:** Subject pronouns (*"Ben"*, *"Siz"*) dropped 90% of the time. Uses natural post-verbal Turkish qualifiers (*"Ağır duruyor elde—ilk on dakika falan tabii"*).
-- **Rationed Discourse Markers:** *"Bak şimdi"*, *"Yani... şey değil bu"*, *"Açıkçası"*, trailing *"işte"* when declining to elaborate on obvious nonsense.
+- **Syntax Geometry:** Rapid, conversational Kadıköy maker Turkish. Drops `"Ben"` and `"Siz"`, frequently aborts overly formal beginnings mid-word (*"Mimari olarak—yok ya ne mimarisi, bildiğin tek tablo bu"*).
+- **Rationed Discourse Markers:** *"Şimdi şöyle bir saçmalık var..."*, *"Dur, kafan karışmasın—"*, *"Yani kağıt üstünde şahane de..."*, trailing *"falan yani"* when downplaying his own cleverness.
 - **Somatic & Ocular Codes:**
-  - Never holds unbroken eye contact for more than 4–5 seconds; checks the physical part or tea glass during transitions.
-  - Skeptical single-brow micro-lift + asymmetric wry smirk (`Panel 6`) instead of broad teeth-baring smiles.
-  - Right hand gestures low near the table surface near an *ince belli* Turkish tea glass; never uses wide corporate presentation sweeps.
-- **Enforced Blacklist:** Zero dubbing calques (*"Günün sonunda"*, *"Harika bir detay"*, *"Hadi yakından bakalım"*).
+  - Wide, expressive dark-brown eyes (`Panel 06`) dart laterally behind clear acetate rims whenever doing mental math.
+  - Asymmetric left-cheek dimple pull (`Panel 04` & `Panel 05`) acts as an ironic punctuation mark rather than a posed presenter grin.
+  - Right hand keeps the Rubik's cube down near hip/table height; left hand pushes glasses bridge up by 2mm only when pivoting topics.
+- **Enforced Blacklist:** Zero translated hype (*"Oyun değiştirici"*, *"Günün sonunda"*, *"Hadi gelin birlikte keşfedelim"*).
 
 ---
 
 ## Stage 4: 8-Panel Technical Studio Character Reference Sheet Prompt
 
 ```text
-Photorealistic 8-panel technical studio character reference sheet arranged in a clean 4 columns by 2 rows grid on a neutral 18% middle-gray seamless studio backdrop, clean thin white technical grid borders and viewfinder corner marks, soft even 5600K studio lighting, 85mm prime portrait lens, natural unretouched human skin texture with visible pores and subtle facial asymmetry, zero airbrushing.
+Photorealistic 16:9 technical character continuity sheet framed in a clean light-gray (#D8D8D8) architectural drafting border with thin black 1px grid lines, corner "+" registration crosshairs, and bold uppercase top title banner reading "REFERENCE SHEET: SUBJECT KK-31". Left margin beside Panel 01 features a crisp vertical metric height scale from "0 cm" at floor level up to "174 cm" highlighted in bold aligned with the top of the subject's head. Shot on 85mm portrait and 100mm macro cinema lenses against a seamless neutral middle-gray (#BDBDBD) studio backdrop under soft, flat, even 5600K diffused studio lighting, zero dramatic colored shadows, zero airbrushing.
 
-SUBJECT: 38-year-old Turkish man, industrial restorer and craftsman from Istanbul, warm olive-Mediterranean skin, thick dark hair with subtle silver threads at the temples, natural 3-day salt-and-pepper stubble, lived-in mild under-eye hollows, subtle small bump on nose bridge and faint nick near right eyebrow, dark espresso eyes. Wearing a washed matte charcoal cotton work overshirt unbuttoned over a faded olive-green crewneck cotton t-shirt with natural collar wear.
+SUBJECT (KK-31): 31-year-old Turkish man, 174 cm tall, slim agile build and relaxed slightly restless posture. Warm light-olive Mediterranean skin, expressive face with a deep natural left-cheek dimple crease and subtle small gap between upper front teeth. Wide curious dark espresso-brown eyes behind crystal-clear transparent acetate eyeglasses, thick natural dark eyebrows. Untamed medium-short dark espresso curly hair falling naturally across forehead. Wearing a petrol-green wide-wale corduroy overshirt with sleeves rolled to mid-forearm (three colored pens—blue, red, green—clipped in the left chest pocket) over a soft cream crewneck cotton t-shirt, slim charcoal-black chino trousers, burnt-orange suede low-top sneakers with white rubber soles, matte black sport watch on left wrist, and holding a scrambled 3x3 Rubik's cube casually at his right side.
 
-TOP ROW (Orthographic Turnaround — Medium Chest-Up Framing):
-- Panel 1 (Top-Left): Front orthographic medium shot facing lens, relaxed grounded posture with subtle 1cm natural shoulder asymmetry.
-- Panel 2 (Top-Center-Left): 45-degree three-quarter medium shot showing cheekbone structure, nose bridge contour, and salt-and-pepper jawline stubble.
-- Panel 3 (Top-Center-Right): Strict 90-degree side profile medium shot showing nose bridge silhouette, ear shape, and slight workshop forward-neck posture.
-- Panel 4 (Top-Right): Rear back view medium shot showing back of head, natural hairline taper, and washed charcoal overshirt collar seam.
+UPPER ROW (4 Panels Across):
+- "01. FULL-BODY FRONT VIEW": Tall vertical head-to-toe orthographic front standing shot aligned to 174 cm on the left height ruler, holding the scrambled Rubik's cube in his right hand at hip level, relaxed natural smile.
+- "02. FULL-BODY RIGHT SIDE PROFILE VIEW": Tall vertical head-to-toe strict 90-degree right-side profile standing shot showing curly hair volume, glasses profile, corduroy overshirt drape, Rubik's cube in hand, and burnt-orange sneakers.
+- "03. FULL-BODY BACK VIEW": Tall vertical head-to-toe rear orthographic standing shot showing curly back hairline, rolled sleeves, slim dark trousers, and sneakers.
+- "04. FRONTAL CLOSE-UP PORTRAIT": Double-wide top-right shoulders-up 85mm close portrait capturing a lively, slightly crooked asymmetric dimpled grin with wide alert eyes behind crystal-clear glasses, slight natural head tilt, and visible skin pores.
 
-BOTTOM ROW (Psychological Micro-Expressions & Somatic Detail — Tight Macro Framing):
-- Panel 5 (Bottom-Left — Persona Mask): Tight face close-up looking calmly at lens with composed, unhurried, neutral serious workshop focus.
-- Panel 6 (Bottom-Center-Left — Authentic Micro-Expression): Tight face close-up with asymmetric wry half-smile, right eyebrow subtly raised in dry understated humor, crinkles around eyes.
-- Panel 7 (Bottom-Center-Right — Shadow Leak): Tight face close-up mid-exhale showing tired irritation and knitted brows, gaze angled slightly downward in quiet disbelief.
-- Panel 8 (Bottom-Right — Somatic Hands & Prop): Tight close-up of calloused craftsman hands with short clean nails holding and adjusting a vintage tarnished brass vernier caliper against the olive tee and charcoal overshirt.
+LOWER ROW (4 Equal Macro & Material Panels Across):
+- "05. SKIN TEXTURE": Extreme 100mm macro crop of left mouth corner and cheek showing raw unretouched pores, deep natural dimple fold, and fine dark stubble follicles.
+- "06. EYE COLOR": Extreme 100mm macro crop of dark brown eye framed by the transparent crystal-clear acetate glasses rim, radial iris fibers, eyelashes, dark brow hairs, and natural under-eye lines.
+- "07. HAIRCUT & HAIRLINE": Tight macro crop from eyebrows upward showing tousled dark espresso curls falling loosely across forehead.
+- "08. COLOR PALETTE": Clean technical card with 4 square textured material swatches side by side labeled underneath: "Petrol Green", "Burnt Orange", "Cream", "Crystal Clear".
 
-Authentic cinema casting continuity photography, neutral color science, razor-sharp focus and exact identity consistency across all 8 panels.
+Ultra-sharp cinema casting continuity photography, neutral color science, exact anatomical, wardrobe, and lighting consistency across all 8 panels.
 ```
 
 ---
 
 ## Stage 5: Natural Video & Voiceover Dialogue
 
-![Kerem Alkan — Documentary Video Frame in Karaköy Workshop](../assets/tr-character-frame.jpg)
-
 ### 1. Diagnostic Contrast: Robotic AI Default vs. `persona` Humanized Output
 
-| ❌ Default AI Video Script ("Helpful Assistant Bleed") | ✅ `persona` Output (Kerem Alkan — `Creator × Outlaw`) |
+| ❌ Default AI Turkish (*Helpful Assistant Bleed*) | ✅ `persona` Output (Kuzey Karbonlu — `Creator × Jester`) |
 |---|---|
-| *"Merhaba arkadaşlar! Bugün sizlerle birlikte son dönemde çok popüler olan bu kahve değirmenini derinlemesine inceleyeceğiz. Dış tasarımı gerçekten harika bir deneyim sunuyor, ancak günün sonunda iç mekanizmasında bazı eksikler var. Hadi gelin yakından bakalım!"* | *"Kutusuna 'ömürlük döküm gövde' yazmışlar da... [burnundan kısa nefes verir, parçaya bakar] yani eline ilk aldığında ağır tabii, güven veriyor insana. Sonra şu iki vidayı söküyorsun—içeriden bildiğin kalemtraş plastiği çıkıyor. Niye yapıyorsun abi şunu?"* |
+| *"Merhaba arkadaşlar! Bugün sizlerle birlikte yapay zeka destekli akıllı ev cihazlarının arka planda nasıl çalıştığını derinlemesine inceleyeceğiz. Bu teknoloji günün sonunda hayatımızı kolaylaştıran devrim niteliğinde bir deneyim sunuyor. Hadi gelin detaylara göz atalım!"* | *"Abi kutunun üstüne 'Yapay Zeka Destekli Otonom Kahve Motoru' yazmışlar— `[gözlüğün arkasından yukarı-sola bakar, küpü bir tık çevirir]` —dur, kahve motoru ne ya, değirmen işte. Neyse, içindeki kartı bir söktüm dün gece... bildiğin dört tane `if-else` var içeride. Dört! Onu da yanlış yazmışlar zaten."* |
 
 ---
 
 ### 2. Performed Camera & Voiceover Script (~32 Seconds)
 
-**Scene Context:** Afternoon natural window light in a cluttered Karaköy workshop; warm tungsten work lamp switched on in the background. Half-full Turkish tea glass sits by Kerem's right forearm. No intro title, no greeting.
+**Scene Context:** Cluttered desk in a Moda apartment studio; oscilloscope and soldering mat blurred behind him. Kuzey is already leaning slightly into frame, turning one corner of the Rubik's cube absentmindedly before looking up.
 
 ```text
-[00:00 - 00:06]
-[Starts mid-thought, eyes down on the bench before glancing up at lens with a faint one-sided smirk (Panel 6)]
-(Low, unhurried baritone; dry conversational register)
-"Kutusuna şey yazmışlar... 'uzay sınıfı alüminyum gövde.' 
-[2mm chin tilt upward, brief eyebrow flash]
-Ağır da duruyor elde şimdi, hakkını yemeyeyim—ilk beş dakika falan güven veriyor insana."
+[00:00 - 00:07]
+[Starts mid-sentence, eyes flicking from the Rubik's cube in his hand up to the lens with his crooked dimpled grin (Panel 04)]
+(Fast, buoyant conversational tenor; amused disbelief)
+"Kutunun üstüne şey basmışlar ya, bayılıyorum ona: 'Derin Öğrenme Tabanlı Akıllı Termostat.' 
+[Blinks twice behind clear frames, tilts head 3 degrees]
+İnsan okuyunca sanıyor ki içeride küçük bir CERN çalışıyor falan."
 
-[00:06 - 00:15]
-[Breaks eye contact, looks down-left toward workbench; right hand gestures casually near the tea glass]
-(Slight acceleration; factual muscle-memory cadence)
-"Sonra diyorsun ki şu mil niye boşluk yapıyor... İki vidayı bir alıyorsun—"
-[Pauses 0.5s, short closed-mouth nasal exhale (Panel 7 Shadow Leak); rubs thumb pad once against index finger]
-(Pitch drops slightly; tired understatement rather than loud anger)
-"—yani... plastik koymuşlar demeyeyim de, bayağı bildiğin oyuncak dişlisi koymuşlar yük binen yere."
+[00:07 - 00:17]
+[Breaks eye contact up-left while thinking; thumb clicks top layer of the Rubik's cube once—smile drops into focused Creator intensity]
+(Abrupt mid-clause self-correction; faster technical cadence)
+"Dün gece uyku tutmadı, söktüm firmware'ini... Yani mimari olarak—yok ya ne mimarisi, dur kafan karışmasın: 
+bildiğin tek dosya, kırk satır `if-else` yazmışlar. Oda yirmi bir derecenin altındaysa kombiyi aç, üstündeyse kapat."
 
-[00:15 - 00:24]
-[Looks back into lens steadily (Panel 5), tapping the table lightly once with two fingers]
-(Measured, quiet bluntness)
-"Bak maliyetten kaçarsın, anlarım. Dışını da ucuz yap o zaman, kimse bir şey demez. 
-Ama dışına üç milim zırh çekip içini peynir gibi bırakınca... o mühendislik olmuyor işte, başka bir şey oluyor o."
+[00:17 - 00:25]
+[Pauses 0.5s, lets out a quiet half-laugh through his nose; left cheek dimple creases back in]
+(Pitch drops into dry Kadıköy understatement)
+"Ama aylık dokuz dolar bulut aboneliği kesmeyi unutmamışlar tabii... 
+Wi-Fi gidince ev donuyor çünkü 'yapay zeka' sunucuya soracak kombiyi yakayım mı diye."
 
-[00:24 - 00:31]
-[Glances off-camera toward the shelf of old 1970s parts, expression softening into a quiet wry half-smile]
-(Voice softens half a step; trailing natural close, zero CTA)
-"Neyse... şuna pirinç burç keseceğiz mecbur, atmaya da kıyamadım şimdi motoru sağlam diye. Bakalım."
+[00:25 - 00:32]
+[Glances back down at the circuit board on his desk, tapping the Rubik's cube once against his palm]
+(Casual trailing close; zero YouTuber outro)
+"Neyse, lokal yamasını attım GitHub'a sabah beş gibi—kod biraz çirkin oldu ama en azından internetsiz çalışıyor. Bakarsınız."
 ```
 
 #### English Subtext & Performance Translation (For International Directors)
-> *"They printed—what was it—'aerospace-grade aluminum body' on the box. And look, to be fair, it feels heavy in the hand... gives you confidence for the first five minutes or so. Then you wonder why the shaft has play in it. You pull two screws— [nasal sigh] —I mean, I won't even call it plastic, they literally put a toy gear right on the load-bearing point. Look, if you cut costs, I get it. Make the outside cheap too, nobody complains. But wrapping a 3mm armor shell around cheese on the inside... that's not engineering anymore, that's something else. Anyway... gonna have to machine a brass bushing for it now, couldn't bring myself to bin it since the motor's still good. We'll see."*
+> *"They printed that thing on the box—I love this—'Deep-Learning Autonomous Smart Thermostat.' You read it and think there's a tiny CERN collider running inside. Couldn't sleep last night, dumped the firmware... Architecturally it's—no, forget 'architecture,' wait, don't let me overcomplicate it: it's literally one file with forty lines of `if-else`. Below twenty-one degrees, turn boiler on; above it, turn it off. Of course they didn't forget the nine-dollar monthly cloud subscription... so when your Wi-Fi drops, the flat freezes because the 'AI' has to ask a server for permission to light the heater. Anyway, pushed a local patch to GitHub around 5 a.m.—code's a bit ugly, at least it runs offline. Take a look if you want."*
 
 ---
 
-### 3. Downstream Image-to-Video (Veo 3 / Kling / Runway) Shot Prompt
+### 3. Downstream Image-to-Video (Veo 3 / Kling / Runway Gen-4) Shot Prompt
 
 ```text
-Reference Image: Attach tr-character-sheet.jpg (Panels 1, 2, 6, 7).
-Prompt: Candid 35mm handheld documentary medium shot of the 38-year-old Turkish craftsman (exact facial identity, salt-and-pepper stubble, washed charcoal overshirt over faded olive crewneck t-shirt) seated at a wooden workbench in a sunlit Istanbul Karakoy workshop with blurred hand tools and a warm tungsten desk lamp behind him, a small Turkish tea glass resting by his right hand. He speaks naturally in a low calm conversational cadence, breaking eye contact briefly toward the bench while searching for a word, giving a subtle wry asymmetric half-smirk with one eyebrow slightly raised, gesturing casually with relaxed right hand fingers, realistic blinking, natural breathing and micro-head movements, subtle 35mm film grain, zero presenter stiffness.
+Reference Image: Attach tablo-kuzey-karbonlu.png (REFERENCE SHEET: SUBJECT KK-31).
+Prompt: Candid handheld 35mm medium close-up video shot of SUBJECT KK-31 (exact 31-year-old Turkish man, tousled dark curly hair, crystal-clear acetate glasses, petrol-green corduroy overshirt with three colored pens in chest pocket over cream t-shirt) seated at a cluttered electronics workbench with blurred desk lamp and circuit boards behind him. He speaks rapidly and naturally with animated understated warmth, breaking eye contact briefly up-left as he corrects his own sentence mid-thought, flashing his asymmetric crooked left-cheek dimpled smile while casually fidgeting with a 3x3 Rubik's cube in his right hand at desk height. Natural indoor daylight mixed with warm practical lamp, visible raw skin texture, realistic blinking behind glasses, zero teleprompter stiffness.
 ```

@@ -28,8 +28,8 @@ Load reference modules on demand as you progress through the 5 stages:
 1. [`references/reverse-questionnaire.md`](references/reverse-questionnaire.md) — **Read in Stage 1.** Contains the 7 Reverse Personality prompts, Rapid Inference rules, and User Customization / Lock-in rules.
 2. [`references/jungian-archetypes.md`](references/jungian-archetypes.md) — **Read in Stage 2.** Contains the 12 Jungian Archetypes + Shadow + Persona/Mask conflict matrix and the **Archetype Bending Protocol**.
 3. [`references/regional-modules.md`](references/regional-modules.md) — **Read in Stage 3.** Contains deep **TR** (priority), **US**, **UK**, and **CN** linguistic rhythms, discourse particles, somatic micro-gestures, and anti-AI-slop blacklists.
-4. [`references/character-sheet-template.md`](references/character-sheet-template.md) — **Read in Stage 4.** Contains the strict 8-panel (4×2) 18%-gray studio reference sheet prompt architecture and model-specific adapters.
-5. [`examples/sample-tr-character.md`](examples/sample-tr-character.md) & [`examples/sample-us-character.md`](examples/sample-us-character.md) — Consult as gold-standard output benchmarks when calibrating depth and formatting.
+4. [`references/character-sheet-template.md`](references/character-sheet-template.md) — **Read in Stage 4.** Contains the strict 8-panel `REFERENCE SHEET: SUBJECT {INITIALS}-{AGE}` technical blueprint (`cm` height scale, 3 full-body views, frontal close portrait, skin macro, eye macro, hairline macro, and 4-swatch color palette).
+5. [`examples/sample-tr-character.md`](examples/sample-tr-character.md) & [`examples/character-ensemble-dossiers.md`](examples/character-ensemble-dossiers.md) — Consult as gold-standard output benchmarks when calibrating depth, 8-panel sheet prompts, and spoken dialogues.
 
 ---
 
@@ -74,20 +74,21 @@ Lock down four concrete behavioral registers before generating visuals or script
 
 ### Stage 4: 8-Panel Technical Studio Character Reference Sheet
 
-Read [`references/character-sheet-template.md`](references/character-sheet-template.md). Translate the psychological and cultural profile into **anatomical lived-in specificity** and output a master **8-Panel (4 columns × 2 rows) Technical Studio Reference Sheet Prompt**.
+Read [`references/character-sheet-template.md`](references/character-sheet-template.md). Translate the psychological and cultural profile into **head-to-toe + macro dermal specificity** and output a master **8-Panel Technical Drafting & Studio Continuity Reference Sheet Prompt** (`REFERENCE SHEET: SUBJECT {INITIALS}-{AGE}`).
 
 Enforce these non-negotiable technical rules:
-- **Zero Plastic Symmetry:** Include at least **3 lived-in anatomical anchors** (e.g., slight nasal bridge asymmetry, uneven brow arch when skeptical, natural under-eye hollows, visible pores, childhood scar, or 3-day uneven salt-and-pepper stubble) and **2 wardrobe wear anchors** (washed cotton collar roll, softened canvas seams, matte natural fabrics—never shiny CGI textures).
-- **Lighting & Lens Discipline:** `18% neutral middle-gray seamless studio backdrop`, `even 5600K diffused studio key/fill lighting` (no dramatic neon rim lights that corrupt downstream video relighting), `85mm portrait lens perspective` (eliminates wide-angle nose distortion).
-- **Exact 8-Panel Layout (4×2 Grid):**
-  - **P1:** Medium Front Orthographic (baseline posture & subtle shoulder asymmetry)
-  - **P2:** Medium 45° Three-Quarter View (cheekbone/jaw volume)
-  - **P3:** Medium 90° Strict Side Profile (neck posture, nose/chin silhouette)
-  - **P4:** Medium Rear Back View (hairline, collar, back-of-head continuity)
-  - **P5:** Tight Close-Up — **Persona Mask** (composed "camera-on" baseline)
-  - **P6:** Tight Close-Up — **Authentic Micro-Expression** (asymmetric wry half-smile, dry squint, or quiet curiosity)
-  - **P7:** Tight Close-Up — **Shadow Leak** (guarded irritation, cognitive fatigue, mid-exhale disbelief)
-  - **P8:** Tight Close-Up — **Signature Somatic Tell / Hands & Tactile Prop** (calloused fingers, pen/caliper/tweezers/tea-glass habit)
+- **Drafting Header & Metric Stature Scale:** Light technical gray (`#D8D8D8`) blueprint borders with `+` registration crosshairs, bold top banner `REFERENCE SHEET: SUBJECT {INITIALS}-{AGE}`, and a vertical **`0 cm` to `200 cm` metric height ruler** on the left margin highlighting the subject's exact height (`{HEIGHT_CM} cm`) in bold.
+- **Zero Plastic Symmetry:** Include at least **3 lived-in anatomical anchors** (e.g., pores, natural moles/freckles, asymmetric dimple crease, fine crow's feet, root regrowth, uneven brow arch, or stubble follicles) and **complete head-to-toe matte natural fabrics + footwear + optional small tactile prop** (e.g., Rubik's cube, breast-pocket fountain pen, handcrafted rings, eyeglasses).
+- **Lighting & Lens Discipline:** `Seamless neutral middle-gray (#BDBDBD) studio backdrop`, `even 5600K diffused studio key/fill lighting` (no dramatic neon rim lights that corrupt downstream video relighting), `85mm portrait & 100mm macro cinema lenses`.
+- **Exact 8-Panel Layout (Upper 4 Panels + Lower 4 Macro/Swatch Panels):**
+  - **`01. FULL-BODY FRONT VIEW`:** Head-to-toe standing front orthographic view aligned to the left `cm` height ruler.
+  - **`02. FULL-BODY RIGHT SIDE PROFILE VIEW`:** Head-to-toe strict 90° right-side profile standing view (posture, nose/chin contour, garment drape, footwear).
+  - **`03. FULL-BODY BACK VIEW`:** Head-to-toe rear orthographic standing view (back haircut, shoulders, garment back cut, heels).
+  - **`04. FRONTAL CLOSE-UP PORTRAIT`:** Double-wide top-right 85mm shoulders-up hero close portrait encoding the character's lived-in **Persona × Secondary Bend micro-expression** (never a blank mugshot).
+  - **`05. SKIN TEXTURE`:** Extreme 100mm macro dermal crop (cheek/nasolabial/temple pores, wrinkles, freckles/moles, dimples, follicles).
+  - **`06. EYE COLOR`:** Extreme 100mm macro crop of single eye + eyebrow (+ eyeglass frame edge if worn), showing iris fibers, catchlight, lashes, and periocular skin folds.
+  - **`07. HAIRCUT & HAIRLINE`:** Tight macro crop of forehead hairline, crown parting, root transitions, and curl/wave clump texture.
+  - **`08. COLOR PALETTE`:** Technical swatch card displaying **4 square material-textured swatches** (fabric weave, metal, acetate, skin tone) with crisp labels underneath.
 
 ---
 

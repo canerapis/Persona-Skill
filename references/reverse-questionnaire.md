@@ -64,4 +64,4 @@ Users frequently want characters that **violate stereotype expectations**. Follo
 2. **Resolve Contradictions Through Situational Triggers, Not Averaging:**
    Never blend "warm" + "impatient" into "lukewarm." Keep **both at full strength** with distinct triggers: *100% patient and warm with honest beginners; visibly clipped and razor-dry within 2 seconds of encountering bluffing or ego.*
 3. **Preserve Physical-Psychological Coupling:**
-   Every custom psychological bend added by the user must propagate downstream into **Stage 4 (Panel 6 & Panel 7 expressions + Panel 8 prop/hands)** and **Stage 5 (prosody & interruption rhythm)**. If a trait doesn't show up on camera or in breath timing, it doesn't exist in video.
+   Every custom psychological bend added by the user must propagate downstream into **Stage 4 (Panels `01–03` full-body posture/tactile prop, Panel `04` close-up portrait micro-expression, Panels `05–07` lived-in dermal/eye/hairline macros)** and **Stage 5 (prosody & interruption rhythm)**. If a trait doesn't show up on camera or in breath timing, it doesn't exist in video.
