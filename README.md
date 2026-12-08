@@ -78,6 +78,15 @@ flowchart LR
 | **Stage 4** | [`character-sheet-template.md`](references/character-sheet-template.md) | **8-Panel Technical Studio Reference Sheet:** Architectural drafting layout (`REFERENCE SHEET: SUBJECT {INITIALS}-{AGE}`) with metric `cm` height ruler, 3 full-body views, close portrait, skin/eye/hairline macros, and 4-material palette. |
 | **Stage 5** | [`storytelling-gold-standard.md`](references/storytelling-gold-standard.md) | **Hemingway Iceberg & Rule-of-Repetition Storytelling:** Splits `7/8` omitted emotional mass from `1/8` spoken surface, locks a plain **Lexical Anchor**, drives a **3-Beat Shifted Callback**, and outputs time-coded video/VO scripts + I2V prompts. |
 
+
+### Stage 6 · Living Mind (recurring characters)
+
+| Stage | Reference Module | What It Engineers |
+|---|---|---|
+| **Stage 6** | [`mind-architecture.md`](references/mind-architecture.md) | **Living Mind & Episodic Continuity:** conscious/unconscious split (the character gets effects, never causes), emotion- and surprise-weighted memory, sleep-time consolidation, forgetting and reconstruction, asymmetric relationships, slow evidence-based personality change (TESSERA), Jungian complex / other half / individuation and Freudian id-superego-ego as clearly labelled interpretive layers. No invented past; nothing dictated: each core is offered to the character's own author model for objections. |
+
+Loop per episode: **Wake → Expect → Live → Imprint → Sleep.** Commands: `/persona mind`, `/persona wake`, `/persona sleep`. Benchmark: [`examples/en/living-mind-sample.md`](examples/en/living-mind-sample.md).
+
 ---
 
 ## 🧊 Gold-Standard Storytelling: Hemingway's Iceberg & The Rule of Repetition
@@ -248,11 +257,13 @@ persona/
 │   ├── jungian-archetypes.md                 # Stage 2: 12 Jungian Archetypes + Shadow + Persona matrix
 │   ├── regional-modules.md                   # Stage 3: TR, US, UK, CN speech & somatic micro-gesture codes
 │   ├── character-sheet-template.md           # Stage 4: 8-panel REFERENCE SHEET technical blueprint
-│   └── storytelling-gold-standard.md         # Stage 5: Hemingway Iceberg (1/8 vs 7/8) & Rule of Repetition
+│   ├── storytelling-gold-standard.md         # Stage 5: Hemingway Iceberg (1/8 vs 7/8) & Rule of Repetition
+│   └── mind-architecture.md                  # Stage 6: Living Mind (memory, sleep, relationships, change)
 └── examples/
     ├── en/
     │   ├── sample-character.md               # Pure English 5-stage walkthrough (SUBJECT KK-31)
-    │   └── character-ensemble.md             # Pure English ensemble dossiers (NN-34, HF-68, OO-57)
+    │   ├── character-ensemble.md             # Pure English ensemble dossiers (NN-34, HF-68, OO-57)
+    │   └── living-mind-sample.md             # Stage 6 benchmark: Living Mind core + unconscious (HF)
     └── tr/
         ├── ornek-karakter.md                 # Pure Turkish 5-stage walkthrough (SUBJECT KK-31)
         └── karakter-ansambli.md              # Pure Turkish ensemble dossiers (NN-34, HF-68, OO-57)

@@ -71,3 +71,12 @@ When a user supplies bespoke modifiers (*"Make him a Ruler CEO, except he's soci
    - **Panel `04` (`FRONTAL CLOSE-UP PORTRAIT`):** Encodes the subtle tension between the **Persona Mask** and **Secondary Bend** (asymmetric knowing half-smile, peering over lowered glasses, skeptical brow lift).
    - **Panels `05–07` (`SKIN / EYE / HAIRLINE MACROS`):** Lock lived-in biological history (laugh lines, crow's feet, brow tension, unretouched pores) so video models don't smooth away micro-expressions.
    - **Stage 5 (`Video Script Micro-Cues`):** Triggers the full **Shadow Leak** dynamically mid-monologue when the Leak Trigger hits.
+
+---
+
+## Beyond the Triad: Complex, Other Half, Individuation (Stage 6)
+Archetypes and shadow describe a character's silhouette in one video. For characters that persist, `mind-architecture.md` adds three Jungian mechanisms. All are **[INTERPRETIVE]**: tell the user they are dramatic grammar, not laboratory science.
+- **Complex:** a charged cluster of lived memories that briefly takes over when triggered. It forms only from lived traces (≥3 negative, strength ≥6, shared theme). When active, raise hesitation, word-search and self-correction (Jung's word-association delays), and send the author an effect cue, never the cause.
+- **Other half** (anima/animus, reinterpreted without the outdated gender framing): the undeveloped quality a character is drawn to in one specific colleague. Pair other halves across an ensemble to get attraction and friction from the same source.
+- **Individuation:** a slow arc the editor knows and the character does not. It advances only when the character owns part of its shadow in its own self-story.
+

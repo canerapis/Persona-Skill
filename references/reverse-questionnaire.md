@@ -65,3 +65,9 @@ Users frequently want characters that **violate stereotype expectations**. Follo
    Never blend "warm" + "impatient" into "lukewarm." Keep **both at full strength** with distinct triggers: *100% patient and warm with honest beginners; visibly clipped and razor-dry within 2 seconds of encountering bluffing or ego.*
 3. **Preserve Physical-Psychological Coupling:**
    Every custom psychological bend added by the user must propagate downstream into **Stage 4 (Panels `01–03` full-body posture/tactile prop, Panel `04` close-up portrait micro-expression, Panels `05–07` lived-in dermal/eye/hairline macros)** and **Stage 5 (prosody & interruption rhythm)**. If a trait doesn't show up on camera or in breath timing, it doesn't exist in video.
+
+---
+
+## Mode D: Self-Review (recurring characters, Stage 6)
+For a Living Mind, do not answer the reverse questions on the character's behalf. Draft a proposed core (see `mind-architecture.md`), give it to a separate author model that owns the character, and ask: what rings true, what does not (with replacement lines), what is missing (no invented past), plus a short sample. Treat the reply as the character's own; accepted objections produce a new core version. The author never sees the unconscious file.
+

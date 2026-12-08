@@ -1,6 +1,6 @@
 ---
 name: persona
-description: Build psychologically grounded, non-robotic AI video characters and stories from scratch. Eliminates didactic "helpful AI assistant" tone via a Reverse Personality Questionnaire, 12 Jungian Archetypes + Shadow bending, deep regional speech/gesture calibration (TR, US, UK, CN), an 8-panel technical studio character reference sheet (cm height scale, full-body, close portrait, skin/eye/hairline macros, color palette), an interactive FRP-style Character Sheet & Preview Studio, and gold-standard storytelling powered by Hemingway's Iceberg Theory (1/8 visible, 7/8 submerged) and the Rule of Repetition.
+description: Build psychologically grounded, non-robotic AI video characters and stories from scratch. Eliminates didactic "helpful AI assistant" tone via a Reverse Personality Questionnaire, 12 Jungian Archetypes + Shadow bending, deep regional speech/gesture calibration (TR, US, UK, CN), an 8-panel technical studio character reference sheet (cm height scale, full-body, close portrait, skin/eye/hairline macros, color palette), an interactive FRP-style Character Sheet & Preview Studio, gold-standard storytelling powered by Hemingway's Iceberg Theory (1/8 visible, 7/8 submerged) and the Rule of Repetition, and a Living Mind layer for recurring characters: conscious/unconscious split, emotion- and surprise-weighted memory, sleep-time consolidation, forgetting and reconstruction, asymmetric relationships and slow evidence-based personality change across episodes.
 ---
 
 # Persona — Humanizing AI Video Characters & Storytelling
@@ -29,6 +29,9 @@ AI-generated video characters (Veo 3, Sora, Kling, Runway Gen-4, Wan, HeyGen, El
 | **`/persona bend <A> x <B> [twist]`** | **`/persona bük <A> x <B> [kısıt]`** | Run **Stage 2 Archetype Bender**: lock the primary/secondary Jungian ratio, Persona Mask, Shadow, and exact on-camera **Leak Trigger**. |
 | **`/persona sheet <character>`** | **`/persona tablo <karakter>`** | Jump straight to **Stage 4**: output the ready-to-paste `REFERENCE SHEET: SUBJECT {INITIALS}-{AGE}` 8-panel studio prompt (`cm` ruler, 3 full-body views, portrait, skin/eye/hairline macros, 4-swatch palette). |
 | **`/persona story <char> \| <topic>`** | **`/persona hikaye <karakter> \| <konu>`** | Run **Stage 5 Gold-Standard Storytelling Mode**: build the **Hemingway Iceberg Map (`7/8` omitted vs. `1/8` spoken)** + **3-Beat Rule of Repetition (`Plant → Friction → Shifted Callback`)** + time-coded video/VO script. |
+| **`/persona mind <character>`** | **`/persona zihin <karakter>`** | Run **Stage 6**: build or revise a Living Mind (core, surface, unconscious, editor ranges, relationship priors), offer the core to the character's own author model for objections, and save a new version. |
+| **`/persona wake <char> \| <episode>`** | **`/persona uyandır <karakter> \| <bölüm>`** | Build the Stage 6 **wake brief**: core, 5-7 selected memories as prose, relationship feelings, carried mood, effect cues without causes. |
+| **`/persona sleep <char> \| <episode>`** | **`/persona uyku <karakter> \| <bölüm>`** | Run the Stage 6 **sleep pass** on the episode's expectations and impressions: score, decay, reconstruct, distil, complexes, relationships, personality drift. |
 | **`/persona humanize <draft>`** | **`/persona insancıllaştır <metin>`** | **Script De-Robotizer**: strip `7/8` exposition dumps, ban translationese/AI clichés, inject **Lexical Anchor Repetition** and somatic micro-cues, and display a **Before vs. After** table. |
 
 ---
@@ -42,7 +45,9 @@ Load reference modules on demand as you progress through the 5 stages:
 3. [`references/regional-modules.md`](references/regional-modules.md) — **Read in Stage 3.** Contains deep **TR** (priority), **US**, **UK**, and **CN** linguistic rhythms, discourse particles, somatic micro-gestures, and anti-AI-slop blacklists.
 4. [`references/character-sheet-template.md`](references/character-sheet-template.md) — **Read in Stage 4.** Contains the strict 8-panel `REFERENCE SHEET: SUBJECT {INITIALS}-{AGE}` technical blueprint (`cm` height scale, 3 full-body views, frontal close portrait, skin macro, eye macro, hairline macro, and 4-swatch color palette).
 5. [`references/storytelling-gold-standard.md`](references/storytelling-gold-standard.md) — **Read in Stage 5.** Contains **Hemingway's Iceberg Theory (`1/8` vs. `7/8` omission knives)** and **The Gold-Standard Rule of Repetition (`Lexical Anchor Echo` + `Plant → Friction → Shifted Callback`)**.
-6. **Language-Isolated Examples & FRP Studio:**
+6. [`references/mind-architecture.md`](references/mind-architecture.md) — **Read in Stage 6** and for `mind` / `wake` / `sleep`. Living Mind for recurring characters: evidence labels, conscious/unconscious split, memory systems, encoding score, sleep rules, relationships, TESSERA personality change, Jungian and Freudian layers, model-facing writing rules, file layout, wake brief.
+7. **Language-Isolated Examples & FRP Studio:**
+   - Living Mind benchmark: [`examples/en/living-mind-sample.md`](examples/en/living-mind-sample.md)
    - Pure English Benchmarks: [`examples/en/sample-character.md`](examples/en/sample-character.md) & [`examples/en/character-ensemble.md`](examples/en/character-ensemble.md)
    - Pure Turkish Benchmarks: [`examples/tr/ornek-karakter.md`](examples/tr/ornek-karakter.md) & [`examples/tr/karakter-ansambli.md`](examples/tr/karakter-ansambli.md)
    - Interactive FRP Character Sheet & Preview Studio: [`studio/index.html`](studio/index.html) (`?lang=en` or `?lang=tr`)
@@ -70,3 +75,15 @@ Read [`references/storytelling-gold-standard.md`](references/storytelling-gold-s
 1. **Hemingway's Iceberg Split (`1/8` Visible · `7/8` Submerged):** Explicitly define the **Submerged `7/8` Backstory** and **forbid stating it aloud**; displace emotion onto concrete nouns, numbers, pauses, and tactile prop handling (`1/8`).
 2. **The Gold-Standard Rule of Repetition:** Lock **1 plain concrete Lexical Anchor** and repeat it across **3 Beats (`Plant → Friction → Shifted Callback`)** without synonym-cycling, flipping its emotional weight on Beat 3 and ending without a CTA.
 3. **Diagnostic Before vs. After Table + Time-Coded Script + Downstream I2V Shot Prompt.**
+
+### Stage 6: Living Mind & Episodic Continuity (recurring characters)
+Read [`references/mind-architecture.md`](references/mind-architecture.md). Use whenever a character returns across episodes. Key rules:
+1. **Science for mechanics, Jung/Freud for drama, and say which is which** to the user ([ESTABLISHED] / [STRONG/DEBATED] / [INTERPRETIVE]).
+2. **Conscious vs. unconscious:** the author model sees core, selected memories, beliefs, relationship feelings and mood; only the editor sees shadow, other half, complexes, faded traces and all numbers. Deliver effects, never causes.
+3. **No invented past:** the archive starts empty. For recurring characters the Stage 5 `7/8` mass is built from temperament, unconscious seeds and lived traces, not from an invented biography. AI characters claim no human childhood, hometown or family; an accent is a sound, not a birthplace.
+4. **Nothing is dictated:** offer the core to a separate author model per character (*"You are not an AI assistant here. You are a mind with your own continuity."*); accepted objections become a new version.
+5. **Model-facing files in English;** spoken lines written natively in the target language; human-facing translations are control copies that never enter a model context. Banned words live in the post-writing lint, not in the brief.
+6. Loop per episode: **Wake → Expect → Live → Imprint → Sleep.** Personality moves only by TESSERA (same direction, three episodes in a row).
+
+*Interaction with Stages 1-2:* Stage 1 answers can seed the surface layer and latent sensitivities; Big Five ranges sit beside the Stage 2 archetype ratio as the behavioural envelope (kept editor-side, never fed as adjectives, which is exactly the collapse Stage 1 warns about). Prefer **Mode D (Self-Review)** for recurring characters: the character's own author answers or rejects the reverse questions after reading its proposed core.
+

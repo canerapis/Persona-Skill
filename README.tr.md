@@ -78,6 +78,15 @@ flowchart LR
 | **4. Aşama** | [`character-sheet-template.md`](references/character-sheet-template.md) | **8 Panelli Teknik Stüdyo Referans Tablosu:** `REFERENCE SHEET: SUBJECT {KOD}-{YAŞ}` mimarisinde metrik `cm` boy cetveli, 3 açı tam boy, yakın ön portre, makro cilt/göz/saç çizgisi ve 4'lü materyal paleti üretir. |
 | **5. Aşama** | [`storytelling-gold-standard.md`](references/storytelling-gold-standard.md) | **Hemingway Buzdağı ve Tekrar Kuralı Hikayeleştirmesi:** `7/8` görünmeyen alt hikayeyi `1/8` söylenen kısımdan ayırır, yalın **Odak Kelimeyi** 3 adımlı tekrarla işler ve zaman kodlu video senaryosu yazar. |
 
+
+### 6. Aşama · Yaşayan Zihin (tekrar eden karakterler)
+
+| Aşama | Referans Modülü | Ne Kurar |
+|---|---|---|
+| **6. Aşama** | [`mind-architecture.md`](references/mind-architecture.md) | **Yaşayan Zihin ve Bölümler Arası Süreklilik:** bilinç/bilinçdışı ayrımı (karaktere nedeni değil yalnız etkisi verilir), duygu ve sürprizle ağırlıklandırılan bellek, uykuda pekiştirme, unutma ve yeniden yazma, simetrik olmayan ilişkiler, kanıta dayalı yavaş kişilik değişimi (TESSERA); Jung'un kompleks, öteki yarı ve bireyleşme kavramları ile Freud'un id-süperego-ego'su açıkça "yorumlayıcı çerçeve" etiketiyle. Geçmiş uydurulmaz; hiçbir şey dikte edilmez: her çekirdek karakterin kendi yazar modeline öneri olarak sunulur. |
+
+Bölüm döngüsü: **Uyanış → Beklenti → Yaşantı → İzlenim → Uyku.** Komutlar: `/persona zihin`, `/persona uyandır`, `/persona uyku`. Modellerin okuduğu zihin dosyaları İngilizce yazılır; Türkçe kopyalar yalnız kontrol içindir. Örnek: [`examples/en/living-mind-sample.md`](examples/en/living-mind-sample.md).
+
 ---
 
 ## 🧊 Altın Standart Hikayeleştirme: Hemingway Buzdağı ve Tekrar Kuralı
