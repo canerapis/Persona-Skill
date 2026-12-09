@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Persona Atölyesi</title>
+<meta name="claude:search" content="Persona Atölyesi (Persona Workshop) is a step-by-step helper for the persona skill. You fill in a character's identity, reverse questionnaire, Jungian archetype blend, regional speech module, reference sheet details, story and living mind, and it writes the ready-to-paste /persona commands and the 8-panel reference sheet prompt. A plain three-column form tool in Turkish and English with a copy button.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: steps on the left, one calm form in the middle, the text you copy always in view on the right. */
+:root{
+  --bg:#f3f4f7; --surface:#ffffff; --sunken:#eceef3;
+  --ink:#1a1e27; --muted:#596170; --line:#d9dde5;
+  --accent:#2b56c5; --accent-ink:#ffffff; --accent-soft:#e4ebfb;
+  --warn:#9a5b00; --warn-soft:#fbefd6; --ok:#1d7a4f;
+  --font:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r:8px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#13161b; --surface:#1b1f26; --sunken:#151920;
+    --ink:#e7e9ee; --muted:#9aa2b1; --line:#2b313c;
+    --accent:#86a8ff; --accent-ink:#0f1524; --accent-soft:#222c45;
+    --warn:#f0b95a; --warn-soft:#3a2d12; --ok:#62c796;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#13161b; --surface:#1b1f26; --sunken:#151920;
+  --ink:#e7e9ee; --muted:#9aa2b1; --line:#2b313c;
+  --accent:#86a8ff; --accent-ink:#0f1524; --accent-soft:#222c45;
+  --warn:#f0b95a; --warn-soft:#3a2d12; --ok:#62c796;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font);display:flex;flex-direction:column}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 18px;background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{font-weight:600;font-size:17px;letter-spacing:-.01em;margin-right:6px}
+.brand small{font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}
+.top .grow{flex:1}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:6px 12px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:500}
+.btn.quiet{border-color:transparent;color:var(--muted)}
+.btn[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.btn.danger.armed{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:6px 11px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);font-weight:500}
+select,input[type=text],input[type=number],textarea{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:8px 10px}
+textarea{resize:vertical;min-height:74px;line-height:1.45}
+.top select{width:auto;min-width:190px;max-width:100%}
+
+.shell{flex:1;min-height:0;display:grid;grid-template-columns:230px minmax(0,1fr) minmax(0,1fr);gap:0}
+nav{border-right:1px solid var(--line);padding:14px 10px;overflow:auto}
+nav button{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:var(--r);cursor:pointer}
+nav button:hover{background:var(--sunken)}
+nav button[aria-current="step"]{background:var(--accent-soft);color:var(--accent);font-weight:500}
+nav .num{width:24px;height:24px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-variant-numeric:tabular-nums;background:var(--surface);color:var(--muted)}
+nav button.done .num{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+nav .count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+nav .stage{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+nav p{font-size:12.5px;color:var(--muted);margin:16px 10px 0;line-height:1.45}
+
+main{overflow:auto;padding:22px 26px 60px}
+main h1{font-size:22px;font-weight:600;letter-spacing:-.015em;margin:0 0 4px;text-wrap:balance}
+main .intro{color:var(--muted);margin:0 0 18px;max-width:62ch}
+.fields{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 14px;max-width:760px}
+.f{grid-column:span 6;display:flex;flex-direction:column;gap:4px;min-width:0}
+.f.w3{grid-column:span 3}.f.w2{grid-column:span 2}
+.f label{font-weight:500;font-size:14px}
+.f .hint{font-size:13px;color:var(--muted);line-height:1.4}
+.tag{font:500 11px var(--mono);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:6px;color:var(--muted);vertical-align:1px}
+.tag.core{border-color:var(--accent);color:var(--accent)}
+.sec{grid-column:span 6;margin:10px 0 -4px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.card{grid-column:span 6;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;font-size:14px}
+.card dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0}
+.card dt{color:var(--muted)}.card dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 11px;font-size:13px;cursor:pointer}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.range{display:grid;grid-template-columns:1fr 44px;align-items:center;gap:10px}
+.range output{font:500 13px var(--mono);text-align:right}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.loop{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.loop li{flex:1 1 110px;border:1px solid var(--line);border-radius:var(--r);padding:8px 10px;background:var(--surface);font-size:13px}
+.loop b{display:block}.loop span{color:var(--muted)}
+.stepnav{display:flex;justify-content:space-between;gap:10px;max-width:760px;margin-top:24px}
+
+aside{border-left:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;min-height:0}
+.outhead{padding:14px 18px 10px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.outhead h2{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0}
+.outhead .where{font-size:13px;color:var(--muted);margin:0}
+.badge{font-size:12.5px;border-radius:999px;padding:2px 10px;background:var(--warn-soft);color:var(--warn)}
+pre{flex:1;min-height:160px;margin:0;padding:16px 18px;overflow:auto;white-space:pre-wrap;word-break:break-word;font:13px/1.6 var(--mono);background:var(--sunken)}
+pre mark{background:var(--warn-soft);color:var(--warn);border-radius:3px;padding:0 2px}
+pre .cmd{color:var(--accent);font-weight:500}
+.outfoot{padding:10px 18px;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.outfoot .say{font-size:13px;color:var(--muted)}
+
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:20px;width:min(640px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(10,12,18,.5)}
+dialog h3{margin:0 0 6px;font-size:17px}
+dialog p{margin:0 0 12px;color:var(--muted);font-size:14px}
+dialog textarea{min-height:220px;font:12.5px/1.5 var(--mono)}
+dialog .row{margin-top:12px;justify-content:flex-end}
+
+@media (max-width:1080px){
+  body{display:block;height:auto}
+  .shell{display:block}
+  nav{border-right:0;border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px 12px}
+  nav button{width:auto;grid-template-columns:24px auto;white-space:nowrap}
+  nav .count,nav .stage,nav p{display:none}
+  main{padding:18px 16px 28px;overflow:visible}
+  aside{border-left:0;border-top:1px solid var(--line)}
+  pre{max-height:60vh}
+}
+@media (max-width:560px){.f.w3,.f.w2{grid-column:span 6}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Persona <span id="brandWord"></span><small id="brandSub"></small></div>
+  <div class="row">
+    <select id="charSel" aria-label="Character"></select>
+    <button class="btn" id="bNew"></button>
+    <button class="btn quiet" id="bDup"></button>
+    <button class="btn quiet danger" id="bDel"></button>
+  </div>
+  <div class="grow"></div>
+  <div class="row">
+    <button class="btn quiet" id="bCard"></button>
+    <button class="btn quiet" id="bExp"></button>
+    <button class="btn quiet" id="bImp"></button>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="lTr" type="button">TR</button><button id="lEn" type="button">EN</button>
+    </div>
+  </div>
+</header>
+<div class="shell">
+  <nav id="nav" aria-label="Steps"></nav>
+  <main id="main"></main>
+  <aside>
+    <div class="outhead">
+      <h2 id="outTitle"></h2>
+      <div class="row"><div class="seg" id="outSeg" role="group"></div><span class="badge" id="outBadge" hidden></span></div>
+      <p class="where" id="outWhere"></p>
+    </div>
+    <pre id="out" tabindex="0"></pre>
+    <div class="outfoot"><button class="btn primary" id="bCopy"></button><span class="say" id="copySay" role="status"></span></div>
+  </aside>
+</div>
+<dialog id="dlg">
+  <h3 id="dlgTitle"></h3><p id="dlgText"></p>
+  <textarea id="dlgArea" spellcheck="false"></textarea>
+  <div class="row"><span class="say" id="dlgSay" role="status"></span><button class="btn" id="dlgClose"></button><button class="btn" id="dlgFile" hidden></button><button class="btn primary" id="dlgOk"></button></div>
+  <input type="file" id="fileIn" accept="application/json,.json" hidden>
+</dialog>
+<script>
+"use strict";
+/* ---------- data from the skill's reference files ---------- */
+const ARCH = [
+ {id:'innocent', en:'Innocent', tr:'Masum',
+  drive:{en:'Purity, simple honesty, doing things the right way',tr:'Saflık, yalın dürüstlük, işi doğru yoldan yapmak'},
+  mask:{en:'Earnest, unguarded, softly optimistic',tr:'İçten, savunmasız, yumuşak bir iyimserlik'},
+  shadow:{en:'Denial and passive stubbornness',tr:'İnkâr ve pasif inat'},
+  tell:{en:'Blinks rapidly, a tight smile freezes for 0.4s, voice goes quieter and overly literal',tr:'Hızlı göz kırpar, gergin gülüş 0.4 saniye donar, ses kısılır ve fazla düz anlamlı konuşur'}},
+ {id:'everyman', en:'Everyman', tr:'Sıradan İnsan',
+  drive:{en:'Belonging, grounded common sense, zero pretension',tr:'Ait olmak, ayağı yere basan sağduyu, sıfır gösteriş'},
+  mask:{en:'Self-effacing, conversational, "just like you"',tr:'Alçakgönüllü, sohbet havasında, "ben de sizden biriyim"'},
+  shadow:{en:'Cynical resignation, resentment of polish and ambition',tr:'Alaycı boş vermişlik, cilaya ve hırsa içerleme'},
+  tell:{en:'Eye-roll down-right, one-sided shrug, trailing "anyway, you know how it goes"',tr:'Gözünü sağ-aşağı devirir, tek omuz silker, "neyse, bilirsiniz işte" diye bırakır'}},
+ {id:'hero', en:'Hero', tr:'Kahraman',
+  drive:{en:'Mastery through effort, proving competence under load',tr:'Emekle ustalık, yük altında yetkinliğini kanıtlamak'},
+  mask:{en:'Focused, upright, decisive, solution-oriented',tr:'Odaklı, dik, kararlı, çözüm odaklı'},
+  shadow:{en:'Ruthless impatience with weakness, their own included',tr:'Zayıflığa, kendi zayıflığına da, acımasız sabırsızlık'},
+  tell:{en:'Jaw clenches between clauses, clipped inhalations, cuts qualifiers mid-word',tr:'Cümle aralarında çene kasılır, nefes kısalır, çekinceyi kelimenin ortasında keser'}},
+ {id:'caregiver', en:'Caregiver', tr:'Bakımveren',
+  drive:{en:'Protecting others from harm, confusion or waste',tr:'Başkalarını zarardan, karışıklıktan, israftan korumak'},
+  mask:{en:'Warm, patient, attentive listener',tr:'Sıcak, sabırlı, dikkatle dinleyen'},
+  shadow:{en:'Martyr exhaustion and quiet control',tr:'Fedakârlık yorgunluğu ve sessiz denetim'},
+  tell:{en:'Slow nasal exhale before answering, voice softens while rubbing temple or hands',tr:'Cevaptan önce burnundan yavaş nefes verir, şakağını ya da ellerini ovarken sesi yumuşar'}},
+ {id:'explorer', en:'Explorer', tr:'Kâşif',
+  drive:{en:'Autonomy, firsthand discovery, escaping routine',tr:'Özerklik, kendi gözüyle keşif, rutinden kaçış'},
+  mask:{en:'Restless curiosity, observational, unscripted',tr:'Yerinde duramayan merak, gözlemci, metinsiz'},
+  shadow:{en:'Chronic detachment, resistance to firm conclusions',tr:'Süreğen kopukluk, kesin sonuca direnç'},
+  tell:{en:'Gaze drifts off-frame toward the distance, shifts weight, leaves sentences open',tr:'Bakış kadrajın dışına, uzağa kayar; ağırlık değiştirir, cümleyi açık bırakır'}},
+ {id:'outlaw', en:'Outlaw', tr:'Asi',
+  drive:{en:'Dismantling hypocrisy and broken norms',tr:'İkiyüzlülüğü ve bozuk kuralları sökmek'},
+  mask:{en:'Blunt, irreverent, slightly amused skepticism',tr:'Dobra, saygısız, hafif eğlenen bir şüphecilik'},
+  shadow:{en:'Knee-jerk contrarianism and bitterness',tr:'Refleks muhaliflik ve burukluk'},
+  tell:{en:'One mouth corner lifts in a dry scoff, sharp chin tilt, pitch drops on buzzwords',tr:'Dudağın tek köşesi kuru bir küçümsemeyle kalkar, çene sertçe eğilir, moda kelimede ses düşer'}},
+ {id:'lover', en:'Lover', tr:'Âşık',
+  drive:{en:'Sensory appreciation, intimacy, aesthetic devotion',tr:'Duyusal haz, yakınlık, estetik bağlılık'},
+  mask:{en:'Expressive, tactile, warm vocal resonance',tr:'İfadeli, dokunsal, sıcak tınılı'},
+  shadow:{en:'Obsessive fixation, takes ugliness or apathy personally',tr:'Saplantılı takılma; çirkinliği ve kayıtsızlığı kişisel alır'},
+  tell:{en:'Fingers linger on textures, micro-frown at harsh light or rushed pacing, breathy pauses',tr:'Parmaklar dokuda oyalanır, sert ışığa ve aceleye kaş çatar, nefesli duraklar'}},
+ {id:'creator', en:'Creator', tr:'Yaratıcı',
+  drive:{en:'Building something enduring, original and sound',tr:'Kalıcı, özgün ve sağlam bir şey kurmak'},
+  mask:{en:'Absorbed craftsperson, precise, matter-of-fact',tr:'İşine gömülmüş usta, kesin, yalın'},
+  shadow:{en:'Perfectionist paralysis and snobbery toward shortcuts',tr:'Mükemmeliyetçi kilitlenme ve kestirmeye karşı züppelik'},
+  tell:{en:'Squints at details, corrects the same adjective twice, restless hands adjust objects',tr:'Ayrıntıya gözünü kısar, aynı sıfatı iki kez düzeltir, elleri nesneleri hizalar'}},
+ {id:'jester', en:'Jester', tr:'Soytarı',
+  drive:{en:'Deflating pomposity, aliveness in the moment, play',tr:'Kibri söndürmek, anın canlılığı, oyun'},
+  mask:{en:'Deadpan wit, agile timing, disarming lightness',tr:'Kuru mizah, çevik zamanlama, silahsızlandıran hafiflik'},
+  shadow:{en:'Emotional evasion: a joke the instant things get heavy',tr:'Duygudan kaçış: konu ağırlaşınca hemen bir şaka'},
+  tell:{en:'Quick sideways glance after a dark joke, the smile drops 0.3s too fast',tr:'Kara şakadan sonra hızlı yan bakış, gülüş 0.3 saniye erken düşer'}},
+ {id:'sage', en:'Sage', tr:'Bilge',
+  drive:{en:'Objective truth, pattern clarity, understanding why',tr:'Nesnel gerçek, örüntünün berraklığı, nedenini anlamak'},
+  mask:{en:'Measured, calm, precise, non-reactive',tr:'Ölçülü, sakin, kesin, tepkisiz'},
+  shadow:{en:'Ivory-tower coldness, quiet condescension toward sloppy thinking',tr:'Fildişi kule soğukluğu, özensiz düşünceye sessiz tepeden bakış'},
+  tell:{en:'Touches glasses or brow, gaze tilts up for the exact nuance, a dry "well, technically"',tr:'Gözlüğe ya da kaşa dokunur, tam nüansı ararken bakış yukarı kayar, kuru bir "yani, teknik olarak"'}},
+ {id:'magician', en:'Magician', tr:'Büyücü',
+  drive:{en:'Transformation, connecting hidden systems',tr:'Dönüşüm, gizli sistemleri birbirine bağlamak'},
+  mask:{en:'Charismatic stillness, intuitive leaps',tr:'Karizmatik durgunluk, sezgisel sıçramalar'},
+  shadow:{en:'Mystique and hubris: withholds the simple explanation a beat too long',tr:'Gizem ve kibir: basit açıklamayı bir vuruş fazla saklar'},
+  tell:{en:'Slow deliberate blink, slight lean forward, drops volume for emphasis',tr:'Ağır, bilinçli göz kırpma; hafif öne eğilme; vurguda sesi yükseltmek yerine kısar'}},
+ {id:'ruler', en:'Ruler', tr:'Hükümdar',
+  drive:{en:'Order, standards, stewardship',tr:'Düzen, standart, emanetçilik'},
+  mask:{en:'Composed authority, economical gestures, steady gaze',tr:'Derli toplu otorite, tutumlu jest, sabit bakış'},
+  shadow:{en:'Micromanaging rigidity, fear of chaos',tr:'Her şeye karışan katılık, kaos korkusu'},
+  tell:{en:'Chin levels higher, fingers tap once then stop, measured icy politeness',tr:'Çene biraz yükselir, parmak bir kez vurup durur, ölçülü buz gibi bir nezaket'}}
+];
+const RECIPES = [
+ {a:'creator',b:'outlaw',r:75,en:'The Reluctant Master',tr:'Gönülsüz Usta'},
+ {a:'sage',b:'jester',r:70,en:'The Deadpan Researcher',tr:'Kuru Mizahlı Araştırmacı'},
+ {a:'caregiver',b:'ruler',r:75,en:'The No-Nonsense Protector',tr:'Lafı Dolandırmayan Koruyucu'},
+ {a:'everyman',b:'explorer',r:70,en:'The Accidental Observer',tr:'Tesadüfi Gözlemci'},
+ {a:'hero',b:'everyman',r:70,en:'The Tired Pro',tr:'Yorgun Profesyonel'}
+];
+const REGIONS = {
+ TR:{en:'Turkey',tr:'Türkiye',regs:[
+   {en:'Urban craft, industrial, design (Karaköy, Kadıköy, Ostim, Alsancak)',tr:'Şehirli zanaat, sanayi, tasarım (Karaköy, Kadıköy, Ostim, Alsancak)'},
+   {en:'White-collar, tech, agency fatigue (Levent, Maslak, Söğütözü)',tr:'Beyaz yaka, teknoloji, ajans yorgunluğu (Levent, Maslak, Söğütözü)'},
+   {en:'Academic, specialist dryness',tr:'Akademik, uzman kuruluğu'},
+   {en:'Everyday pragmatism (neighbourhood, tradesman, field veteran)',tr:'Gündelik pragmatizm (mahalle, esnaf, saha emektarı)'}]},
+ US:{en:'United States',tr:'ABD',regs:[
+   {en:'East Coast, Tri-State direct',tr:'Doğu Yakası, doğrudan'},
+   {en:'Pacific Northwest, West Coast field and craft',tr:'Kuzeybatı ve Batı Yakası, saha ve zanaat'},
+   {en:'Midwest, heartland pragmatic',tr:'Orta Batı, pragmatik'}]},
+ UK:{en:'United Kingdom',tr:'Birleşik Krallık',regs:[
+   {en:'Weaponized understatement',tr:'Silah gibi kullanılan azımsama'},
+   {en:'Self-deprecating competence',tr:'Kendini küçümseyen yetkinlik'}]},
+ CN:{en:'China (Mandarin)',tr:'Çin (Mandarin)',regs:[
+   {en:'Anti-broadcast voice',tr:'Spiker sesi karşıtı'},
+   {en:'Grounded craft, real-work fatigue',tr:'Ayağı yere basan zanaat, iş yorgunluğu'}]}
+};
+const MODS = [['MASK','MASKE'],['LEAK','SIZINTI'],['CRAFT','ZANAAT'],['IRONY','İRONİ'],['WARM','ŞEFKAT'],['PACE','TEMPO']];
+
+/* ---------- interface text ---------- */
+const UI = {
+ word:{tr:'Atölyesi',en:'Workshop'},
+ sub:{tr:'persona skill\'i için adım adım yardımcı',en:'a step-by-step helper for the persona skill'},
+ new:{tr:'Yeni karakter',en:'New character'}, dup:{tr:'Çoğalt',en:'Duplicate'},
+ del:{tr:'Sil',en:'Delete'}, delSure:{tr:'Silinsin mi? Tekrar bas',en:'Delete? Press again'},
+ card:{tr:'Karakter kartı',en:'Character card'}, exp:{tr:'Dışa aktar',en:'Export'}, imp:{tr:'İçe aktar',en:'Import'},
+ out:{tr:'Claude\'a yapıştırılacak metin',en:'Text to paste into Claude'},
+ copy:{tr:'Kopyala',en:'Copy'}, copied:{tr:'Kopyalandı.',en:'Copied.'},
+ copyFail:{tr:'Kopyalanamadı. Metin seçildi, Ctrl/Cmd+C ile kopyala.',en:'Could not copy. The text is selected; press Ctrl/Cmd+C.'},
+ whereCmd:{tr:'persona skill\'i kurulu bir Claude sohbetine yapıştır.',en:'Paste into a Claude chat that has the persona skill installed.'},
+ whereImg:{tr:'Doğrudan görsel modeline yapıştır (GPT Image, Nano Banana, Seedream vb.). Claude\'a gerek yok.',en:'Paste straight into an image model (GPT Image, Nano Banana, Seedream, etc.). No Claude needed.'},
+ whereCard:{tr:'Karakterin şimdiye kadar doldurduğun hâli. Not olarak sakla ya da paylaş.',en:'The character as filled in so far. Keep it as a note or share it.'},
+ missing:{tr:n=>n+' alan boş',en:n=>n+' empty field'+(n>1?'s':'')},
+ prev:{tr:'Geri',en:'Back'}, next:{tr:'Sonraki adım',en:'Next step'},
+ stage:{tr:'Aşama',en:'Stage'}, core:{tr:'ÇEKİRDEK',en:'CORE'}, optional:{tr:'isteğe bağlı',en:'optional'},
+ untitled:{tr:'Adsız karakter',en:'Untitled character'}, sample:{tr:'örnek',en:'sample'},
+ navNote:{tr:'Her adım isteğe bağlı. Boş bıraktığın her şeyi skill kendisi çıkarır; doldurduğun her şey kilitli tercih olarak gider.',en:'Every step is optional. The skill infers whatever you leave empty; whatever you fill in is sent as a locked choice.'},
+ fill:{tr:'Maske, gölge ve işareti arketipten doldur',en:'Fill mask, shadow and tell from the archetype'},
+ recipes:{tr:'Denenmiş karışımlar',en:'Proven blends'},
+ expTitle:{tr:'Dışa aktar',en:'Export'}, expText:{tr:'Bütün karakterlerin bu metinde. Kopyala ya da dosya olarak indir.',en:'All your characters are in this text. Copy it or download it as a file.'},
+ impTitle:{tr:'İçe aktar',en:'Import'}, impText:{tr:'Daha önce dışa aktardığın metni buraya yapıştır ya da dosyasını seç. Karakterler listeye eklenir, mevcutlar silinmez.',en:'Paste a previous export here or choose its file. Characters are added to the list; existing ones are kept.'},
+ close:{tr:'Kapat',en:'Close'}, download:{tr:'Dosya indir',en:'Download file'}, choose:{tr:'Dosya seç',en:'Choose file'}, add:{tr:'Ekle',en:'Add'},
+ impBad:{tr:'Bu metin okunamadı. Dışa aktarılan metnin tamamını yapıştırdığından emin ol.',en:'This text could not be read. Make sure you pasted the whole export.'},
+ impOk:{tr:n=>n+' karakter eklendi.',en:n=>n+' character'+(n>1?'s':'')+' added.'},
+ dlFail:{tr:'İndirme bu pencerede kapalı. Metni kopyala.',en:'Downloads are blocked in this window. Copy the text instead.'}
+};
+
+/* ---------- steps and fields ---------- */
+const Q = [
+ ['q1',true,{tr:'Sabrını taşıran küçük ayrıntı',en:'The petty irritation'},
+  {tr:'Alanındaki hangi küçük yanlış ya da klişe, kibarca saklamaya çalışsa da sabrını taşırır?',en:'Which small inaccuracy or cliché in their field makes them lose patience, even while they hide it politely?'},
+  {tr:'Basit bir röleye "derin öğrenme tabanlı" yazılması',en:'A plain relay sold as "deep-learning powered"'}],
+ ['q2',true,{tr:'Kamera açılınca takındığı zırh',en:'Camera-on armor'},
+  {tr:'Kayıt ışığı yanınca ilk on saniyede kendini açıkta hissetmemek için ne yapar?',en:'When the red light turns on, what armor do they put on for the first ten seconds?'},
+  {tr:'Elindeki nesneyle oyalanır, önce kendisiyle dalga geçer',en:'Fusses with an object in their hands, jokes at their own expense first'}],
+ ['q3',true,{tr:'Kelime ararken duraksama',en:'The stall habit'},
+  {tr:'İpin ucunu kaçırınca ya da ilk söylediği tembel kaçınca 0.8 saniyeyi nasıl doldurur?',en:'When they lose the thread or the first phrasing was lazy, how do they fill 0.8 seconds?'},
+  {tr:'Sol yukarı bakar, cümleyi yarıda kesip baştan kurar',en:'Looks up and left, aborts the sentence and restarts it'}],
+ ['q4',true,{tr:'Sevimsiz kör nokta',en:'The unflattering blind spot'},
+  {tr:'Yakınlarının takıldığı, kendisinin iyi sakladığını sandığı kahramanca olmayan kusuru ne?',en:'What non-heroic flaw do friends tease them about, which they think they hide well?'},
+  {tr:'Beş dakikalık işi bile devretmez',en:'Will not delegate even a five-minute task'}],
+ ['q5',false,{tr:'Bedendeki iz',en:'Bodily history'},
+  {tr:'Sesi kapatıp beş saniye izlesen duruşunda, ellerinde, yüzünde hangi geçmiş görünür?',en:'With the sound off for five seconds, what history shows in posture, hands and face?'},
+  {tr:'Sağ omzu düşük, kollar hep dirsek altına sıvalı',en:'Right shoulder dropped, sleeves always rolled to mid-forearm'}],
+ ['q6',false,{tr:'Gizli yumuşak karın',en:'The secret soft spot'},
+  {tr:'Mesafeli maskesinin altında onu ne beklenmedik biçimde yumuşatır?',en:'Beneath the guarded mask, what unexpectedly disarms them?'},
+  {tr:'Dürüstçe tasarlanmış ucuz bir menteşe',en:'A cheap hinge that was engineered honestly'}],
+ ['q7',false,{tr:'Asla ağzına almayacağı sözler',en:'Never-in-a-million-years words'},
+  {tr:'Hangi tonu ya da moda sözü söylemektense setten çıkıp gider?',en:'Which tone or buzzword would they rather walk off set than say?'},
+  {tr:'"Günün sonunda", "Kanalıma hoş geldiniz"',en:'"At the end of the day", "Welcome back to my channel"'}]
+];
+const F = (k,type,label,o)=>Object.assign({k,type,label},o||{});
+const STEPS = [
+ {id:'who', title:{tr:'Karakter',en:'Character'},
+  intro:{tr:'Kim olduğunu birkaç kelimeyle yaz. Yalnız bu adımı doldurup komutu kopyalasan bile skill bütün hattı baştan sona çalıştırır.',en:'Say who this is in a few words. Even with only this step filled in, the command makes the skill run the whole pipeline.'},
+  outs:['new','interview'],
+  fields:[
+   F('name','text',{tr:'Ad',en:'Name'},{w:3}),
+   F('role','text',{tr:'Meslek ve çevre',en:'Profession and milieu'},{w:3,ph:{tr:'Emekli deniz motorları ustası · İzmir',en:'Retired marine engine fitter · Izmir'}}),
+   F('age','num',{tr:'Yaş',en:'Age'},{w:2,min:1,max:110}),
+   F('height','num',{tr:'Boy (cm)',en:'Height (cm)'},{w:2,min:100,max:220}),
+   F('outLang','select',{tr:'Skill hangi dilde yazsın',en:'Language the skill writes in'},{w:2,opts:[['tr','Türkçe'],['en','English']],
+     hint:{tr:'Komut bu dilde kurulur; skill çıktıyı aynı dilde verir.',en:'The command is written in this language; the skill answers in the same one.'}}),
+   F('brief','area',{tr:'Kısa özet',en:'Short brief'},{rows:4,
+     hint:{tr:'Ne anlatacak, nerede görünecek, nasıl biri? Dağınık yazabilirsin.',en:'What will they talk about, where will they appear, what are they like? Messy is fine.'},
+     ph:{tr:'Pinterest modalarından nefret eden yorgun bir İstanbullu mimar gibi…',en:'Like a tired Istanbul architect who hates Pinterest trends…'}})
+  ]},
+ {id:'quiz', stage:1, title:{tr:'Ters kişilik anketi',en:'Reverse questionnaire'},
+  intro:{tr:'Karakteri iyi yanlarından değil, sürtünmesinden kurar. İlk dört soru çekirdektir. Hiçbirini doldurmak istemezsen "anket" komutunu kopyala, soruları Claude sana sorsun.',en:'Builds the character from friction, not from virtues. The first four are the core. If you would rather not fill any in, copy the "interview" command and let Claude ask you.'},
+  outs:['new','interview'],
+  fields:Q.map(q=>F(q[0],'area',q[2],{core:q[1],hint:q[3],ph:q[4],rows:2}))},
+ {id:'arch', stage:2, title:{tr:'Arketip karışımı',en:'Archetype blend'},
+  intro:{tr:'Ana arketip %65 ile %85 arasında kalır, ikincisi onu büker. Maske kamerada gösterdiği yüz, gölge bastırdığı şey, kırılma noktası ise gölgenin sızdığı an.',en:'The primary archetype stays between 65% and 85%; the secondary bends it. The mask is the face shown on camera, the shadow is what is repressed, and the leak trigger is the moment it slips out.'},
+  outs:['bend','new'],
+  fields:[
+   F('_recipes','recipes'),
+   F('arch1','arch',{tr:'Ana arketip',en:'Primary archetype'},{w:3}),
+   F('arch2','arch',{tr:'İkincil arketip (bükme)',en:'Secondary archetype (bend)'},{w:3}),
+   F('ratio','range',{tr:'Ana arketipin payı',en:'Share of the primary'},{min:65,max:85,unit:'%'}),
+   F('_archcard','archcard'),
+   F('twist','text',{tr:'Özel kısıt',en:'Custom twist'},{ph:{tr:'Övgü alınca bocalar, konuyu hemen değiştirir',en:'Fumbles when praised, changes the subject at once'},
+     hint:{tr:'Kalıba uymayan bir özellik istiyorsan buraya yaz. Skill onu törpülemez, kilitler.',en:'A trait that breaks the stereotype goes here. The skill locks it instead of smoothing it away.'}}),
+   F('_fill','fill'),
+   F('mask','text',{tr:'Maske (kamerada gösterdiği yüz)',en:'Mask (the face shown on camera)'}),
+   F('shadow','text',{tr:'Gölge (bastırdığı şey)',en:'Shadow (what is repressed)'}),
+   F('_sec1','sec',{tr:'Kırılma noktası',en:'Leak trigger'}),
+   F('leakWhen','text',{tr:'Ne zaman kırılır',en:'What sets it off'},{ph:{tr:'Şişirilmiş bir pazarlama yalanı duyduğunda',en:'On hearing an inflated marketing claim'}}),
+   F('leakTell','text',{tr:'Bedende ne olur',en:'What the body does'},{w:3,ph:{tr:'Gülüş 0.6 saniye silinir',en:'The grin drops for 0.6 seconds'}}),
+   F('leakSpeech','text',{tr:'Konuşması neye döner',en:'What the speech turns into'},{w:3,ph:{tr:'Kısa, keskin atölye Türkçesi',en:'Short, clipped shop talk'}}),
+   F('_sec2','sec',{tr:'Altı psikolojik ayar (0–100)',en:'Six psychological modifiers (0–100)'}),
+   ...MODS.map(m=>F('m'+m[0],'range',{tr:m[1],en:m[0]},{w:3,min:0,max:100}))
+  ]},
+ {id:'region', stage:3, title:{tr:'Dil ve bölge',en:'Speech and region'},
+  intro:{tr:'Bölge modülü cümle kuruluşunu, söylem duraklarını, bakış ve el alışkanlıklarını ve yasaklı kelime listesini kilitler. Türkiye modülü en derin olanıdır.',en:'The regional module locks sentence shape, discourse particles, gaze and hand habits, and the banned-word list. The Turkey module is the deepest.'},
+  outs:['new'],
+  fields:[
+   F('region','select',{tr:'Bölge modülü',en:'Regional module'},{w:2,opts:Object.keys(REGIONS).map(k=>[k,k]),rerender:true}),
+   F('register','register',{tr:'Konuşma kaydı',en:'Register'},{w:3}),
+   F('speech','area',{tr:'Konuşmasına dair not',en:'A note on how they speak'},{rows:3,
+     ph:{tr:'Cümleyi yarıda kesip düzeltir; "falan" ile bırakır',en:'Cuts a sentence short and fixes it; trails off on "or whatever"'},
+     hint:{tr:'Sevdiği söylem durakları, hızı, kendini düzeltme biçimi.',en:'Favourite particles, pace, how they self-correct.'}})
+  ]},
+ {id:'sheet', stage:4, title:{tr:'Referans tablosu',en:'Reference sheet'},
+  intro:{tr:'8 panelli stüdyo tablosunun promptu sağda dolar. Bu alanlar doğrudan görsel modeline gider, o yüzden İngilizce yaz. Türkçe yazmak istersen "/persona tablo" çıktısını seç; çeviriyi ve boşlukları Claude tamamlar.',en:'The 8-panel studio sheet prompt fills in on the right. These fields go straight to the image model, so write them in English. Or pick the "/persona sheet" output and let Claude fill the gaps.'},
+  outs:['sheetPrompt','negative','sheetCmd'],
+  fields:[
+   F('initials','text',{tr:'Kod (baş harfler)',en:'Code (initials)'},{w:2,ph:'KK',hint:{tr:'Boş kalırsa addan alınır.',en:'Taken from the name if empty.'}}),
+   F('heritage','text',{tr:'Köken ve cinsiyet',en:'Heritage and gender'},{w:2,ph:'Turkish man'}),
+   F('build','text',{tr:'Yapı ve duruş',en:'Build and posture'},{w:2,ph:'slim agile build, slightly restless posture'}),
+   F('face','text',{tr:'Yüz ve asimetri',en:'Face and asymmetry'},{ph:'expressive face with a deep left-cheek dimple and a small gap between the front teeth'}),
+   F('skin','text',{tr:'Ten ve yaşanmışlık',en:'Skin tone and lived-in detail'},{ph:'warm light-olive skin, late-afternoon stubble'}),
+   F('eyes','text',{tr:'Göz, kaş, gözlük',en:'Eyes, brows, eyewear'},{ph:'wide dark espresso-brown eyes behind clear acetate glasses, thick dark brows'}),
+   F('hair','text',{tr:'Saç',en:'Hair'},{ph:'untamed medium-short dark curly hair falling across the forehead'}),
+   F('wardrobe','area',{tr:'Baştan ayağa kıyafet',en:'Head-to-toe wardrobe'},{rows:3,ph:'a petrol-green corduroy overshirt over a cream t-shirt, charcoal chinos, burnt-orange suede sneakers, matte black watch'}),
+   F('_s1','sec',{tr:'Üst sıra · paneller 01–04',en:'Upper row · panels 01–04'}),
+   F('prop','text',{tr:'01 · Eldeki nesne ya da el alışkanlığı',en:'01 · Hand prop or hand habit'},{ph:'a scrambled Rubik\'s cube held at his right side'}),
+   F('micro','text',{tr:'04 · Portredeki mikro ifade',en:'04 · Micro-expression in the portrait'},{ph:'a crooked asymmetric dimpled grin',hint:{tr:'Maske ile ikincil arketipin gerilimi. Vesikalık gibi boş bakış olmaz.',en:'The tension between mask and bend. Never a dead passport stare.'}}),
+   F('_s2','sec',{tr:'Alt sıra · paneller 05–08',en:'Lower row · panels 05–08'}),
+   F('skinRegion','text',{tr:'05 · Hangi bölge',en:'05 · Which region'},{w:2,ph:'the left cheek'}),
+   F('skinDetail','text',{tr:'05 · Ciltte görünenler',en:'05 · What shows on the skin'},{w:3,ph:'a deep dimple fold and fine stubble follicles'}),
+   F('eyeColor','text',{tr:'06 · Göz rengi',en:'06 · Eye colour'},{w:2,ph:'dark espresso-brown'}),
+   F('brow','text',{tr:'06 · Kaş ve çerçeve',en:'06 · Brow and rim'},{w:3,ph:'thick dark eyebrow and a clear acetate rim edge'}),
+   F('hairTex','text',{tr:'07 · Saç çizgisi ve doku',en:'07 · Hairline and texture'},{ph:'tousled dark espresso curls, no grey'}),
+   F('sw1','text',{tr:'08 · Renk 1',en:'08 · Swatch 1'},{w:3,ph:'Petrol Green'}),
+   F('sw2','text',{tr:'08 · Renk 2',en:'08 · Swatch 2'},{w:3,ph:'Burnt Orange'}),
+   F('sw3','text',{tr:'08 · Renk 3',en:'08 · Swatch 3'},{w:3,ph:'Cream'}),
+   F('sw4','text',{tr:'08 · Renk 4',en:'08 · Swatch 4'},{w:3,ph:'Olive Skin'})
+  ]},
+ {id:'story', stage:5, title:{tr:'Hikâye',en:'Story'},
+  intro:{tr:'Buzdağı: yedide sekizi söylenmez, sekizde biri görünür. Tekrar kuralı: tek bir yalın kelime üç kez gelir ve üçüncüde anlamı döner.',en:'The iceberg: seven eighths stay unsaid, one eighth shows. The rule of repetition: one plain word returns three times and its meaning flips on the third.'},
+  outs:['story'],
+  fields:[
+   F('topic','area',{tr:'Konu',en:'Topic'},{rows:2,core:true,ph:{tr:'Kutusunda "yapay zekâ" yazan basit bir termostat',en:'A plain thermostat with "AI" printed on the box'}}),
+   F('dur','select',{tr:'Süre',en:'Length'},{w:2,opts:[['',{tr:'Skill seçsin',en:'Let the skill pick'}],['25','25 s'],['45','45 s'],['60','60 s'],['90','90 s']]}),
+   F('anchor','text',{tr:'Odak kelime',en:'Lexical anchor'},{w:3,ph:{tr:'kırk satır',en:'forty lines'},hint:{tr:'Eş anlamlısı kullanılmadan üç adımda tekrar edilecek yalın, somut söz.',en:'The plain concrete word repeated across three beats, never swapped for a synonym.'}}),
+   F('sub','area',{tr:'Görünmeyen 7/8 (asla söylenmez)',en:'Submerged 7/8 (never spoken)'},{rows:3,
+     hint:{tr:'Yara, gurur, bu küçük ayrıntının neden önemli olduğu. Yinelenen karakterlerde uydurma geçmiş yazma; boş bırak, skill mizaçtan ve yaşanmış izlerden kursun.',en:'The wound, the pride, why this small detail matters. For recurring characters do not invent a past; leave it empty and the skill builds it from temperament and lived traces.'}}),
+   F('vis','area',{tr:'Görünen 1/8',en:'Visible 1/8'},{rows:2,hint:{tr:'Somut nesneler, sayılar, duraklar, nesneye dokunuş.',en:'Concrete nouns, numbers, pauses, how a prop is handled.'}}),
+   F('motif','text',{tr:'Beden motifi',en:'Somatic motif'},{ph:{tr:'Küpün üst katmanını tek tık çevirir',en:'Turns the top layer of the cube one click'},hint:{tr:'Başta ve sonda yankılanan tek hareket.',en:'One gesture echoed at the start and at the end.'}})
+  ]},
+ {id:'mind', stage:6, title:{tr:'Yaşayan zihin',en:'Living mind'},
+  intro:{tr:'Yalnız bölümden bölüme dönen karakterler için. Arşiv boş başlar, hiçbir şey dikte edilmez; çekirdek karakterin kendi yazarına öneri olarak sunulur.',en:'Only for characters who return across episodes. The archive starts empty and nothing is dictated; the core is offered to the character\'s own author.'},
+  outs:['mind','wake','sleep'],
+  fields:[
+   F('_loop','loop'),
+   F('mindId','text',{tr:'Kalıcı kimlik kodu',en:'Canonical ID'},{w:2,ph:'KK',hint:{tr:'Bütün dillerde aynı kalır.',en:'Stays the same in every language.'}}),
+   F('episode','text',{tr:'Bölüm',en:'Episode'},{w:3,ph:{tr:'E05 · Fatih Sultan Mehmed',en:'E05 · Mehmed the Conqueror'}}),
+   F('others','text',{tr:'Aynı masadaki diğer karakterler',en:'Other characters at the table'},{ph:'HF, OO, LN'}),
+   F('_m1','sec',{tr:'Uyandırma için',en:'For the wake brief'}),
+   F('beats','area',{tr:'Bölümün konusu ve durakları',en:'Episode topic and beats'},{rows:3,hint:{tr:'Karakterin nerelerde söz alabileceği.',en:'Where the character may speak.'}}),
+   F('craft','text',{tr:'Zanaat sınırları',en:'Craft limits'},{ph:{tr:'Söz en fazla 14 saniye, hedef dil İngilizce, herkes ilk adla seslenir',en:'Lines up to 14 seconds, target language English, first names only'}}),
+   F('_m2','sec',{tr:'Uyku için',en:'For the sleep pass'}),
+   F('expect','area',{tr:'Karakterin bölüm öncesi beklentileri',en:'The character\'s expectations before the episode'},{rows:3,hint:{tr:'Yazarın yazdığı 2–3 beklentiyi olduğu gibi yapıştır.',en:'Paste the 2–3 expectations exactly as the author wrote them.'}}),
+   F('impress','area',{tr:'Bölüm sonrası izlenimleri',en:'Impressions after the episode'},{rows:4,hint:{tr:'Yazarın yazdığı 3–7 ham izlenimi olduğu gibi yapıştır.',en:'Paste the 3–7 raw impressions exactly as the author wrote them.'}})
+  ]},
+ {id:'fix', title:{tr:'Metni insancıllaştır',en:'Humanize a draft'},
+  intro:{tr:'Elindeki robotik metni yapıştır. Skill açıklama yığınını ayıklar, çeviri kokan kalıpları atar, odak kelime tekrarını ve beden işaretlerini ekler, önce ve sonra tablosu verir.',en:'Paste a robotic draft. The skill strips the exposition, drops the clichés, adds the anchor repetition and body cues, and shows a before and after table.'},
+  outs:['humanize'],
+  fields:[ F('draft','area',{tr:'Taslak metin',en:'Draft text'},{rows:12,core:true}) ]}
+];
+
+const OUTS = {
+ new:{label:{tr:'/persona oluştur',en:'/persona new'},where:'whereCmd'},
+ interview:{label:{tr:'/persona anket',en:'/persona interview'},where:'whereCmd'},
+ bend:{label:{tr:'/persona bük',en:'/persona bend'},where:'whereCmd'},
+ sheetPrompt:{label:{tr:'Hazır tablo promptu',en:'Ready sheet prompt'},where:'whereImg'},
+ negative:{label:{tr:'Negatif prompt',en:'Negative prompt'},where:'whereImg'},
+ sheetCmd:{label:{tr:'/persona tablo',en:'/persona sheet'},where:'whereCmd'},
+ story:{label:{tr:'/persona hikaye',en:'/persona story'},where:'whereCmd'},
+ mind:{label:{tr:'/persona zihin',en:'/persona mind'},where:'whereCmd'},
+ wake:{label:{tr:'/persona uyandır',en:'/persona wake'},where:'whereCmd'},
+ sleep:{label:{tr:'/persona uyku',en:'/persona sleep'},where:'whereCmd'},
+ humanize:{label:{tr:'/persona insancıllaştır',en:'/persona humanize'},where:'whereCmd'},
+ card:{label:{tr:'Karakter kartı',en:'Character card'},where:'whereCard'}
+};
+
+/* ---------- state ---------- */
+const STORE='persona-workshop-v1';
+const uid=()=>Math.random().toString(36).slice(2,10);
+const blank=()=>({id:uid(),outLang:S?S.ui:'tr',region:'TR',ratio:70,mMASK:50,mLEAK:50,mCRAFT:50,mIRONY:50,mWARM:50,mPACE:50});
+const SAMPLE={id:'sample-kk',sample:true,outLang:'tr',name:'Kuzey Karbonlu',role:'Gömülü sistem mühendisi ve bağımsız donanım üreticisi · Moda, Kadıköy',age:31,height:174,
+ brief:'Akıllı ev cihazlarını söküp içinde ne olduğunu gösteriyor. Öğretmen gibi değil, atölye komşusu gibi konuşsun.',
+ q1:'Basit bir röle anahtarına aylık abonelik kesilip kutusuna "Derin Öğrenme Tabanlı Otonom Yapay Zekâ" yazılması.',
+ q2:'Sağ elinde Rubik küpüyle parmaklarına iş verir; "beni çok da ciddiye almayın" diyen çarpık gülüşünü takınır.',
+ q3:'İki kez göz kırpar, sol yukarı bakar, küpü çeyrek tur çevirir ve resmî başlayan cümleyi yarıda keser.',
+ q4:'Cebinde üç renkli kalem taşır ama bütün hesaplarını buruşuk yemek fişlerinin arkasına yazar.',
+ q7:'"Kanalıma hoş geldiniz", "Ekosistemimizi ölçekliyoruz", "Günün sonunda".',
+ arch1:'creator',arch2:'jester',ratio:65,mask:'Yaklaşılabilir, meraklı bakışlı, hafif mahcup atölye komşusu',shadow:'Sabırsız pürist',
+ leakWhen:'Şişirilmiş bir pazarlama yalanıyla karşılaştığında',leakTell:'Gülüşü 0.6 saniye silinir, küpün üst katmanını sertçe çevirir',leakSpeech:'Kısa, keskin atölye Türkçesi',
+ mMASK:55,mLEAK:70,mCRAFT:88,mIRONY:76,mWARM:60,mPACE:82,
+ region:'TR',register:'0',speech:'Zamirleri düşürür, devrik cümleyle bitirir; "Dur kafan karışmasın" diye kendini düzeltir; cümle sonunda iddiasız bir "falan".',
+ initials:'KK',heritage:'Turkish man',build:'slim agile build and relaxed slightly restless posture',
+ face:'Expressive face with a deep natural left-cheek dimple crease and a subtle small gap between the upper front teeth',
+ skin:'Warm light-olive Mediterranean skin with late-afternoon stubble',
+ eyes:'Wide curious dark espresso-brown eyes behind crystal-clear transparent acetate eyeglasses, thick natural dark eyebrows',
+ hair:'Untamed medium-short dark espresso curly hair falling naturally across the forehead',
+ wardrobe:'a petrol-green wide-wale corduroy overshirt with sleeves rolled to mid-forearm over a soft cream crewneck cotton t-shirt, slim charcoal-black chino trousers, burnt-orange suede low-top sneakers with white rubber soles, and a matte black sport watch on the left wrist',
+ prop:'a scrambled 3x3 Rubik\'s cube held casually at his right side',micro:'a crooked asymmetric dimpled grin behind crystal-clear glasses',
+ skinRegion:'the left cheek',skinDetail:'a deep dimple fold and fine stubble follicles',eyeColor:'dark espresso-brown',brow:'thick dark eyebrow and a clear acetate rim edge',
+ hairTex:'tousled dark espresso curls across the forehead',sw1:'Petrol Green',sw2:'Burnt Orange',sw3:'Cream',sw4:'Crystal Clear',
+ topic:'Kutusunda "Derin Öğrenme Tabanlı Akıllı Termostat" yazan cihazın içinden çıkan kod',dur:'',anchor:'kırk satır',motif:'Küpün üst katmanını tek tık çevirir',
+ mindId:'KK'};
+let S=null;
+function load(){
+  try{const j=JSON.parse(localStorage.getItem(STORE)); if(j&&Array.isArray(j.chars)&&j.chars.length) return j;}catch(e){}
+  return null;
+}
+S = load() || {ui:(navigator.language||'tr').toLowerCase().startsWith('tr')?'tr':'en',step:'who',cur:SAMPLE.id,out:{},chars:[JSON.parse(JSON.stringify(SAMPLE))]};
+S.out=S.out||{};
+function save(){try{localStorage.setItem(STORE,JSON.stringify(S));}catch(e){}}
+const t=o=>o==null?'':(typeof o==='string'?o:(o[S.ui]!==undefined?o[S.ui]:o.en));
+const C=()=>S.chars.find(c=>c.id===S.cur)||S.chars[0];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const has=v=>v!==undefined&&v!==null&&String(v).trim()!=='';
+const v=(c,k)=>has(c[k])?String(c[k]).trim():'';
+const archOf=id=>ARCH.find(a=>a.id===id);
+
+/* ---------- text builders ---------- */
+function initials(c){ if(has(c.initials)) return v(c,'initials').toUpperCase(); const n=v(c,'name'); return n?n.split(/\s+/).map(w=>w[0]).join('').toUpperCase().slice(0,3):''; }
+function who(c,L){
+  const n=v(c,'name'), a=v(c,'age'), r=v(c,'role'), h=v(c,'height'), reg=c.region||'TR';
+  const p=[];
+  if(L==='tr') p.push((a?a+' yaşında ':'')+(n?n+(r?' ('+r+')':''):(r||'karakter')));
+  else p.push(n?n+(a?', '+a:'')+(r?' ('+r+')':''):(a?a+'-year-old ':'')+(r||'character'));
+  if(h)p.push(h+' cm'); p.push(reg+(L==='tr'?' modülü':' module'));
+  return p.filter(Boolean).join(', ');
+}
+function shortName(c,L){ return v(c,'name')||initials(c)||(L==='tr'?'<karakter>':'<character>'); }
+function archLine(c,L){
+  const a=archOf(c.arch1), b=archOf(c.arch2); if(!a) return '';
+  const r=+c.ratio||70, pct=n=>L==='tr'?'%'+n:n+'%';
+  return a[L]+' '+pct(r)+(b?' × '+b[L]+' '+pct(100-r):'');
+}
+function leakLine(c,L){
+  const w=v(c,'leakWhen'),tl=v(c,'leakTell'),sp=v(c,'leakSpeech'); if(!w&&!tl&&!sp) return '';
+  const lo=s=>s.charAt(0).toLocaleLowerCase(L)+s.slice(1);
+  if(L==='tr') return [w&&w+' kırılır',tl&&'bedende: '+lo(tl),sp&&'konuşma: '+lo(sp)].filter(Boolean).join('; ')+'.';
+  return [w&&'slips '+lo(w),tl&&'body: '+lo(tl),sp&&'speech turns to '+lo(sp)].filter(Boolean).join('; ')+'.';
+}
+function modsLine(c,L){
+  if(MODS.every(m=>(+c['m'+m[0]]||50)===50)) return '';
+  return MODS.map(m=>(L==='tr'?m[1]:m[0])+' '+(c['m'+m[0]]??50)).join(' · ');
+}
+function regLine(c,L){
+  const R=REGIONS[c.region||'TR']; const g=has(c.register)?R.regs[+c.register]:null;
+  return (c.region||'TR')+(g?' · '+g[L]:'');
+}
+const QS={tr:['S1 Sabrını taşıran ayrıntı','S2 Kamera açılınca zırhı','S3 Kelime ararken duraksaması','S4 Kör noktası','S5 Bedendeki iz','S6 Yumuşak karnı','S7 Asla demeyeceği sözler'],
+          en:['Q1 Petty irritation','Q2 Camera-on armor','Q3 Stall habit','Q4 Blind spot','Q5 Bodily history','Q6 Soft spot','Q7 Never-say words']};
+function locks(c,L,parts){
+  const X=L==='tr', o=[]; const add=(k,val)=>{if(has(val))o.push('- '+k+': '+val);};
+  if(parts.arch){ add(X?'Arketip':'Archetype',archLine(c,L)); add(X?'Özel kısıt':'Custom twist',v(c,'twist')); add(X?'Maske':'Mask',v(c,'mask')); add(X?'Gölge':'Shadow',v(c,'shadow'));
+    add(X?'Kırılma noktası':'Leak trigger',leakLine(c,L)); add(X?'Altı ayar':'Modifiers',modsLine(c,L)); }
+  if(parts.quiz) for(let i=1;i<=7;i++) add(QS[L][i-1],v(c,'q'+i));
+  if(parts.region){ if(has(c.register)) add(X?'Konuşma kaydı':'Register',regLine(c,L)); add(X?'Konuşma notu':'Speech note',v(c,'speech')); }
+  if(parts.look){ const look=['heritage','build','face','skin','eyes','hair','wardrobe','prop'].map(k=>v(c,k)).filter(Boolean).join('. ');
+    add(X?'Görünüm':'Look',look); add(X?'Portre ifadesi':'Portrait expression',v(c,'micro'));
+    const sw=[1,2,3,4].map(i=>v(c,'sw'+i)).filter(Boolean).join(' | '); add(X?'Renk paleti':'Palette',sw); }
+  if(parts.story){ add(X?'Hikâye konusu':'Story topic',v(c,'topic')); add(X?'Odak kelime':'Lexical anchor',v(c,'anchor'));
+    add(X?'Görünmeyen 7/8':'Submerged 7/8',v(c,'sub')); add(X?'Görünen 1/8':'Visible 1/8',v(c,'vis')); add(X?'Beden motifi':'Somatic motif',v(c,'motif'));
+    if(has(c.dur)) add(X?'Süre':'Length',c.dur+(X?' saniye':' seconds')); }
+  return o;
+}
+function withLocks(head,lines,L,brief){
+  let s=head; if(brief) s+='\n\n'+brief;
+  if(lines.length) s+='\n\n'+(L==='tr'?'Kilitli tercihler (bunları değiştirme; boş kalanları sen çıkar ve varsayımlarını tabloda göster):':'Locked choices (do not change these; infer the rest and show your assumptions in a table):')+'\n'+lines.join('\n');
+  return s;
+}
+const BUILD = {
+ new(c,L){ return withLocks((L==='tr'?'/persona oluştur ':'/persona new ')+who(c,L),locks(c,L,{arch:1,quiz:1,region:1,look:1,story:1}),L,v(c,'brief')); },
+ interview(c,L){ return (L==='tr'?'/persona anket ':'/persona interview ')+who(c,L)+(has(c.brief)?'\n\n'+v(c,'brief'):''); },
+ bend(c,L){
+   const a=archOf(c.arch1),b=archOf(c.arch2), X=L==='tr';
+   let s=(X?'/persona bük ':'/persona bend ')+(a?a[L]:(X?'<A>':'<A>'))+' x '+(b?b[L]:'<B>')+(has(c.twist)?' ['+v(c,'twist')+']':'');
+   const o=[]; const add=(k,val)=>{if(has(val))o.push('- '+k+': '+val);};
+   add(X?'Karakter':'Character',who(c,L)); if(a) add(X?'Oran':'Ratio',archLine(c,L)); add(X?'Maske':'Mask',v(c,'mask')); add(X?'Gölge':'Shadow',v(c,'shadow'));
+   add(X?'Kırılma noktası':'Leak trigger',leakLine(c,L)); add(X?'Altı ayar':'Modifiers',modsLine(c,L));
+   return o.length?s+'\n\n'+o.join('\n'):s;
+ },
+ sheetPrompt(c){
+   const g=(k,ph)=>has(c[k])?v(c,k):'{'+ph+'}';
+   const ini=initials(c)||'{INITIALS}', age=g('age','AGE'), h=g('height','HEIGHT_CM');
+   const dot=s=>/[.!?]$/.test(s)?s:s+'.';
+   const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+   return `Photorealistic 16:9 technical character continuity sheet framed in a clean light-gray (#D8D8D8) architectural drafting border with thin black 1px grid lines, corner "+" registration crosshairs, and bold uppercase top title banner reading "REFERENCE SHEET: SUBJECT ${ini}-${age}". Left margin beside Panel 01 features a crisp vertical metric height scale from "0 cm" at floor level up to "200 cm", highlighting "${h} cm" in bold aligned with the top of the subject's head. Shot on 85mm portrait and 100mm macro cinema lenses against a seamless neutral middle-gray (#BDBDBD) studio backdrop under soft, flat, even 5600K diffused studio lighting, zero dramatic colored shadows, zero airbrushing.
+
+SUBJECT (${ini}-${age}): ${age}-year-old ${g('heritage','HERITAGE_AND_GENDER')}, ${h} cm tall, ${dot(g('build','BODY_BUILD_AND_POSTURE'))} ${dot(cap(g('face','CRANIOFACIAL_FEATURES_AND_ASYMMETRY')))} ${dot(cap(g('skin','SKIN_TONE_AND_LIVED_IN_DERMAL_DETAILS')))} ${dot(cap(g('eyes','EYES_EYEBROWS_AND_EYEWEAR')))} ${dot(cap(g('hair','HAIR_COLOR_CUT_AND_TEXTURE')))} Wearing ${dot(g('wardrobe','COMPLETE_HEAD_TO_TOE_WARDROBE_FOOTWEAR_AND_ACCESSORIES'))}
+
+UPPER ROW (4 Panels Across):
+- "01. FULL-BODY FRONT VIEW": Tall vertical head-to-toe orthographic front standing shot aligned to the ${h} cm mark on the left height ruler, showing full outfit, footwear, natural posture, and ${g('prop','SMALL_TACTILE_PROP_OR_HAND_DETAIL')}.
+- "02. FULL-BODY RIGHT SIDE PROFILE VIEW": Tall vertical head-to-toe strict 90-degree right-side profile standing shot showing exact nose/chin silhouette, spinal posture, garment side drape, and shoe profile.
+- "03. FULL-BODY BACK VIEW": Tall vertical head-to-toe rear orthographic standing shot showing back of haircut, shoulder line, back garment tailoring, trousers, and shoe heels.
+- "04. FRONTAL CLOSE-UP PORTRAIT": Double-wide top-right shoulders-up 85mm close portrait capturing ${g('micro','PSYCHOLOGICAL_MICRO_EXPRESSION')}, authentic skin pores, and lived-in human presence.
+
+LOWER ROW (4 Equal Macro & Material Panels Across):
+- "05. SKIN TEXTURE": Extreme 100mm macro crop of ${g('skinRegion','CHEEK_OR_TEMPLE_REGION')} showing raw unretouched pores, ${g('skinDetail','FRECKLES_MOLES_WRINKLES_DIMPLES_OR_STUBBLE')}, natural skin micro-grain.
+- "06. EYE COLOR": Extreme 100mm macro crop of one ${g('eyeColor','EYE_COLOR_DETAIL')} eye, radial iris fibers, studio catchlight, eyelashes, ${g('brow','EYEBROW_AND_OPTIONAL_GLASSES_RIM_DETAIL')}, and fine periocular lines.
+- "07. HAIRCUT & HAIRLINE": Tight macro crop from eyebrows upward showing exact forehead hairline, ${g('hairTex','HAIR_TEXTURE_CURLS_ROOTS_OR_SILVER_THREADS')}.
+- "08. COLOR PALETTE": Clean technical card with 4 square textured material swatches side by side labeled underneath: "${g('sw1','SWATCH_1')}", "${g('sw2','SWATCH_2')}", "${g('sw3','SWATCH_3')}", "${g('sw4','SWATCH_4')}".
+
+Ultra-sharp cinema casting continuity photography, neutral color science, exact anatomical, wardrobe, and lighting consistency across all 8 panels.`;
+ },
+ negative(){ return 'airbrushed skin, beauty filter, plastic mannequin face, CGI, 3D render, dramatic neon rim light, harsh colored shadows, wide-angle selfie distortion, cropped feet in full-body panels, mismatched clothing between panels, garbled labels, stock-photo fake open-mouth laugh'; },
+ sheetCmd(c,L){ return withLocks((L==='tr'?'/persona tablo ':'/persona sheet ')+who(c,L),locks(c,L,{arch:1,look:1}).filter(l=>!/^- (Altı ayar|Modifiers)/.test(l)),L); },
+ story(c,L){
+   const X=L==='tr'; let s=(X?'/persona hikaye ':'/persona story ')+who(c,L)+(archOf(c.arch1)?' ('+archLine(c,L)+')':'')+' | '+(v(c,'topic')||(X?'<konu>':'<topic>'));
+   const o=locks(c,L,{story:1}).filter(l=>!/^- (Hikâye konusu|Story topic)/.test(l)).concat(locks(c,L,{arch:1}).filter(l=>/^- (Maske|Gölge|Kırılma|Mask|Shadow|Leak)/.test(l)));
+   return withLocks(s,o,L);
+ },
+ mind(c,L){
+   const X=L==='tr', o=[]; const add=(k,val)=>{if(has(val))o.push('- '+k+': '+val);};
+   add(X?'Kalıcı kimlik kodu':'Canonical ID',v(c,'mindId')||initials(c)); add(X?'Kim':'Who',who(c,L)); add(X?'Arketip':'Archetype',archLine(c,L));
+   add(X?'Masadaki diğer karakterler':'Other characters at the table',v(c,'others'));
+   for(let i=1;i<=7;i++) add(QS[L][i-1]+(X?' (yüzey katmanı için tohum)':' (seed for the surface layer)'),v(c,'q'+i));
+   const tail=X?'Çekirdeği karakterin kendi yazarına öneri olarak sun, itirazlarını al ve yeni sürüm olarak kaydet. Uydurma geçmiş yazma.':'Offer the core to the character\'s own author as a proposal, take the objections and save a new version. Do not invent a past.';
+   return (X?'/persona zihin ':'/persona mind ')+shortName(c,L)+(o.length?'\n\n'+o.join('\n'):'')+'\n\n'+tail;
+ },
+ wake(c,L){
+   const X=L==='tr', o=[]; const add=(k,val)=>{if(has(val))o.push('- '+k+': '+val);};
+   add(X?'Kimlik kodu':'ID',v(c,'mindId')||initials(c)); add(X?'Masadakiler':'At the table',v(c,'others')); add(X?'Konu ve duraklar':'Topic and beats',v(c,'beats')); add(X?'Zanaat sınırları':'Craft limits',v(c,'craft'));
+   return (X?'/persona uyandır ':'/persona wake ')+shortName(c,L)+' | '+(v(c,'episode')||(X?'<bölüm>':'<episode>'))+(o.length?'\n\n'+o.join('\n'):'');
+ },
+ sleep(c,L){
+   const X=L==='tr'; let s=(X?'/persona uyku ':'/persona sleep ')+shortName(c,L)+' | '+(v(c,'episode')||(X?'<bölüm>':'<episode>'));
+   if(has(c.mindId)||initials(c)) s+='\n\n- '+(X?'Kimlik kodu':'ID')+': '+(v(c,'mindId')||initials(c));
+   s+='\n\n'+(X?'Beklentiler (bölüm öncesi, yazarın kendi sözleriyle):':'Expectations (before the episode, in the author\'s own words):')+'\n'+(v(c,'expect')||(X?'<buraya yapıştır>':'<paste here>'));
+   s+='\n\n'+(X?'İzlenimler (bölüm sonrası, ham):':'Impressions (after the episode, raw):')+'\n'+(v(c,'impress')||(X?'<buraya yapıştır>':'<paste here>'));
+   return s;
+ },
+ humanize(c,L){
+   const X=L==='tr', o=[]; const add=(k,val)=>{if(has(val))o.push('- '+k+': '+val);};
+   if(has(c.name)||has(c.role)) add(X?'Konuşan':'Speaker',who(c,L)); add(X?'Odak kelime':'Lexical anchor',v(c,'anchor')); add(QS[L][6],v(c,'q7'));
+   return (X?'/persona insancıllaştır':'/persona humanize')+(o.length?'\n'+o.join('\n'):'')+'\n\n'+(v(c,'draft')||(X?'<taslak metni buraya yapıştır>':'<paste the draft here>'));
+ },
+ card(c,L){
+   const X=L==='tr'; const ini=initials(c), age=v(c,'age');
+   let s='# '+(v(c,'name')||t(UI.untitled))+(ini&&age?' · SUBJECT '+ini+'-'+age:'')+'\n\n'+who(c,L);
+   if(has(c.brief)) s+='\n\n'+v(c,'brief');
+   const sec=(title,lines)=>{ if(lines.length) s+='\n\n## '+title+'\n'+lines.join('\n'); };
+   sec(X?'Ters anket':'Reverse questionnaire',locks(c,L,{quiz:1}));
+   sec(X?'Arketip':'Archetype',locks(c,L,{arch:1}));
+   sec(X?'Dil ve bölge':'Speech and region',['- '+(X?'Modül':'Module')+': '+regLine(c,L)].concat(locks(c,L,{region:1}).filter(l=>!/^- (Konuşma kaydı|Register)/.test(l))));
+   sec(X?'Görünüm':'Look',locks(c,L,{look:1}));
+   sec(X?'Hikâye':'Story',locks(c,L,{story:1}));
+   return s;
+ }
+};
+
+/* ---------- rendering ---------- */
+function stepFields(st){ return st.fields.filter(f=>!f.k.startsWith('_')&&f.type!=='range'); }
+function stepCount(st,c){
+  const fs=stepFields(st).filter(f=>f.k!=='outLang'&&f.k!=='region');
+  return [fs.filter(f=>has(c[f.k])).length, fs.length];
+}
+function renderTop(){
+  document.documentElement.lang=S.ui;
+  $('brandWord').textContent=t(UI.word); $('brandSub').textContent=t(UI.sub);
+  document.title='Persona '+t(UI.word);
+  $('bNew').textContent=t(UI.new); $('bDup').textContent=t(UI.dup); $('bDel').textContent=t(UI.del); $('bDel').classList.remove('armed');
+  $('bCard').textContent=t(UI.card); $('bExp').textContent=t(UI.exp); $('bImp').textContent=t(UI.imp);
+  $('lTr').setAttribute('aria-pressed',S.ui==='tr'); $('lEn').setAttribute('aria-pressed',S.ui==='en');
+  $('outTitle').textContent=t(UI.out); $('bCopy').textContent=t(UI.copy);
+  renderChars();
+}
+function renderChars(){
+  $('charSel').innerHTML=S.chars.map(c=>`<option value="${esc(c.id)}"${c.id===S.cur?' selected':''}>${esc(v(c,'name')||t(UI.untitled))}${c.sample?' ('+t(UI.sample)+')':''}</option>`).join('');
+}
+function renderNav(){
+  const c=C();
+  $('nav').innerHTML=STEPS.map((st,i)=>{
+    const [a,b]=stepCount(st,c);
+    return `<button type="button" data-step="${st.id}" class="${a===b&&b?'done':''}"${st.id===S.step?' aria-current="step"':''}>
+      <span class="num">${i+1}</span><span>${esc(t(st.title))}${st.stage?`<span class="stage">${t(UI.stage)} ${st.stage}</span>`:''}</span><span class="count">${a}/${b}</span></button>`;
+  }).join('')+`<p>${esc(t(UI.navNote))}</p>`;
+}
+function fieldHtml(f,c){
+  const id='f-'+f.k, w=f.w?' w'+f.w:'';
+  const lab=()=>`<label for="${id}">${esc(t(f.label))}${f.core?`<span class="tag core">${t(UI.core)}</span>`:''}</label>`;
+  const hint=f.hint?`<span class="hint">${esc(t(f.hint))}</span>`:'';
+  const val=has(c[f.k])?esc(c[f.k]):'';
+  const ph=f.ph?` placeholder="${esc(t(f.ph))}"`:'';
+  switch(f.type){
+   case 'text': return `<div class="f${w}">${lab()}<input type="text" id="${id}" data-k="${f.k}" value="${val}"${ph} autocomplete="off">${hint}</div>`;
+   case 'num': return `<div class="f${w}">${lab()}<input type="number" id="${id}" data-k="${f.k}" value="${val}" min="${f.min}" max="${f.max}" inputmode="numeric">${hint}</div>`;
+   case 'area': return `<div class="f${w}">${lab()}${hint}<textarea id="${id}" data-k="${f.k}" rows="${f.rows||3}"${ph}>${val}</textarea></div>`;
+   case 'select': return `<div class="f${w}">${lab()}<select id="${id}" data-k="${f.k}"${f.rerender?' data-re="1"':''}>${f.opts.map(o=>`<option value="${esc(o[0])}"${String(c[f.k]??'')===o[0]?' selected':''}>${esc(t(o[1]))}</option>`).join('')}</select>${hint}</div>`;
+   case 'arch': return `<div class="f${w}">${lab()}<select id="${id}" data-k="${f.k}" data-re="1"><option value="">${S.ui==='tr'?'Skill seçsin':'Let the skill pick'}</option>${ARCH.map(a=>`<option value="${a.id}"${c[f.k]===a.id?' selected':''}>${esc(a[S.ui])}</option>`).join('')}</select></div>`;
+   case 'register': { const R=REGIONS[c.region||'TR']; return `<div class="f${w}">${lab()}<select id="${id}" data-k="${f.k}"><option value="">${S.ui==='tr'?'Skill seçsin':'Let the skill pick'}</option>${R.regs.map((g,i)=>`<option value="${i}"${String(c.register??'')===String(i)?' selected':''}>${esc(g[S.ui])}</option>`).join('')}</select></div>`; }
+   case 'range': { const val2=c[f.k]??Math.round((f.min+f.max)/2); return `<div class="f${w}">${lab()}<div class="range"><input type="range" id="${id}" data-k="${f.k}" min="${f.min}" max="${f.max}" value="${val2}"><output id="o-${f.k}">${f.unit==='%'&&S.ui==='tr'?'%'+val2:val2+(f.unit||'')}</output></div></div>`; }
+   case 'sec': return `<div class="sec">${esc(t(f.label))}</div>`;
+   case 'recipes': return `<div class="f"><label>${t(UI.recipes)}</label><div class="chips">${RECIPES.map((r,i)=>`<button type="button" class="chip" data-recipe="${i}">${esc(r[S.ui])} · ${esc(archOf(r.a)[S.ui])} × ${esc(archOf(r.b)[S.ui])}</button>`).join('')}</div></div>`;
+   case 'fill': return `<div class="f"><div><button type="button" class="btn" id="bFill"${archOf(c.arch1)?'':' disabled'}>${t(UI.fill)}</button></div></div>`;
+   case 'archcard': { const a=archOf(c.arch1); if(!a) return '';
+     const X=S.ui==='tr'; return `<div class="card"><dl><dt>${X?'Dürtü':'Drive'}</dt><dd>${esc(a.drive[S.ui])}</dd><dt>${X?'Maske':'Mask'}</dt><dd>${esc(a.mask[S.ui])}</dd><dt>${X?'Gölge':'Shadow'}</dt><dd>${esc(a.shadow[S.ui])}</dd><dt>${X?'Maske düşünce':'When it slips'}</dt><dd>${esc(a.tell[S.ui])}</dd></dl></div>`; }
+   case 'loop': { const X=S.ui==='tr'; const L=X?[['Uyanış','editör, yazara brif verir'],['Beklenti','yazar 2–3 beklenti yazar'],['Yaşantı','yazar sözleri yazar'],['İzlenim','yazar 3–7 ham izlenim yazar'],['Uyku','editör belleği işler']]
+       :[['Wake','editor briefs the author'],['Expect','author writes 2–3 expectations'],['Live','author writes the lines'],['Imprint','author writes 3–7 raw impressions'],['Sleep','editor processes memory']];
+     return `<div class="f"><ol class="loop">${L.map((x,i)=>`<li><b>${i+1}. ${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ol></div>`; }
+  }
+  return '';
+}
+function renderMain(){
+  const st=STEPS.find(s=>s.id===S.step)||STEPS[0], c=C(), i=STEPS.indexOf(st);
+  $('main').innerHTML=`<h1>${esc(t(st.title))}</h1><p class="intro">${esc(t(st.intro))}</p>
+   <div class="fields">${st.fields.map(f=>fieldHtml(f,c)).join('')}</div>
+   <div class="stepnav">${i>0?`<button type="button" class="btn" data-go="${STEPS[i-1].id}">${t(UI.prev)}</button>`:'<span></span>'}${i<STEPS.length-1?`<button type="button" class="btn" data-go="${STEPS[i+1].id}">${t(UI.next)}: ${esc(t(STEPS[i+1].title))}</button>`:''}</div>`;
+  $('main').scrollTop=0;
+}
+let curOut='new', curText='';
+function renderOut(){
+  const st=STEPS.find(s=>s.id===S.step)||STEPS[0], c=C();
+  const list=S.showCard?['card']:st.outs;
+  curOut=S.showCard?'card':(list.includes(S.out[st.id])?S.out[st.id]:list[0]);
+  $('outSeg').innerHTML=list.map(k=>`<button type="button" data-out="${k}" aria-pressed="${k===curOut}">${esc(t(OUTS[k].label))}</button>`).join('');
+  const L=(curOut==='card')?S.ui:(c.outLang||'tr');
+  curText=BUILD[curOut](c,L);
+  let html=esc(curText).replace(/\{[A-Z0-9_]+\}|&lt;[^&]{1,40}&gt;/g,m=>'<mark>'+m+'</mark>');
+  html=html.replace(/^(\/persona \S+)/,'<span class="cmd">$1</span>');
+  $('out').innerHTML=html;
+  $('outWhere').textContent=t(UI[OUTS[curOut].where]);
+  const miss=(curText.match(/\{[A-Z0-9_]+\}|<[^>\n]{1,40}>/g)||[]).length;
+  $('outBadge').hidden=!miss; if(miss) $('outBadge').textContent=t(UI.missing)(miss);
+  $('bCard').setAttribute('aria-pressed',!!S.showCard);
+}
+function renderAll(){ renderTop(); renderNav(); renderMain(); renderOut(); }
+
+/* ---------- events ---------- */
+function setField(el){
+  const c=C(), k=el.dataset.k; if(!k) return;
+  let val=el.value; if(el.type==='number'||el.type==='range') val=val===''?'':+val;
+  c[k]=val; if(c.sample&&k!=='outLang') delete c.sample;
+  if(el.type==='range'){ const o=$('o-'+k); if(o) o.textContent=(k==='ratio'&&S.ui==='tr')?'%'+val:val+(k==='ratio'?'%':''); }
+  if(k==='region') delete c.register;
+  save();
+  if(el.dataset.re){ renderMain(); const again=$('f-'+k); if(again) again.focus(); }
+  if(k==='name') renderChars();
+  renderNav(); renderOut();
+}
+$('main').addEventListener('input',e=>setField(e.target));
+$('main').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return; const c=C();
+  if(b.dataset.go){ go(b.dataset.go); }
+  else if(b.dataset.recipe){ const r=RECIPES[+b.dataset.recipe]; c.arch1=r.a; c.arch2=r.b; c.ratio=r.r; save(); renderMain(); renderNav(); renderOut(); }
+  else if(b.id==='bFill'){ const a=archOf(c.arch1); if(!a) return; const L=c.outLang||'tr';
+    if(!has(c.mask)) c.mask=a.mask[L]; if(!has(c.shadow)) c.shadow=a.shadow[L]; if(!has(c.leakTell)) c.leakTell=a.tell[L];
+    save(); renderMain(); renderNav(); renderOut(); }
+});
+function go(id){ S.step=id; S.showCard=false; save(); renderNav(); renderMain(); renderOut(); }
+$('nav').addEventListener('click',e=>{ const b=e.target.closest('button[data-step]'); if(b) go(b.dataset.step); });
+$('outSeg').addEventListener('click',e=>{ const b=e.target.closest('button[data-out]'); if(!b||S.showCard) return; S.out[S.step]=b.dataset.out; save(); renderOut(); });
+$('charSel').addEventListener('change',e=>{ S.cur=e.target.value; save(); renderAll(); });
+$('bNew').addEventListener('click',()=>{ const c=blank(); S.chars.push(c); S.cur=c.id; S.step='who'; S.showCard=false; save(); renderAll(); const n=$('f-name'); if(n) n.focus(); });
+$('bDup').addEventListener('click',()=>{ const c=JSON.parse(JSON.stringify(C())); c.id=uid(); delete c.sample; c.name=(v(c,'name')||t(UI.untitled))+' 2'; S.chars.push(c); S.cur=c.id; save(); renderAll(); });
+let delTimer=0;
+$('bDel').addEventListener('click',()=>{
+  const b=$('bDel');
+  if(!b.classList.contains('armed')){ b.classList.add('armed'); b.textContent=t(UI.delSure); clearTimeout(delTimer); delTimer=setTimeout(()=>{b.classList.remove('armed'); b.textContent=t(UI.del);},3500); return; }
+  clearTimeout(delTimer); S.chars=S.chars.filter(c=>c.id!==S.cur); if(!S.chars.length) S.chars.push(blank()); S.cur=S.chars[0].id; save(); renderAll();
+});
+$('bCard').addEventListener('click',()=>{ S.showCard=!S.showCard; renderOut(); });
+$('lTr').addEventListener('click',()=>{ S.ui='tr'; save(); renderAll(); });
+$('lEn').addEventListener('click',()=>{ S.ui='en'; save(); renderAll(); });
+
+function say(el,msg){ el.textContent=msg; clearTimeout(el._t); el._t=setTimeout(()=>{el.textContent='';},4000); }
+async function copyText(text,sayEl,selectEl){
+  try{ await navigator.clipboard.writeText(text); say(sayEl,t(UI.copied)); return; }catch(e){}
+  try{ const ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
+       const ok=document.execCommand('copy'); ta.remove(); if(ok){ say(sayEl,t(UI.copied)); return; } }catch(e){}
+  if(selectEl){ const r=document.createRange(); r.selectNodeContents(selectEl); const s=getSelection(); s.removeAllRanges(); s.addRange(r); }
+  say(sayEl,t(UI.copyFail));
+}
+$('bCopy').addEventListener('click',()=>copyText(curText,$('copySay'),$('out')));
+
+/* export / import */
+const dlg=$('dlg'); let dlgMode='';
+function openDlg(mode){
+  dlgMode=mode; $('dlgSay').textContent=''; $('dlgClose').textContent=t(UI.close);
+  if(mode==='exp'){ $('dlgTitle').textContent=t(UI.expTitle); $('dlgText').textContent=t(UI.expText); $('dlgArea').value=JSON.stringify({app:'persona-workshop',version:1,chars:S.chars},null,1); $('dlgArea').readOnly=true;
+    $('dlgOk').textContent=t(UI.copy); $('dlgFile').textContent=t(UI.download); $('dlgFile').hidden=false; }
+  else{ $('dlgTitle').textContent=t(UI.impTitle); $('dlgText').textContent=t(UI.impText); $('dlgArea').value=''; $('dlgArea').readOnly=false;
+    $('dlgOk').textContent=t(UI.add); $('dlgFile').textContent=t(UI.choose); $('dlgFile').hidden=false; }
+  dlg.showModal();
+}
+$('bExp').addEventListener('click',()=>openDlg('exp'));
+$('bImp').addEventListener('click',()=>openDlg('imp'));
+$('dlgClose').addEventListener('click',()=>dlg.close());
+$('dlgOk').addEventListener('click',()=>{
+  if(dlgMode==='exp'){ copyText($('dlgArea').value,$('dlgSay')); $('dlgArea').select(); return; }
+  try{ const j=JSON.parse($('dlgArea').value); const arr=Array.isArray(j)?j:(j.chars||[]); const good=arr.filter(c=>c&&typeof c==='object'&&!Array.isArray(c));
+    if(!good.length) throw 0; good.forEach(c=>{ c.id=uid(); delete c.sample; S.chars.push(c); }); S.cur=good[0].id; save(); renderAll(); say($('dlgSay'),t(UI.impOk)(good.length)); $('dlgArea').value=''; }
+  catch(e){ say($('dlgSay'),t(UI.impBad)); }
+});
+$('dlgFile').addEventListener('click',()=>{
+  if(dlgMode==='imp'){ $('fileIn').click(); return; }
+  try{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([$('dlgArea').value],{type:'application/json'})); a.download='persona-characters.json'; document.body.appendChild(a); a.click(); a.remove(); }
+  catch(e){ say($('dlgSay'),t(UI.dlFail)); }
+});
+$('fileIn').addEventListener('change',e=>{ const f=e.target.files[0]; if(!f) return; f.text().then(x=>{ $('dlgArea').value=x; }); e.target.value=''; });
+
+renderAll();
+</script>
+</body>
+</html>
