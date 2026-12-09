@@ -275,7 +275,7 @@ const UI = {
  navNote:{tr:'Her adım isteğe bağlı. Boş bıraktığın her şeyi skill kendisi çıkarır; doldurduğun her şey kilitli tercih olarak gider.',en:'Every step is optional. The skill infers whatever you leave empty; whatever you fill in is sent as a locked choice.'},
  fill:{tr:'Maske, gölge ve işareti arketipten doldur',en:'Fill mask, shadow and tell from the archetype'},
  recipes:{tr:'Denenmiş karışımlar',en:'Proven blends'},
- expTitle:{tr:'Dışa aktar',en:'Export'}, expText:{tr:'Bütün karakterlerin bu metinde. Kopyala ya da dosya olarak indir.',en:'All your characters are in this text. Copy it or download it as a file.'},
+ expTitle:{tr:'Dışa aktar',en:'Export'}, expText:{tr:'Bütün karakterlerin bu metinde. Kopyalayıp bir yere sakla.',en:'All your characters are in this text. Copy it and keep it somewhere.'},
  impTitle:{tr:'İçe aktar',en:'Import'}, impText:{tr:'Daha önce dışa aktardığın metni buraya yapıştır ya da dosyasını seç. Karakterler listeye eklenir, mevcutlar silinmez.',en:'Paste a previous export here or choose its file. Characters are added to the list; existing ones are kept.'},
  close:{tr:'Kapat',en:'Close'}, download:{tr:'Dosya indir',en:'Download file'}, choose:{tr:'Dosya seç',en:'Choose file'}, add:{tr:'Ekle',en:'Add'},
  impBad:{tr:'Bu metin okunamadı. Dışa aktarılan metnin tamamını yapıştırdığından emin ol.',en:'This text could not be read. Make sure you pasted the whole export.'},
@@ -731,10 +731,11 @@ $('bCopy').addEventListener('click',()=>copyText(curText,$('copySay'),$('out')))
 
 /* export / import */
 const dlg=$('dlg'); let dlgMode='';
+let EMBEDDED=false; try{ EMBEDDED=window.self!==window.top; }catch(e){ EMBEDDED=true; }
 function openDlg(mode){
   dlgMode=mode; $('dlgSay').textContent=''; $('dlgClose').textContent=t(UI.close);
   if(mode==='exp'){ $('dlgTitle').textContent=t(UI.expTitle); $('dlgText').textContent=t(UI.expText); $('dlgArea').value=JSON.stringify({app:'persona-workshop',version:1,chars:S.chars},null,1); $('dlgArea').readOnly=true;
-    $('dlgOk').textContent=t(UI.copy); $('dlgFile').textContent=t(UI.download); $('dlgFile').hidden=false; }
+    $('dlgOk').textContent=t(UI.copy); $('dlgFile').textContent=t(UI.download); $('dlgFile').hidden=EMBEDDED; }
   else{ $('dlgTitle').textContent=t(UI.impTitle); $('dlgText').textContent=t(UI.impText); $('dlgArea').value=''; $('dlgArea').readOnly=false;
     $('dlgOk').textContent=t(UI.add); $('dlgFile').textContent=t(UI.choose); $('dlgFile').hidden=false; }
   dlg.showModal();
