@@ -12,12 +12,12 @@
 *Ters Kişilik Anketi · 12 Jung Arketipi + Gölge · Bölgesel Konuşma Kalibrasyonu · 8 Panelli Stüdyo Referans Tablosu · Hemingway Buzdağı ve Tekrar Kuralı · Tekrar eden karakterler için Yaşayan Zihin*
 
 [![Agent Skill](https://img.shields.io/badge/Agent_Skill-SKILL.md-111827?style=flat-square&logo=markdown)](SKILL.md)
-[![3D Atölye](https://img.shields.io/badge/Canlı_3D-Karakter_Atölyesi-d97706?style=flat-square)](#-canlı-3d-karakter-atölyesi)
+[![Atölye](https://img.shields.io/badge/Karakter_Testi-Persona_Atölyesi-2b56c5?style=flat-square)](#-persona-atölyesi-karakter-testi)
 [![Hikâyeleştirme](https://img.shields.io/badge/Hikâye-Buzdağı_%2B_Tekrar-2563eb?style=flat-square)](#-hikâyeleştirme-buzdağı-ve-tekrar-kuralı)
 [![Bölgesel Modüller](https://img.shields.io/badge/Modüller-TR_%7C_US_%7C_UK_%7C_CN-059669?style=flat-square)](references/regional-modules.md)
 [![Lisans: MIT](https://img.shields.io/badge/Lisans-MIT-4b5563?style=flat-square)](LICENSE)
 
-[**Neden**](#-neden-bu-skill-var) · [**Kurulum**](#-kurulum) · [**Hızlı Başlangıç**](#-hızlı-başlangıç) · [**Komutlar**](#-komutlar) · [**Kullanım Senaryoları**](#-kullanım-senaryoları) · [**Aşamalar**](#️-aşamalar) · [**Örnekler**](#-örnekler) · [**İpuçları**](#-ipuçları-ve-sınırlar)
+[**Neden**](#-neden-bu-skill-var) · [**Kurulum**](#-kurulum) · [**Hızlı Başlangıç**](#-hızlı-başlangıç) · [**Komutlar**](#-komutlar) · [**Atölye**](#-persona-atölyesi-karakter-testi) · [**Kullanım Senaryoları**](#-kullanım-senaryoları) · [**Aşamalar**](#️-aşamalar) · [**Örnekler**](#-örnekler) · [**İpuçları**](#-ipuçları-ve-sınırlar)
 
 </div>
 
@@ -90,7 +90,7 @@ Tam yönlendirme tablosu [`SKILL.md`](SKILL.md#practical-quick-commands-command-
 | **`/persona tablo <karakter>`** | `/persona sheet <character>` | Yalnız 4. aşama: kopyalanmaya hazır `REFERENCE SHEET: SUBJECT {KOD}-{YAŞ}` istemi. |
 | **`/persona hikaye <karakter> \| <konu>`** | `/persona story <char> \| <topic>` | Yalnız 5. aşama: Buzdağı haritası, üç adımlı tekrar ve zaman kodlu metin. |
 | **`/persona insancıllaştır <metin>`** | `/persona humanize <draft>` | Hazır metni yapaylıktan arındırır: açıklamaları keser, dublaj ve yapay zekâ kalıplarını temizler, odak kelime ve bakış notları ekler, Önce / Sonra tablosu gösterir. |
-| **`/persona önizleme [karakter]`** | `/persona preview [char]` | Yaş, boy, renk, özellik ve alt hikâyeyi ayarlamak için etkileşimli atölyeyi (ya da bir HTML panelini) açar. |
+| **`/persona önizleme [karakter]`** | `/persona preview [char]` | Persona Atölyesi'ni, yani 14 soruluk karakter testini açar (ya da aynı soruları sohbette sorar) ve profili kilitli özet olarak döndürür. |
 | **`/persona zihin <karakter>`** | `/persona mind <character>` | 6. aşama: Yaşayan Zihin'i kurar ya da günceller; çekirdeği itiraz için karakterin kendi yazar modeline sunar. |
 | **`/persona uyandır <karakter> \| <bölüm>`** | `/persona wake <char> \| <episode>` | 6. aşama: bölüm öncesi uyanış özeti (çekirdek, seçilmiş anılar, ilişki duyguları, ruh hali). |
 | **`/persona uyku <karakter> \| <bölüm>`** | `/persona sleep <char> \| <episode>` | 6. aşama: bölüm sonrası uyku geçişi (puanlama, solma, pekiştirme, ilişki ve kişilik güncellemesi). |
@@ -108,7 +108,7 @@ Komutlar kısayoldur, zorunlu değildir. *"Bu metin robot gibi duruyor, düzelt"
 `/persona insancıllaştır <metni yapıştırın>` → Önce / Sonra tablosuna bakın → isterseniz `/persona hikaye` ile metni tek bir odak kelime etrafında yeniden kurun.
 
 **Karakterin kim olduğuna siz karar vermek istiyorsunuz**  
-`/persona anket <fikir>` → soruları cevaplayın → başka bir arketip karışımı denemek için `/persona bük` → görünüşü ayarlamak için `/persona önizleme` → `/persona tablo`.
+`/persona anket <fikir>` → soruları cevaplayın → başka bir arketip karışımı denemek için `/persona bük` → `/persona tablo`.
 
 **Tekrar eden sunucu, kadro ya da dizi**  
 Karakteri bir kez kurun (`oluştur` ya da `anket`) → `/persona zihin <karakter>` ile Yaşayan Zihin'i oluşturun → her bölümden önce `/persona uyandır <karakter> | <bölüm>` → yazın ve kaydedin → bölümden sonra `/persona uyku <karakter> | <bölüm>`. Arşiv boş başlar; geçmişe dair hiçbir şey uydurulmaz.
@@ -118,24 +118,32 @@ Her birini ayrı kurun; diyalog yazarken her karaktere ayrı bir yazar modeli ve
 
 ---
 
-## 🎲 Canlı 3D Karakter Atölyesi
+## 🧪 Persona Atölyesi: karakter testi
 
-[`studio/index.html`](studio/index.html) derleme gerektirmeyen bir Three.js atölyesidir (Türkçe ve İngilizce arayüz). Her kaydırıcı, saç modeli, gözlük, sakal, aksesuar ve renk, `5600K` ışıklı kabindeki 3D figürü ve canlı `0–200 cm` boy duvarını anında günceller.
+[`workshop/index.html`](workshop/index.html) karakteri bir kişilik testi gibi kurar: on dört kısa çoktan seçmeli soru, her ekranda bir tane, cevap tek dokunuş. Sorular basit görünür; cevaplar alttaki yapıyı belirler.
 
-<img src="assets/studio-preview-tr.png" alt="Persona 3D Karakter Atölyesi (Türkçe arayüz)" width="100%" />
+<img src="assets/workshop-question-tr.png" alt="Persona Atölyesi: her ekranda tek soru" width="100%" />
 
-- **3D döner tabla** ve beş kamera açısı (`01 ÖN`, `45° AÇI`, `02 PROFİL`, `03 ARKA`, `04 PORTRE`): beden tipi, yaş `18–85`, boy `145–205 cm`, omuz genişliği, ifade, saç, gözlük, sakal ve el aksesuarı.
-- **Tam spektrum renk seçici:** cilt, iris, saç, dış giysi, iç katman ve aksan renkleri; fotogerçekçi cilt, göz, saç çizgisi ve kumaş makrolarına da yansır.
-- **Arketip karışımı ve altı değiştirici** (`MASKE`, `GÖLGE`, `ZANAAT`, `İRONİ`, `ŞEFKAT`, `TEMPO`) ile canlı radar grafiği.
-- **Serbest metin alanları:** özellikler, takıntı, aksesuar, gizli `7/8` alt hikâye ve odak kelime; ya da `🎲 Her Şeyi Otomatik Üret`.
-- **Anında çıktı:** eşleşen `/persona oluştur` komutu, 8 panelli tablo istemi ve Markdown karakter dosyası. İsterseniz kendi Gemini ya da OpenAI anahtarınızla tarayıcıda gerçek tabloyu üretebilirsiniz.
+| Cevapladığınız | Atölyenin çıkardığı |
+|---|---|
+| 4 durum sorusu ("Bir odaya girince ilk neyi fark eder?") | Ana ve ikincil Jung arketipi, `%65–85` oranı, maske ve gölge |
+| 7 ters anket sorusu | 1. aşamanın `S1–S7` cevapları, kilitli tercih olarak |
+| "Sabrı taştığında ne görürüz?" | Kırılma noktası: neyin tetiklediği, bedende ne olduğu, konuşmanın neye döndüğü |
+| Her cevap | Altı ayar (`MASKE`, `SIZINTI`, `ZANAAT`, `İRONİ`, `ŞEFKAT`, `TEMPO`) |
+| Tempo ve dil ortamı | 3. aşamanın bölgesel konuşma kaydı |
 
-👉 **[Atölyeyi çevrimiçi açın](https://canerapis.github.io/Persona-Skill/studio/?lang=tr)** ya da yerelde çalıştırın:
+<img src="assets/workshop-result-tr.png" alt="Persona Atölyesi: karakter profili ve yapıştırmaya hazır komut" width="100%" />
+
+- **Sonuç:** karakter profili ve yanında yapıştırmaya hazır `/persona oluştur`, `/persona hikaye` ya da `/persona zihin` komutu; Türkçe ya da İngilizce.
+- **Hiçbir şey zorunlu değil:** geçtiğiniz soruyu skill kendisi çıkarır; seçenekler uymuyorsa kendi cevabınızı yazarsınız; her cevabı tek dokunuşla değiştirirsiniz.
+- **Rastgele karakter:** bir ad, bir meslek ve tam bir cevap seti atar.
+- **Gizli:** tek HTML dosyası, derleme yok, ağ çağrısı yok. Karakterler tarayıcınızda kalır; JSON olarak dışa ve içe aktarılır.
+
+👉 **[Atölyeyi çevrimiçi açın](https://canerapis.github.io/Persona-Skill/workshop/)** ya da yerelde çalıştırın:
 
 ```bash
-open "studio/index.html"          # macOS
-xdg-open "studio/index.html"      # Linux
-# Türkçe arayüz için adresin sonuna ?lang=tr ekleyin
+open workshop/index.html          # macOS
+xdg-open workshop/index.html      # Linux
 ```
 
 ---
@@ -259,7 +267,7 @@ Daha kapsamlı örnekler [`examples/`](examples/) klasöründedir (Türkçeler `
 - **Bölgeyi bilerek seçin.** 3. aşama modülü cümle yapısını, söylem parçacıklarını ve jestleri değiştirir; yanlış modül dublaj gibi duyulur.
 - **`7/8`'i saklı tutun.** Bir söz alt hikâyeyi açıklamaya başlıyorsa kesin; metnin yeniden açıklamacı dile kaymasının en yaygın yolu budur.
 - **Tekrar eden karakterler 6. aşamaya ihtiyaç duyar.** O olmadan her bölüm sıfırdan başlar.
-- **Bu bir yazım ve istem skill'idir.** Görsel ya da video API'lerini kendisi çağırmaz (atölyedeki isteğe bağlı, kendi anahtarınızla üretim hariç).
+- **Bu bir yazım ve istem skill'idir.** Görsel ya da video API'lerini kendisi çağırmaz; atölye yalnız yapıştıracağınız komutu yazar.
 
 ---
 
@@ -269,7 +277,8 @@ Daha kapsamlı örnekler [`examples/`](examples/) klasöründedir (Türkçeler `
 persona/
 ├── SKILL.md                         # Skill tanımı, komut yönlendirici, dil kuralı
 ├── README.md / README.tr.md         # Dokümantasyon (EN / TR)
-├── studio/index.html                # Etkileşimli 3D karakter atölyesi (EN / TR)
+├── workshop/index.html              # Persona Atölyesi: 14 soruluk karakter testi (EN / TR)
+├── studio/index.html                # Önceki 3D stüdyo, başvuru için duruyor
 ├── assets/                          # Afiş, atölye görüntüleri, makro dokular, örnek tablolar
 ├── references/
 │   ├── reverse-questionnaire.md     # 1. aşama

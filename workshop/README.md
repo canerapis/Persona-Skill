@@ -14,4 +14,4 @@ What the answers turn into:
 | every answer | the six modifiers (MASK, LEAK, CRAFT, IRONY, WARM, PACE) |
 | pace and register | the Stage 3 regional register |
 
-"Random character" rolls a name, a profession and a full set of answers. The earlier 3D studio is still at [`../studio/`](../studio/index.html).
+"Random character" rolls a name, a profession and a full set of answers. The earlier 3D studio is kept at [`../studio/`](../studio/index.html) for reference.

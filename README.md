@@ -12,12 +12,12 @@
 *Reverse Personality Questionnaire · 12 Jungian Archetypes + Shadow · Regional Speech Calibration · 8-Panel Studio Reference Sheet · Hemingway Iceberg & Rule of Repetition · Living Mind for recurring characters*
 
 [![Agent Skill](https://img.shields.io/badge/Agent_Skill-SKILL.md-111827?style=flat-square&logo=markdown)](SKILL.md)
-[![3D Studio](https://img.shields.io/badge/Interactive_3D-Character_Studio-d97706?style=flat-square)](#-interactive-3d-character-studio)
+[![Workshop](https://img.shields.io/badge/Character_Test-Persona_Workshop-2b56c5?style=flat-square)](#-persona-workshop-a-character-test)
 [![Storytelling](https://img.shields.io/badge/Storytelling-Iceberg_%2B_Repetition-2563eb?style=flat-square)](#-storytelling-the-iceberg-and-the-rule-of-repetition)
 [![Regional Modules](https://img.shields.io/badge/Modules-TR_%7C_US_%7C_UK_%7C_CN-059669?style=flat-square)](references/regional-modules.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-4b5563?style=flat-square)](LICENSE)
 
-[**Why**](#-why-this-skill-exists) · [**Install**](#-installation) · [**Quick Start**](#-quick-start) · [**Commands**](#-commands) · [**Workflows**](#-typical-workflows) · [**Pipeline**](#️-the-pipeline) · [**Examples**](#-worked-examples) · [**Tips**](#-tips--limits)
+[**Why**](#-why-this-skill-exists) · [**Install**](#-installation) · [**Quick Start**](#-quick-start) · [**Commands**](#-commands) · [**Workshop**](#-persona-workshop-a-character-test) · [**Workflows**](#-typical-workflows) · [**Pipeline**](#️-the-pipeline) · [**Examples**](#-worked-examples) · [**Tips**](#-tips--limits)
 
 </div>
 
@@ -52,7 +52,7 @@ git clone https://github.com/canerapis/Persona-Skill.git ~/.claude/skills/person
 git clone https://github.com/canerapis/Persona-Skill.git ~/.gemini/skills/persona
 ```
 
-For a single project, clone into that project's skills folder instead (for Claude Code: `.claude/skills/persona`). No build step and no dependencies are needed; the studio is a single HTML file.
+For a single project, clone into that project's skills folder instead (for Claude Code: `.claude/skills/persona`). No build step and no dependencies are needed; the workshop is a single HTML file.
 
 ---
 
@@ -90,7 +90,7 @@ The full router lives in [`SKILL.md`](SKILL.md#practical-quick-commands-command-
 | **`/persona sheet <character>`** | `/persona tablo <karakter>` | Stage 4 only: the copy-paste `REFERENCE SHEET: SUBJECT {INITIALS}-{AGE}` prompt. |
 | **`/persona story <char> \| <topic>`** | `/persona hikaye <karakter> \| <konu>` | Stage 5 only: Iceberg map, three-beat repetition and a time-coded script. |
 | **`/persona humanize <draft>`** | `/persona insancıllaştır <metin>` | De-robotizes an existing script: cuts exposition, strips AI clichés, adds anchor repetition and gaze cues, shows a Before / After table. |
-| **`/persona preview [char]`** | `/persona önizleme [karakter]` | Opens the interactive character studio (or an HTML widget) to tune age, height, colors, stats and backstory. |
+| **`/persona preview [char]`** | `/persona önizleme [karakter]` | Opens the Persona Workshop, a 14-question character test (or asks the same questions in chat), and returns the profile as a locked brief. |
 | **`/persona mind <character>`** | `/persona zihin <karakter>` | Stage 6: builds or revises a Living Mind and offers the core to the character's own author model for objections. |
 | **`/persona wake <char> \| <episode>`** | `/persona uyandır <karakter> \| <bölüm>` | Stage 6: writes the wake brief for an episode (core, selected memories, relationship feelings, mood). |
 | **`/persona sleep <char> \| <episode>`** | `/persona uyku <karakter> \| <bölüm>` | Stage 6: runs the sleep pass after an episode (score, decay, consolidate, update relationships and traits). |
@@ -108,7 +108,7 @@ Commands are shortcuts, not requirements. *"Make this script sound less like a c
 `/persona humanize <paste script>` → review the Before / After table → optionally `/persona story` to rebuild it around one anchor word.
 
 **You want control over who the character is**  
-`/persona interview <idea>` → answer the questions → `/persona bend` to try a different archetype mix → `/persona preview` to tune the look → `/persona sheet`.
+`/persona interview <idea>` → answer the questions → `/persona bend` to try a different archetype mix → `/persona sheet`.
 
 **A recurring host, cast or series**  
 Build the character once (`new` or `interview`) → `/persona mind <character>` to create the Living Mind → before each episode `/persona wake <character> | <episode>` → write and record → after the episode `/persona sleep <character> | <episode>`. The archive starts empty; nothing is invented about the past.
@@ -118,24 +118,32 @@ Build each one separately, then give each its own author model when writing dial
 
 ---
 
-## 🎲 Interactive 3D Character Studio
+## 🧪 Persona Workshop: a character test
 
-[`studio/index.html`](studio/index.html) is a zero-build Three.js studio (English and Turkish UI). Every slider, hairstyle, eyewear frame, beard, prop and color updates the 3D figure in a `5600K` booth with a live `0–200 cm` height wall.
+[`workshop/index.html`](workshop/index.html) builds a character the way a personality test works: fourteen short multiple-choice questions, one per screen, one tap each. The questions look simple; the answers set the structure underneath.
 
-<img src="assets/studio-preview-en.png" alt="Persona 3D Character Studio (English interface)" width="100%" />
+<img src="assets/workshop-question-en.png" alt="Persona Workshop: one question per screen" width="100%" />
 
-- **3D turntable** with five camera presets (`FRONT`, `45° HERO`, `SIDE`, `BACK`, `PORTRAIT`): frame type, age `18–85`, height `145–205 cm`, shoulder width, expression, hair, eyewear, facial hair and hand props.
-- **Full-spectrum color forge** for skin, iris, hair, outerwear, base layer and accent, mirrored onto photographic skin, eye, hairline and fabric macros.
-- **Archetype blend and six modifiers** (`MASK`, `SHADOW`, `CRAFT`, `IRONY`, `WARM`, `PACE`) with a live radar chart.
-- **Free-text traits, obsession, prop, hidden `7/8` backstory and anchor word**, or `🎲 Auto-Generate All`.
-- **Instant exports:** the matching `/persona new` command, the 8-panel sheet prompt and a Markdown dossier. Optionally render a real sheet in the browser with your own Gemini or OpenAI key.
+| You answer | The workshop derives |
+|---|---|
+| 4 situational questions ("Walking into a room, what do they notice first?") | Primary and secondary Jungian archetype with a `65–85%` ratio, mask and shadow |
+| 7 reverse-questionnaire questions | Stage 1 answers `Q1–Q7`, sent as locked choices |
+| "When patience runs out, what do we see?" | The leak trigger: what sets it off, what the body does, what the speech turns into |
+| Every answer | The six modifiers (`MASK`, `LEAK`, `CRAFT`, `IRONY`, `WARM`, `PACE`) |
+| Pace and register | The Stage 3 regional register |
 
-👉 **[Open the live studio](https://canerapis.github.io/Persona-Skill/studio/)** or run it locally:
+<img src="assets/workshop-result-en.png" alt="Persona Workshop: character profile beside the ready-to-paste command" width="100%" />
+
+- **Result:** a character profile beside the ready-to-paste `/persona new`, `/persona story` or `/persona mind` command, in English or Turkish.
+- **Nothing is forced:** skip any question and the skill infers it; write your own answer where the options do not fit; change any answer with one tap.
+- **Random character:** rolls a name, a profession and a full set of answers.
+- **Private:** one HTML file, no build step, no network calls. Characters stay in your browser, with JSON export and import.
+
+👉 **[Open the workshop](https://canerapis.github.io/Persona-Skill/workshop/)** or run it locally:
 
 ```bash
-open studio/index.html            # macOS
-xdg-open studio/index.html        # Linux
-# append ?lang=tr for the Turkish interface
+open workshop/index.html          # macOS
+xdg-open workshop/index.html      # Linux
 ```
 
 ---
@@ -259,7 +267,7 @@ More complete walkthroughs live in [`examples/`](examples/) (English in `example
 - **Pick the region deliberately.** The Stage 3 module changes sentence shape, particles and gestures; the wrong one sounds like a dub.
 - **Keep the `7/8` private.** If a line starts explaining the backstory, cut it; that's the most common way a script slides back into exposition.
 - **Recurring characters need Stage 6.** Without it, every episode starts from zero.
-- **It's a writing and prompting skill.** It does not call image or video APIs itself (except the optional bring-your-own-key render in the studio).
+- **It's a writing and prompting skill.** It does not call image or video APIs itself; the workshop only writes the command you paste.
 
 ---
 
@@ -269,8 +277,9 @@ More complete walkthroughs live in [`examples/`](examples/) (English in `example
 persona/
 ├── SKILL.md                         # Skill spec, command router, language rule
 ├── README.md / README.tr.md         # Documentation (EN / TR)
-├── studio/index.html                # Interactive 3D character studio (EN / TR)
-├── assets/                          # Banner, studio screenshots, macro textures, sample sheets
+├── workshop/index.html              # Persona Workshop: 14-question character test (EN / TR)
+├── studio/index.html                # Earlier 3D studio, kept for reference
+├── assets/                          # Banner, workshop screenshots, macro textures, sample sheets
 ├── references/
 │   ├── reverse-questionnaire.md     # Stage 1
 │   ├── jungian-archetypes.md        # Stage 2
@@ -287,4 +296,4 @@ persona/
 
 ## 🤝 Contributing & License
 
-New regional modules (`JP`, `DE`, `FR`, `KR`, `LATAM`), new example dossiers and studio improvements are welcome. Released under the [MIT License](LICENSE).
+New regional modules (`JP`, `DE`, `FR`, `KR`, `LATAM`), new example dossiers and workshop improvements are welcome. Released under the [MIT License](LICENSE).
