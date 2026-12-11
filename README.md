@@ -1,6 +1,6 @@
 <div align="center">
 
-**🇬🇧 English** · [**🇹🇷 Türkçe Dokümantasyon (`README.tr.md`)**](README.tr.md)
+**🇬🇧 English** · [**🇹🇷 Türkçe (`README.tr.md`)**](README.tr.md)
 
 <br/>
 
@@ -8,114 +8,197 @@
 
 # `persona`
 
-**An Open-Source Agent Skill for Humanizing AI Video Characters & Storytelling**  
-*Reverse Personality Questionnaire · 12 Jungian Archetypes + Shadow Bending · FRP Character Preview Studio · 8-Panel Technical Studio Reference Sheets · Hemingway Iceberg (`1/8` vs `7/8`) & Rule-of-Repetition Storytelling*
+**An open-source agent skill for building AI video characters that don't sound like AI.**  
+*Reverse Personality Questionnaire · 12 Jungian Archetypes + Shadow · Regional Speech Calibration · 8-Panel Studio Reference Sheet · Hemingway Iceberg & Rule of Repetition · Living Mind for recurring characters*
 
 [![Agent Skill](https://img.shields.io/badge/Agent_Skill-SKILL.md-111827?style=flat-square&logo=markdown)](SKILL.md)
-[![3D FRP Studio](https://img.shields.io/badge/Interactive_3D-Three.js_FRP_Studio-d97706?style=flat-square)](#-interactive-3d-semi-low-poly-frp-character-studio)
-[![Storytelling Engine](https://img.shields.io/badge/Storytelling-Hemingway_Iceberg_%2B_Rule_of_Repetition-2563eb?style=flat-square)](#-gold-standard-storytelling-hemingways-iceberg--the-rule-of-repetition)
+[![Workshop](https://img.shields.io/badge/Character_Test-Persona_Workshop-2b56c5?style=flat-square)](#-persona-workshop-a-character-test)
+[![Storytelling](https://img.shields.io/badge/Storytelling-Iceberg_%2B_Repetition-2563eb?style=flat-square)](#-storytelling-the-iceberg-and-the-rule-of-repetition)
 [![Regional Modules](https://img.shields.io/badge/Modules-TR_%7C_US_%7C_UK_%7C_CN-059669?style=flat-square)](references/regional-modules.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-4b5563?style=flat-square)](LICENSE)
 
-[**Why Persona?**](#-why-this-skill-exists-killing-helpful-assistant-bleed) · [**3D FRP Studio**](#-interactive-3d-semi-low-poly-frp-character-studio) · [**5-Stage Pipeline**](#️-the-5-stage-humanization-pipeline) · [**Iceberg & Repetition**](#-gold-standard-storytelling-hemingways-iceberg--the-rule-of-repetition) · [**8-Panel Blueprint**](#-the-8-panel-technical-reference-sheet-standard) · [**4 Character Showcases**](#-character-sheets--dialogue-showcases) · [**Practical Commands**](#-practical-commands--worked-example) · [**Installation**](#-installation)
+[**Why**](#-why-this-skill-exists) · [**Install**](#-installation) · [**Quick Start**](#-quick-start) · [**Commands**](#-commands) · [**Workshop**](#-persona-workshop-a-character-test) · [**Workflows**](#-typical-workflows) · [**Pipeline**](#️-the-pipeline) · [**Examples**](#-worked-examples) · [**Tips**](#-tips--limits)
 
 </div>
 
 ---
 
-## 🧠 Why This Skill Exists: Killing *"Helpful Assistant Bleed"*
+## 🧠 Why This Skill Exists
 
-Modern AI video generators (**Veo 3, Sora, Kling, Runway Gen-4, Wan, HeyGen**) can render individual eyelashes, yet almost every AI-generated character exposes itself as synthetic within three seconds of speaking.
+Modern video models (Veo, Sora, Kling, Runway, Wan, HeyGen) can render individual eyelashes, yet most AI characters give themselves away within three seconds of speaking. The problem is rarely pixels. It is the writing and the continuity:
 
-The failure isn't pixel count—it's **Helpful Assistant Bleed**, **Exposition Dumping**, and **Visual Continuity Drift**:
-
-| What Default AI Prompting Produces ❌ | What `persona` Engineers Instead ✅ |
+| What default prompting produces ❌ | What `persona` builds instead ✅ |
 |---|---|
-| **Exposition Dumping (0% Subtext):** Characters state their entire biography, emotion, and moral lesson out loud (*"As an engineer of 15 years, it saddens me when..."*). | **Hemingway's Iceberg (`1/8` Surface · `7/8` Submerged):** The agent maps the `7/8` inner wound internally and *forbids* speaking it—letting `1/8` concrete objects, pauses, and dry understatement carry the weight. |
-| **Robotic Synonym-Cycling:** LLMs swap thesaurus synonyms (*"simple → basic → minimal"*) and speak in essay hooks (*"It's not just X—it's Y"*). | **Gold-Standard Rule of Repetition:** Hammers **1 plain concrete anchor word** across a **3-Beat Arc (`Plant → Friction → Shifted Callback`)** where the final echo flips the emotional meaning. |
-| **Flat Trait Adjectives:** Prompting *"smart, friendly 30-year-old engineer"* collapses into stock-photo smiles and zero inner tension. | **Reverse Friction + Jungian Shadow:** Built backward from petty domain irritations, red-light camera armor (**Persona Mask**), and involuntary **Shadow Leaks**. |
-| **Single-Portrait Video Drift:** Dramatic colored lighting and missing full-body/macro ground truth cause stature, pores, eyes, and shoes to morph across cuts. | **8-Panel Technical Studio Reference Sheet:** `0–200 cm` metric height scale, 3-angle head-to-toe views, 85mm close portrait, 100mm skin/eye/hairline macros, and 4-material color palette. |
+| **Exposition dumping.** The character states its biography, its feelings and the moral of the story out loud (*"As an engineer of fifteen years, it saddens me when..."*). | **Hemingway's Iceberg.** The agent maps the hidden `7/8` (wound, pride, motive) and forbids saying it; the spoken `1/8` carries it through concrete objects, numbers and pauses. |
+| **Synonym cycling and essay rhythm.** *"simple → basic → minimal"*, *"It's not just X, it's Y."* | **Rule of Repetition.** One plain anchor word repeated across three beats (`Plant → Friction → Shifted Callback`); the last echo changes its meaning. |
+| **Flat adjectives.** *"Smart, friendly 30-year-old engineer"* collapses into a stock-photo smile. | **Friction first.** Built backward from petty irritations, camera defenses and an involuntary **Shadow leak**, with a Jungian archetype blend. |
+| **Visual drift between shots.** One moody portrait gives the model no ground truth, so height, skin, eyes and shoes morph across cuts. | **8-Panel Studio Reference Sheet.** A `0–200 cm` height scale, three full-body views, a close portrait, skin/eye/hairline macros and a 4-swatch palette. |
+| **Amnesia across episodes.** A recurring host is a new person every time. | **Living Mind.** Memory that fades and consolidates, relationships that drift, personality that changes slowly and only on evidence. |
 
 ---
 
-## 🎲 Interactive 3D Semi-Low-Poly FRP Character Studio
+## 📦 Installation
 
-`persona` ships with a live, zero-preset **Three.js 3D Semi-Low-Poly FRP Character Studio** in [`studio/index.html`](studio/index.html). Every physical slider, hairstyle, eyewear frame, beard, hand prop, and `360°` color morphs the sculpted 3D character in real time inside a `5600K` studio booth with a live `0–200 cm` metric drafting wall:
-
-<img src="assets/studio-preview-en.png" alt="Persona 3D Semi-Low-Poly FRP Character Studio & Full-Spectrum Color Forge (English Interface)" width="100%" />
-
-### What You Can Sculpt & Preview Live (No Fixed Presets)
-- **Interactive Three.js 3D Semi-Low-Poly Turntable:** Drag `360°`, scroll to zoom, or jump across **5 studio camera presets (`01 FRONT`, `45° HERO`, `02 SIDE`, `03 BACK`, `04 PORTRAIT`)** plus auto-spin (`⟳`). Watch **Frame Type (Masculine / Feminine / Neutral)**, **Age (`18–85`)**, **Metric Height (`145–205 cm` with 3D crimson crown laser)**, **Shoulder Width**, **Micro-Expression**, **5 Sculpted 3D Hairstyles**, **4 Eyewear Styles**, **4 Facial Hair Styles**, and **4 3D Hand Props** (*Rubik's Cube, Brass Caliper, Turkish Tea Glass, Field Notebook*) morph live.
-- **Full `360°` Color Spectrum + Photorealistic Macro Strip (`05–08`):** Interactive **2D Saturation-Brightness Canvas + `360°` Rainbow Hue Bar + live HEX / HSL / RGB** across 6 independent channels (**Skin Tone**, **Eye Iris**, **Hair Color**, **Outerwear**, **Inner Base**, **Accent / Boots**). Every color simultaneously updates the 3D PBR sculpture AND the photorealistic **100mm Skin, Eye Iris, Hairline & Woven Fabric Macros** below.
-- **Auto + Manual FRP Attribute Matrix & Character Radar:** Blend any **Jungian Primary × Secondary Archetype (`15%–45%`)** or drag all **6 FRP Modifiers** (`MASK`, `SHADOW`, `CRAFT`, `IRONY`, `WARM`, `PACE`) directly while watching the hexagonal **Character Radar** recalculate live.
-- **Freeform Persona Traits, Obsession & `7/8` Iceberg Backstory:** Type custom camera-mask traits, core obsession, tactile prop, hidden `7/8` backstory, and 3-beat repetition anchor—or click **`🎲 Auto-Generate All`** to forge a complete procedural 3D character on demand.
-- **1-Click Photorealistic AI 8-Panel Sheet + Instant Exports:** Every adjustment automatically rewrites the ready-to-copy `/persona new` command, **8-Panel `REFERENCE SHEET` Prompt**, and **FRP Markdown Dossier**—or click **`✨ Generate Real AI Sheet`** (BYOK Gemini AI Studio / OpenAI in your browser) to render the final photorealistic 8-panel reference sheet directly onto the board.
-
-👉 **[Launch Live 3D FRP Character Studio (`canerapis.github.io`)](https://canerapis.github.io/Persona-Skill/studio/)**
+Works with any agent that reads `SKILL.md` skills: **Claude Code**, **Gemini CLI / Antigravity**, **Cursor**, **Windsurf**, **OpenAI Codex**.
 
 ```bash
-# Or open locally after cloning — zero build step required:
-open studio/index.html
+# Option 1: skills CLI (recommended)
+npx skills add canerapis/Persona-Skill
+
+# Option 2: Claude Code (global skills folder)
+git clone https://github.com/canerapis/Persona-Skill.git ~/.claude/skills/persona
+
+# Option 3: Gemini CLI / Antigravity
+git clone https://github.com/canerapis/Persona-Skill.git ~/.gemini/skills/persona
+```
+
+For a single project, clone into that project's skills folder instead (for Claude Code: `.claude/skills/persona`). No build step and no dependencies are needed; the workshop is a single HTML file.
+
+---
+
+## 🚀 Quick Start
+
+Once installed, talk to your agent as usual and either use a command or simply describe what you need. The skill loads its reference files only when the current stage needs them.
+
+```text
+/persona new 44-year-old night-shift ER nurse who hosts a short explainer series about hospital myths
+```
+
+You get back, in one pass:
+
+1. **A friction profile** from the reverse questionnaire (what irritates them, how they defend on camera, how they stall).
+2. **An archetype blend** such as `Caregiver 70% × Outlaw 30%`, with Persona mask, Shadow and the exact **leak trigger**.
+3. **Speech calibration** for the chosen region (rhythm, discourse particles, gaze breaks, banned clichés).
+4. **A ready-to-paste 8-panel reference sheet prompt** for your image model.
+5. **A 30–60 second script** built on the Iceberg split and a three-beat anchor word, with time codes and an image-to-video shot prompt.
+
+Prefer to co-design? Start with `/persona interview` and the agent asks four core questions before building anything.
+
+> **Language rule.** Output never mixes languages. English commands return 100% English; Turkish commands (`/persona oluştur`, `/persona hikaye`, …) return 100% Turkish. Only the raw image-model tokens inside the Stage 4 code block stay in English.
+
+---
+
+## ⚡ Commands
+
+The full router lives in [`SKILL.md`](SKILL.md#practical-quick-commands-command-router).
+
+| English | Turkish | What it does |
+|---|---|---|
+| **`/persona new <brief>`** | `/persona oluştur <özet>` | Runs Stages 1 → 5 end to end: dossier, 8-panel sheet prompt and Iceberg + Repetition script. |
+| **`/persona interview [idea]`** | `/persona anket [fikir]` | Asks the four core reverse questions, waits for your answers, then builds Stages 2–5. |
+| **`/persona bend <A> x <B> [twist]`** | `/persona bük <A> x <B> [kısıt]` | Stage 2 only: a custom archetype blend (e.g. `Caregiver x Outlaw`) with mask, Shadow and leak trigger. |
+| **`/persona sheet <character>`** | `/persona tablo <karakter>` | Stage 4 only: the copy-paste `REFERENCE SHEET: SUBJECT {INITIALS}-{AGE}` prompt. |
+| **`/persona story <char> \| <topic>`** | `/persona hikaye <karakter> \| <konu>` | Stage 5 only: Iceberg map, three-beat repetition and a time-coded script. |
+| **`/persona humanize <draft>`** | `/persona insancıllaştır <metin>` | De-robotizes an existing script: cuts exposition, strips AI clichés, adds anchor repetition and gaze cues, shows a Before / After table. |
+| **`/persona preview [char]`** | `/persona önizleme [karakter]` | Opens the Persona Workshop, a 14-question character test (or asks the same questions in chat), and returns the profile as a locked brief. |
+| **`/persona mind <character>`** | `/persona zihin <karakter>` | Stage 6: builds or revises a Living Mind and offers the core to the character's own author model for objections. |
+| **`/persona wake <char> \| <episode>`** | `/persona uyandır <karakter> \| <bölüm>` | Stage 6: writes the wake brief for an episode (core, selected memories, relationship feelings, mood). |
+| **`/persona sleep <char> \| <episode>`** | `/persona uyku <karakter> \| <bölüm>` | Stage 6: runs the sleep pass after an episode (score, decay, consolidate, update relationships and traits). |
+
+Commands are shortcuts, not requirements. *"Make this script sound less like a chatbot"* triggers the same humanize flow.
+
+---
+
+## 🧭 Typical Workflows
+
+**A one-off character for an ad, short or explainer**  
+`/persona new <brief>` → paste the Stage 4 prompt into your image model → use the sheet as the reference image for every video generation → record or synthesize the Stage 5 script.
+
+**You already have a script and it sounds synthetic**  
+`/persona humanize <paste script>` → review the Before / After table → optionally `/persona story` to rebuild it around one anchor word.
+
+**You want control over who the character is**  
+`/persona interview <idea>` → answer the questions → `/persona bend` to try a different archetype mix → `/persona sheet`.
+
+**A recurring host, cast or series**  
+Build the character once (`new` or `interview`) → `/persona mind <character>` to create the Living Mind → before each episode `/persona wake <character> | <episode>` → write and record → after the episode `/persona sleep <character> | <episode>`. The archive starts empty; nothing is invented about the past.
+
+**Several characters in one scene**  
+Build each one separately, then give each its own author model when writing dialogue so that voices and motifs do not converge.
+
+---
+
+## 🧪 Persona Workshop: a character test
+
+[`workshop/index.html`](workshop/index.html) builds a character the way a personality test works: fourteen short multiple-choice questions, one per screen, one tap each. The questions look simple; the answers set the structure underneath.
+
+<img src="assets/workshop-question-en.png" alt="Persona Workshop: one question per screen" width="100%" />
+
+| You answer | The workshop derives |
+|---|---|
+| 4 situational questions ("Walking into a room, what do they notice first?") | Primary and secondary Jungian archetype with a `65–85%` ratio, mask and shadow |
+| 7 reverse-questionnaire questions | Stage 1 answers `Q1–Q7`, sent as locked choices |
+| "When patience runs out, what do we see?" | The leak trigger: what sets it off, what the body does, what the speech turns into |
+| Every answer | The six modifiers (`MASK`, `LEAK`, `CRAFT`, `IRONY`, `WARM`, `PACE`) |
+| Pace and register | The Stage 3 regional register |
+
+<img src="assets/workshop-result-en.png" alt="Persona Workshop: character profile beside the ready-to-paste command" width="100%" />
+
+- **Result:** a character profile beside the ready-to-paste `/persona new`, `/persona story` or `/persona mind` command, in English or Turkish.
+- **Nothing is forced:** skip any question and the skill infers it; write your own answer where the options do not fit; change any answer with one tap.
+- **Random character:** rolls a name, a profession and a full set of answers.
+- **Private:** one HTML file, no build step, no network calls. Characters stay in your browser, with JSON export and import.
+
+👉 **[Open the workshop](https://canerapis.github.io/Persona-Skill/workshop/)** or run it locally:
+
+```bash
+open workshop/index.html          # macOS
+xdg-open workshop/index.html      # Linux
 ```
 
 ---
 
-## ⚙️ The 5-Stage Humanization Pipeline
+## ⚙️ The Pipeline
 
 ```mermaid
 flowchart LR
-    S1["Stage 1<br/>Reverse Questionnaire<br/>(Obsessions & Camera Armor)"] --> S2["Stage 2<br/>12 Jungian Archetypes<br/>(Mask vs. Shadow + FRP Stats)"]
-    S2 --> S3["Stage 3<br/>Regional Calibration<br/>(TR / US / UK / CN Codes)"]
-    S3 --> S4["Stage 4<br/>8-Panel Studio Sheet<br/>(cm Scale · Full-Body · Macros)"]
-    S4 --> S5["Stage 5<br/>Iceberg & Repetition Story<br/>(1/8 Subtext & 3-Beat Callback)"]
+    S1["Stage 1<br/>Reverse Questionnaire"] --> S2["Stage 2<br/>Jungian Archetypes<br/>Mask vs. Shadow"]
+    S2 --> S3["Stage 3<br/>Regional Calibration<br/>TR / US / UK / CN"]
+    S3 --> S4["Stage 4<br/>8-Panel Studio Sheet"]
+    S4 --> S5["Stage 5<br/>Iceberg & Repetition Script"]
+    S5 -. recurring characters .-> S6["Stage 6<br/>Living Mind"]
 ```
 
-| Stage | Reference Module | What It Engineers |
+| Stage | Reference | What it builds |
 |---|---|---|
-| **Stage 1** | [`reverse-questionnaire.md`](references/reverse-questionnaire.md) | **Reverse Personality Questionnaire:** Replaces MBTI/Big-Five flattery with 7 friction prompts—petty domain irritations, red-light camera defenses, 0.8s cognitive stall habits, blind spots, and hard lexicon boundaries. |
-| **Stage 2** | [`jungian-archetypes.md`](references/jungian-archetypes.md) | **12 Jungian Archetypes + Shadow + Custom Bending:** Maps the collision between **Persona (Camera Mask)** and **Shadow (Involuntary Leak)**, applying a **15%–35% Secondary Archetype Bend** and an exact conditional **Leak Trigger**. |
-| **Stage 3** | [`regional-modules.md`](references/regional-modules.md) | **Cultural Soma-Linguistic Calibration:** **`TR`**, **`US`**, **`UK`**, and **`CN`** speech geometry, rationed discourse particles, gaze-break mechanics, somatic micro-gestures, and anti-AI-slop blacklists. |
-| **Stage 4** | [`character-sheet-template.md`](references/character-sheet-template.md) | **8-Panel Technical Studio Reference Sheet:** Architectural drafting layout (`REFERENCE SHEET: SUBJECT {INITIALS}-{AGE}`) with metric `cm` height ruler, 3 full-body views, close portrait, skin/eye/hairline macros, and 4-material palette. |
-| **Stage 5** | [`storytelling-gold-standard.md`](references/storytelling-gold-standard.md) | **Hemingway Iceberg & Rule-of-Repetition Storytelling:** Splits `7/8` omitted emotional mass from `1/8` spoken surface, locks a plain **Lexical Anchor**, drives a **3-Beat Shifted Callback**, and outputs time-coded video/VO scripts + I2V prompts. |
+| **1** | [`reverse-questionnaire.md`](references/reverse-questionnaire.md) | Seven friction prompts instead of flattering personality tests: petty irritations, camera defenses, stall habits, blind spots, lexical boundaries. Interactive, rapid-inference, constraint-first or self-review modes. |
+| **2** | [`jungian-archetypes.md`](references/jungian-archetypes.md) | Primary archetype (`65–85%`) bent by a secondary (`15–35%`), the Persona mask, the repressed Shadow, six modifiers and a precise on-camera **leak trigger**. |
+| **3** | [`regional-modules.md`](references/regional-modules.md) | `TR`, `US`, `UK` and `CN` speech geometry: sentence shape, rationed particles, gaze breaks, micro-gestures and an anti-AI-slop blacklist. |
+| **4** | [`character-sheet-template.md`](references/character-sheet-template.md) | The 8-panel `REFERENCE SHEET` prompt: neutral backdrop, flat `5600K` light, `85mm`/`100mm` optics, metric ruler. |
+| **5** | [`storytelling-gold-standard.md`](references/storytelling-gold-standard.md) | Iceberg split, the four omission knives, one anchor word over three beats, a Before / After diagnostic, a time-coded script and an I2V shot prompt. |
+| **6** | [`mind-architecture.md`](references/mind-architecture.md) | Living Mind for recurring characters: conscious vs. editor-only unconscious, emotion- and surprise-weighted memory, sleep-time consolidation, forgetting, asymmetric relationships and slow, evidence-based personality change (TESSERA). Jung and Freud appear only as clearly labelled interpretive layers. |
 
-
-### Stage 6 · Living Mind (recurring characters)
-
-| Stage | Reference Module | What It Engineers |
-|---|---|---|
-| **Stage 6** | [`mind-architecture.md`](references/mind-architecture.md) | **Living Mind & Episodic Continuity:** conscious/unconscious split (the character gets effects, never causes), emotion- and surprise-weighted memory, sleep-time consolidation, forgetting and reconstruction, asymmetric relationships, slow evidence-based personality change (TESSERA), Jungian complex / other half / individuation and Freudian id-superego-ego as clearly labelled interpretive layers. No invented past; nothing dictated: each core is offered to the character's own author model for objections. |
-
-Loop per episode: **Wake → Expect → Live → Imprint → Sleep.** Commands: `/persona mind`, `/persona wake`, `/persona sleep`. Benchmark: [`examples/en/living-mind-sample.md`](examples/en/living-mind-sample.md).
+**Stage 6 principles in one paragraph.** The character receives *effects, never causes*. The archive starts empty, so no past is invented, and an AI character claims no human childhood or hometown. Nothing is dictated: the proposed core is offered to the character's own author model (*"You are not an AI assistant here. You are a mind with your own continuity."*) and accepted objections become a new version. Model-facing files are written in English; spoken lines are written natively in the target language. The episode loop is **Wake → Expect → Live → Imprint → Sleep**.
 
 ---
 
-## 🧊 Gold-Standard Storytelling: Hemingway's Iceberg & The Rule of Repetition
+## 🧊 Storytelling: The Iceberg and the Rule of Repetition
 
-Even a photorealistic character sounds synthetic if the script explains its own feelings out loud. Full specification: [`references/storytelling-gold-standard.md`](references/storytelling-gold-standard.md).
+A photorealistic character still sounds synthetic if the script explains its own feelings. Full specification: [`storytelling-gold-standard.md`](references/storytelling-gold-standard.md).
 
 ```text
                      ▲
-                    / \        VISIBLE 1/8 (SPOKEN & PERFORMED ON CAMERA)
+                    / \        VISIBLE 1/8 (SPOKEN & PERFORMED)
                    /   \       • Concrete nouns, exact numbers, physical props
-                  / 1/8 \      • 0.5s gaze breaks, aborted clauses, dry understatement
-~~~~~~~~~~~~~~~~~/~~~~~~~\~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ WATERLINE
+                  / 1/8 \      • Gaze breaks, aborted clauses, dry understatement
+~~~~~~~~~~~~~~~~~/~~~~~~~\~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ WATERLINE
                 /         \
-               /           \   SUBMERGED 7/8 (KNOWN BY AGENT — NEVER SPOKEN ALOUD)
-              /     7/8     \  • Biographical wound, pride, grief, or moral thesis
-             /   SUBMERGED   \ • Why they keep that prop; what they refuse to admit
-            /_________________\• Pressures every pause without ever being named
+               /           \   SUBMERGED 7/8 (KNOWN TO THE AGENT, NEVER SAID)
+              /     7/8     \  • The wound, the pride, the grief, the thesis
+             /   SUBMERGED   \ • Why they keep that object; what they won't admit
+            /_________________\• Pressures every pause without being named
 ```
 
-1. **The 4 Omission Knives (`1/8` vs. `7/8`):** Delete named emotions (*"I felt sad/passionate"*), delete resume credentials (*"With my 20 years of experience..."*), delete closing moral summaries, and displace unspoken feeling onto how the speaker touches a physical object.
-2. **The Gold-Standard Rule of Repetition:** Reject LLM synonym-cycling (*"rehearsed → prepared → practiced"*). Lock **one plain concrete anchor word** across a **3-Beat Curve (`Plant → Friction → Shifted Callback`)** where the final echo flips the emotional meaning:
+1. **The four omission knives:** no named emotions, no résumé credentials, no closing moral, and unspoken feeling moved onto how the speaker handles an object.
+2. **The Rule of Repetition:** one plain anchor word, three beats, and a final echo that flips its meaning.
 
-| ❌ Standard AI Story (*Exposition Dump + Synonym Slop*) | ✅ `persona` Iceberg + Rule-of-Repetition Story (*`SUBJECT OO-57`*) |
+| ❌ Default AI monologue | ✅ `persona` monologue (anchor: **"rehearsed"**) |
 |---|---|
-| *"Yesterday a young actor came to audition. With my thirty years as a dramaturg, I saw he was hiding deep anxiety behind excessive preparation. His delivery was stiff, mechanical, and overly practiced. When he finally relaxed and showed authentic vulnerability, it reminded me that true art comes from human imperfection."* | *"Twenty-two-year-old kid walked into auditions yesterday. He'd **rehearsed** how to open the door. He'd **rehearsed** how to sit on the folding chair—even **rehearsed** which syllable to stop smiling on. `[pauses 0.5s behind red frames, rotates chunky silver ring once]` I stopped him. Said, 'What's that crushed in your fist?' Kid had been squeezing a diner napkin in his pocket so hard his knuckles were white... `[voice softens half a step]` The very first sentence he said while setting that napkin on the table? He hadn't **rehearsed** that one. That's where the scene started."* |
+| *"Yesterday a young actor came to audition. With my thirty years as a drama coach, I saw he was hiding deep anxiety behind excessive preparation. When he finally relaxed and showed authentic vulnerability, it reminded me that true art comes from human imperfection."* | *"Twenty-two-year-old kid walked in yesterday. He'd **rehearsed** how to open the door. He'd **rehearsed** how to sit on the folding chair, even **rehearsed** which syllable to stop smiling on. `[half-second pause, turns her ring once]` I asked what was in his fist. A diner napkin, squeezed white. `[voice drops half a step]` The first sentence he said while putting that napkin on the table? He hadn't **rehearsed** that one. That's where the scene started."* |
 
 ---
 
-## 📐 The 8-Panel Technical Reference Sheet Standard
+## 📐 The 8-Panel Reference Sheet
 
 ```text
 +---------------------------------------------------------------------------------------------------+
@@ -123,154 +206,94 @@ Even a photorealistic character sounds synthetic if the script explains its own 
 +------+--------------------+--------------------+--------------------+-----------------------------+
 |200cm | 01. FULL-BODY      | 02. FULL-BODY      | 03. FULL-BODY      | 04. FRONTAL CLOSE-UP        |
 |  ..  | FRONT VIEW         | RIGHT SIDE PROFILE | BACK VIEW          | PORTRAIT                    |
-|174cm | Head-to-toe front  | Strict 90° right   | Rear head-to-toe   | Double-wide 85mm close      |
-|  ..  | aligned to metric  | profile: posture,  | haircut, shoulder  | portrait encoding lived-in  |
-|  ..  | cm scale + prop    | drape & shoe sole  | line & garment cut | Persona × Bend expression   |
+|174cm | Head-to-toe front  | Strict 90° right   | Rear head-to-toe   | 85mm close portrait with    |
+|  ..  | aligned to the     | profile: posture,  | haircut, shoulder  | the Persona × Bend          |
+|  ..  | metric scale       | drape & shoe sole  | line & garment cut | expression                  |
 | 0 cm |                    |                    |                    |                             |
 +------+--------------------+----+---------------+-------+------------+--------------+--------------+
 | 05. SKIN TEXTURE               | 06. EYE COLOR         | 07. HAIRCUT & HAIRLINE    | 08. COLOR    |
-| 100mm macro of raw pores,      | 100mm macro of iris   | Tight macro of hairline,  | PALETTE      |
-| wrinkles, moles, dimples, or   | fibers, catchlight,   | roots, parting & natural  | 4 textured   |
-| stubble follicles (zero blur)  | lashes & brow hairs   | curl/wave clump geometry  | swatches     |
+| 100mm macro: pores, lines,     | 100mm macro: iris     | Macro of hairline, roots, | PALETTE      |
+| moles, stubble (zero blur)     | fibers, lashes, brows | parting & curl geometry   | 4 swatches   |
 +--------------------------------+-----------------------+---------------------------+--------------+
 ```
 
----
-
-## 🎬 Character Sheets & Dialogue Showcases
-
-Four complete `persona` subjects spanning ages **31 to 68**, heights **160 cm to 193 cm**, and four distinct **Jungian Archetype × Shadow Bends**.  
-*(Complete English dossiers: [`examples/en/sample-character.md`](examples/en/sample-character.md) and [`examples/en/character-ensemble.md`](examples/en/character-ensemble.md)).*
-
-### 1. Kuzey Karbonlu (`SUBJECT KK-31`) — `Creator [65%] × Jester [35%]`
-*31 · `174 cm` · Embedded Systems Engineer & Indie Hardware Tinkerer · Full Walkthrough: [`examples/en/sample-character.md`](examples/en/sample-character.md)*
-
-<img src="assets/tablo-kuzey-karbonlu.png" alt="REFERENCE SHEET: SUBJECT KK-31 — Kuzey Karbonlu" width="100%" />
-
-- **Submerged `7/8` Backstory *(Omitted)*:** Turned down lucrative SaaS bloatware salaries out of engineering pride; stayed awake till 5 a.m. coding a free offline bypass because subscription thermostats extort regular households.
-- **Spoken `1/8` Monologue (Lexical Anchor: `"forty lines"`):**
-  > *"They printed 'Deep-Learning Autonomous Smart Thermostat' on the box... `[glances up-left behind clear frames, clicks Rubik's cube once]` Couldn't sleep last night, dumped the firmware—it's literally one file, **forty lines** of `if-else`. Inside that whole box, **forty lines**. And just so those **forty lines** get permission to run, they bill you nine bucks a month for the cloud. Pushed a local patch to GitHub around five a.m.—took **twelve lines**, code's a bit ugly, at least it runs offline."*
+Generate the sheet once, approve it, and pass that same sheet as the reference for every later image or video. Don't feed later frames back in as references; drift compounds.
 
 ---
 
-### 2. Neriman Neonzade (`SUBJECT NN-34`) — `Ruler [70%] × Outlaw [30%]`
-*34 · `176 cm` · Independent Brand Culture Critic & Ex-Network Creative Director · Full Dossier: [`examples/en/character-ensemble.md`](examples/en/character-ensemble.md)*
+## 🎬 Worked Examples
 
-<img src="assets/tablo-neriman-neonzade.png" alt="REFERENCE SHEET: SUBJECT NN-34 — Neriman Neonzade" width="100%" />
+The characters below are illustrations only; build your own with `/persona new`.
 
-- **Submerged `7/8` Backstory *(Omitted)*:** Walked out of a global ad network after refusing to sign off on deceptive work; wears sharp architectural armor (`Petrol Blue` blazer, single faceted `Gold` earring) so nobody sees how deeply cowardice in craft bothers her.
-- **Spoken `1/8` Monologue (Lexical Anchor: `"safe"`):**
-  > *"Six months of consultancy fees, four focus groups, and they killed a ninety-year-old serif crest because the board wanted something **safe**. `[0.4s pause, slight left-brow arch, glances off-lens]` Beige background—**safe**. Lowercase geometric font—**safe**. Now it looks like forty other mid-tier oat-milk cartons on the same shelf, and nobody remembers who paid for the billboard. Funny how expensive **safe** gets."*
+### `/persona story`: a retired marine mechanic
 
----
-
-### 3. Hikmet Febiloglu (`SUBJECT HF-68`) — `Sage [75%] × Rebel Wit [25%]`
-*68 · `193 cm` · Retired Comparative Philologist, Lexicographer & Archivist · Full Dossier: [`examples/en/character-ensemble.md`](examples/en/character-ensemble.md)*
-
-<img src="assets/tablo-hikmet-febiloglu.png" alt="REFERENCE SHEET: SUBJECT HF-68 — Hikmet Febiloglu" width="100%" />
-
-- **Submerged `7/8` Backstory *(Omitted)*:** Spent forty years cataloguing a manuscript archive few people visit anymore; quietly terrified viral pseudo-quotes are erasing real literary memory.
-- **Spoken `1/8` Monologue (Lexical Anchor: `"orphan"`):**
-  > *"Saw that sentence shared forty thousand times yesterday—attributed, inevitably, to Borges. `[lowers chin 3mm to peer over his gold wire spectacles, faint dry smile]` It is an **orphan** sentence—no page number, no translator, no date. Every **orphan** greeting-card platitude on the internet wanders around until somebody adopts a dead poet as its father. `[touches brass pen in breast pocket lightly]` Borges, happily, never met this particular **orphan**."*
-
----
-
-### 4. Oya Opuslugil (`SUBJECT OO-57`) — `Magician [70%] × Caregiver [30%]`
-*57 · `160 cm` · Veteran Theater Dramaturg, Acting Coach & Ceramicist · Full Dossier: [`examples/en/character-ensemble.md`](examples/en/character-ensemble.md)*
-
-<img src="assets/tablo-oya-opuslugil.png" alt="REFERENCE SHEET: SUBJECT OO-57 — Oya Opuslugil" width="100%" />
-
-- **Submerged `7/8` Backstory *(Omitted)*:** Remembers being broke and terrified at 22, over-rehearsing every breath to hide fear of rejection—which is why rehearsed "presenter polish" immediately draws out her protective candor.
-- **Spoken `1/8` Monologue (Lexical Anchor: `"voice"`):**
-  > *"Why does your spine turn into a broomstick the second the red light comes on? `[tilts head 5 degrees behind red frames]` Who are we auditioning that news-anchor **voice** for? Nobody falls in love with a **voice** that never runs out of breath. You're tired—let your **voice** crack a little, lose the verb halfway through... give the person watching an actual human being to sit across from."*
-
----
-
-## ⚡ Practical Commands & Worked Example
-
-`persona` includes a built-in **Quick Command Router** inside [`SKILL.md`](SKILL.md#practical-quick-commands-command-router):
-
-| English Command | Best For | What `persona` Delivers |
-|---|---|---|
-| **`/persona new <brief>`** | One-shot character + sheet + story build | Full **Stages 1 → 5** dossier, 8-Panel `REFERENCE SHEET` prompt, and Iceberg + Repetition video script. |
-| **`/persona preview [character]`** | FRP-style visual attribute preview | Launches or renders the interactive **FRP Character Sheet & Preview Panel** (`age`, `height cm`, `FRP stats`, `traits`, `obsession`, `7/8 backstory`). |
-| **`/persona interview [idea]`** | Interactive character co-design | Asks the **4 Core Reverse Personality Questions** first, waits for your answers, then builds Stages 2–5. |
-| **`/persona story <char> \| <topic>`** | Writing a 30s–60s video story | **Hemingway Iceberg Map (`7/8` omitted vs `1/8` spoken)** + **3-Beat Rule of Repetition** + time-coded script. |
-| **`/persona humanize <draft>`** | Fixing a stiff ChatGPT / corporate script | Cuts `7/8` exposition dumps, strips AI clichés, injects **Lexical Anchor Repetition** & gaze cues, and outputs a **Before vs. After** diff. |
-| **`/persona sheet <character>`** | Visual continuity prompt only | Copy-paste **8-Panel `REFERENCE SHEET: SUBJECT XX-##`** prompt (`cm` ruler, 3 full-body views, portrait, macros, 4-swatch palette). |
-| **`/persona bend <A> x <B> [twist]`** | Testing Jungian friction blends | Maps a custom hybrid (e.g., `Caregiver x Outlaw`) with Persona Mask, Shadow, and exact on-camera **Leak Trigger**. |
-
-### Worked Command Walkthrough: `/persona story`
-
-**Input Command:**
 ```text
-/persona story 52-year-old retired marine mechanic (US module, Creator x Everyman, 179 cm) | Why he refused a collector's cash offer for his late partner's rusty torque wrench
+/persona story 52-year-old retired marine mechanic (US module, Creator x Everyman, 179 cm) | Why he refused a collector's cash offer for his late partner's torque wrench
 ```
 
-**How `persona` Structures the Output:**
-1. **Submerged `7/8` *(Kept Under Water — Never Spoken)*:** *His boatyard partner died two winters ago; selling the wrench feels like admitting that era is truly over, even though rent is due.*
-2. **Visible `1/8` + Lexical Anchor (`"calibration"`):**
-   - **Beat 1 (Plant):** Mentions a collector offered four hundred dollars cash for an old German wrench whose **calibration** is two millimeters off.
-   - **Beat 2 (Friction):** Repeats **`calibration's off`** while wiping grease from his thumb—insisting he can't sell an inaccurate tool in good conscience.
-   - **Beat 3 (Shifted Callback):** Glances once at the empty wall hook above the second bench: *"Besides, it's used to the **calibration** of his grip... strip the bolt in somebody else's hand. Let it hang there."* — **Zero mention of grief or death; the viewer feels 100% of the submerged `7/8`.**
+1. **Submerged `7/8` (never spoken):** his boatyard partner died two winters ago; selling the wrench would mean admitting that era is over, even though rent is due.
+2. **Visible `1/8`, anchor `"calibration"`:**
+   - **Plant:** a collector offered four hundred dollars cash for an old wrench whose **calibration** is two millimeters off.
+   - **Friction:** wiping grease off his thumb, he repeats that the **calibration's off** and he can't sell a bad tool in good conscience.
+   - **Shifted callback:** a glance at the empty hook above the second bench: *"Besides, it's used to the **calibration** of his grip. Strip the bolt in somebody else's hand. Let it hang there."*
+
+Grief and death are never mentioned; the viewer feels all of it.
+
+### `/persona bend`: a city-desk fact-checker
+
+```text
+/persona bend Sage x Jester | fact-checker who hosts a weekly debunk segment, UK module
+```
+
+- **Blend:** `Sage 75% × Jester 25%`.
+- **Persona mask:** unhurried, precise, almost bored on camera.
+- **Shadow:** a fear of being publicly wrong that turns into pedantry.
+- **Leak trigger:** when a guest says *"everyone knows"*, the dry joke arrives half a second too fast and the gaze breaks down-left.
+
+### `/persona humanize`: a product explainer
+
+| Before | After (anchor: **"three taps"**) |
+|---|---|
+| *"Our innovative app revolutionizes the way you manage your finances. It's not just a budgeting tool, it's a complete financial companion that empowers you to take control."* | *"Rent, phone, the gym you keep meaning to cancel. **Three taps**. `[looks off-lens, half-smile]` My dad kept that in a notebook for thirty years. **Three taps**, and the notebook's still in his drawer. He just doesn't open it on the first of the month anymore."* |
+
+More complete walkthroughs live in [`examples/`](examples/) (English in `examples/en/`, Turkish in `examples/tr/`).
 
 ---
 
-## 📦 Installation
+## 💡 Tips & Limits
 
-Works out of the box with **Claude Code**, **Antigravity**, **Gemini CLI**, **Cursor**, **Windsurf**, and **OpenAI Codex**.
-
-```bash
-# Option 1: Install via skills CLI (Recommended)
-npx skills add canerapis/Persona-Skill
-
-# Option 2: Clone into Claude Code (Global)
-git clone https://github.com/canerapis/Persona-Skill.git ~/.claude/skills/persona
-
-# Option 3: Clone into Antigravity / Gemini CLI
-git clone https://github.com/canerapis/Persona-Skill.git ~/.gemini/skills/persona
-```
+- **Give friction, not adjectives.** "Hates when people round 0.5 up" beats "detail-oriented".
+- **Lock the sheet before video.** Approve one reference sheet per character and reuse it for every generation.
+- **Pick the region deliberately.** The Stage 3 module changes sentence shape, particles and gestures; the wrong one sounds like a dub.
+- **Keep the `7/8` private.** If a line starts explaining the backstory, cut it; that's the most common way a script slides back into exposition.
+- **Recurring characters need Stage 6.** Without it, every episode starts from zero.
+- **It's a writing and prompting skill.** It does not call image or video APIs itself; the workshop only writes the command you paste.
 
 ---
 
-## 🗂️ Repository Architecture
+## 🗂️ Repository Layout
 
 ```text
 persona/
-├── SKILL.md                                  # Core skill specification + Command Router + Language Isolation
-├── README.md                                 # Pure English documentation, showcases & commands
-├── README.tr.md                              # Pure Turkish documentation, showcases & commands
-├── LICENSE                                   # MIT Open-Source License
-├── .gitignore                                # Workspace ignore rules
-├── studio/
-│   └── index.html                            # Interactive FRP Character Sheet & Preview Studio (EN / TR)
-├── assets/
-│   ├── hero-banner.jpg                       # Editorial banner (Synthetic Mask -> Shadow Human)
-│   ├── studio-preview-en.png                 # FRP Character Studio preview (English mode)
-│   ├── studio-preview-tr.png                 # FRP Character Studio preview (Turkish mode)
-│   ├── tablo-kuzey-karbonlu.png              # 8-Panel Reference Sheet: SUBJECT KK-31 (174 cm)
-│   ├── tablo-neriman-neonzade.png            # 8-Panel Reference Sheet: SUBJECT NN-34 (176 cm)
-│   ├── tablo-hikmet-febiloglu.png            # 8-Panel Reference Sheet: SUBJECT HF-68 (193 cm)
-│   └── tablo-oya-opuslugil.png               # 8-Panel Reference Sheet: SUBJECT OO-57 (160 cm)
+├── SKILL.md                         # Skill spec, command router, language rule
+├── README.md / README.tr.md         # Documentation (EN / TR)
+├── workshop/index.html              # Persona Workshop: 14-question character test (EN / TR)
+├── studio/index.html                # Earlier 3D studio, kept for reference
+├── assets/                          # Banner, workshop screenshots, macro textures, sample sheets
 ├── references/
-│   ├── reverse-questionnaire.md              # Stage 1: 7 Reverse Personality prompts & constraint locks
-│   ├── jungian-archetypes.md                 # Stage 2: 12 Jungian Archetypes + Shadow + Persona matrix
-│   ├── regional-modules.md                   # Stage 3: TR, US, UK, CN speech & somatic micro-gesture codes
-│   ├── character-sheet-template.md           # Stage 4: 8-panel REFERENCE SHEET technical blueprint
-│   ├── storytelling-gold-standard.md         # Stage 5: Hemingway Iceberg (1/8 vs 7/8) & Rule of Repetition
-│   └── mind-architecture.md                  # Stage 6: Living Mind (memory, sleep, relationships, change)
+│   ├── reverse-questionnaire.md     # Stage 1
+│   ├── jungian-archetypes.md        # Stage 2
+│   ├── regional-modules.md          # Stage 3
+│   ├── character-sheet-template.md  # Stage 4
+│   ├── storytelling-gold-standard.md# Stage 5
+│   └── mind-architecture.md         # Stage 6
 └── examples/
-    ├── en/
-    │   ├── sample-character.md               # Pure English 5-stage walkthrough (SUBJECT KK-31)
-    │   ├── character-ensemble.md             # Pure English ensemble dossiers (NN-34, HF-68, OO-57)
-    │   └── living-mind-sample.md             # Stage 6 benchmark: Living Mind core + unconscious (HF)
-    └── tr/
-        ├── ornek-karakter.md                 # Pure Turkish 5-stage walkthrough (SUBJECT KK-31)
-        └── karakter-ansambli.md              # Pure Turkish ensemble dossiers (NN-34, HF-68, OO-57)
+    ├── en/                          # English benchmarks (walkthrough, ensemble, Living Mind sample)
+    └── tr/                          # Turkish benchmarks
 ```
 
 ---
 
 ## 🤝 Contributing & License
 
-Contributions for additional regional soma-linguistic modules (`JP`, `DE`, `FR`, `KR`, `LATAM`) and new `REFERENCE SHEET` character dossiers are welcome. Released under the [MIT License](LICENSE).
+New regional modules (`JP`, `DE`, `FR`, `KR`, `LATAM`), new example dossiers and workshop improvements are welcome. Released under the [MIT License](LICENSE).

@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Persona Atölyesi</title>
+<meta name="claude:search" content="Persona Atölyesi (Persona Workshop) is a character personality test for the persona skill. You answer fourteen short multiple-choice questions, one per screen, and it works out the character's Jungian archetype blend, mask, shadow, leak trigger and six modifiers, then writes the ready-to-paste /persona command. A calm single-column quiz in Turkish and English with a random character button and a result profile.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one question in a centered column, one tap per answer; the result is a profile beside the text you copy. */
+:root{
+  --bg:#f3f4f7; --surface:#ffffff; --sunken:#eceef3;
+  --ink:#1a1e27; --muted:#596170; --line:#d9dde5;
+  --accent:#2b56c5; --accent-ink:#ffffff; --accent-soft:#e4ebfb;
+  --warn:#9a5b00; --warn-soft:#fbefd6;
+  --font:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#13161b; --surface:#1b1f26; --sunken:#151920;
+    --ink:#e7e9ee; --muted:#9aa2b1; --line:#2b313c;
+    --accent:#86a8ff; --accent-ink:#0f1524; --accent-soft:#222c45;
+    --warn:#f0b95a; --warn-soft:#3a2d12;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#13161b; --surface:#1b1f26; --sunken:#151920;
+  --ink:#e7e9ee; --muted:#9aa2b1; --line:#2b313c;
+  --accent:#86a8ff; --accent-ink:#0f1524; --accent-soft:#222c45;
+  --warn:#f0b95a; --warn-soft:#3a2d12;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 18px;background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{font-weight:600;font-size:17px;letter-spacing:-.01em;border:0;background:none;cursor:pointer;padding:0}
+.grow{flex:1}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:8px 14px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:500}
+.btn.big{padding:12px 22px;font-size:17px}
+.btn.quiet{border-color:transparent;color:var(--muted);padding:8px 10px}
+.btn.armed{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:7px 12px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);font-weight:500}
+select,input[type=text],input[type=number],textarea{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}
+.top select{width:auto;max-width:220px;padding:7px 10px}
+
+main{padding:28px 16px 64px}
+.col{max-width:660px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1{font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1:focus{outline:none}
+.lead{color:var(--muted);margin:0;max-width:58ch}
+.muted{color:var(--muted);font-size:14px}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:6px 0}
+.steps3 li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;font-size:14px}
+.steps3 b{display:block;font-size:15px}
+.steps3 span{color:var(--muted)}
+.saved{display:flex;flex-direction:column;gap:6px}
+.saved button{display:flex;justify-content:space-between;gap:12px;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:10px 14px;cursor:pointer}
+.saved button:hover{border-color:var(--accent)}
+.saved small{color:var(--muted)}
+
+.bar{height:6px;background:var(--sunken);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:3px;transition:width .2s}
+.qmeta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:14px 14px;cursor:pointer;min-height:64px;line-height:1.35}
+.opt:hover{border-color:var(--accent)}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.opt kbd{font:500 12px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:1px 6px;background:var(--bg)}
+.opt[aria-pressed="true"] kbd{border-color:var(--accent);color:var(--accent)}
+.note label{font-size:14px;color:var(--muted);display:block;margin-bottom:4px}
+.nav{display:flex;justify-content:space-between;gap:10px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.f.wide{grid-column:1/-1}
+.f label{font-size:14px;font-weight:500}
+.with{display:flex;gap:8px}
+.with .btn{padding:8px 12px}
+
+.result{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.type{font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin:0}
+.blend{color:var(--accent);font-weight:500;margin:2px 0 0}
+.who{color:var(--muted);margin:10px 0 0}
+dl.prof{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:18px 0 0;font-size:15px}
+dl.prof dt{color:var(--muted)}
+dl.prof dd{margin:0}
+.meters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin-top:18px}
+.meter{font-size:13px}
+.meter div{display:flex;justify-content:space-between;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:3px}
+.h2{font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+.ans{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.ans button{display:grid;grid-template-columns:150px 1fr;gap:12px;width:100%;text-align:left;border:0;background:none;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:14px}
+.ans button:hover{background:var(--sunken)}
+.ans span:first-child{color:var(--muted)}
+.ans em{color:var(--muted);font-style:normal}
+.sticky{position:sticky;top:16px}
+pre{margin:12px 0;padding:16px;overflow:auto;max-height:52vh;white-space:pre-wrap;word-break:break-word;font:13px/1.6 var(--mono);background:var(--sunken);border-radius:var(--r)}
+pre .cmd{color:var(--accent);font-weight:500}
+pre mark{background:var(--warn-soft);color:var(--warn);border-radius:3px;padding:0 2px}
+.say{font-size:13px;color:var(--muted)}
+details{margin-top:14px}
+summary{cursor:pointer;color:var(--muted);font-size:14px}
+details .grid2{margin-top:12px}
+
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);padding:20px;width:min(640px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(10,12,18,.5)}
+dialog h3{margin:0 0 6px;font-size:17px}
+dialog p{margin:0 0 12px;color:var(--muted);font-size:14px}
+dialog textarea{min-height:220px;font:12.5px/1.5 var(--mono)}
+dialog .row{margin-top:12px;justify-content:flex-end}
+@media (max-width:860px){.result{grid-template-columns:1fr}.sticky{position:static}}
+@media (max-width:560px){.opts,.grid2,.steps3,.meters{grid-template-columns:1fr}h1{font-size:24px}.ans button{grid-template-columns:1fr;gap:0}.opt kbd{display:none}}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="brand" id="bHome" type="button"></button>
+  <div class="grow"></div>
+  <div class="row">
+    <select id="charSel" aria-label="Characters" hidden></select>
+    <button class="btn quiet" id="bExp" type="button"></button>
+    <button class="btn quiet" id="bImp" type="button"></button>
+    <div class="seg" role="group" aria-label="Language"><button id="lTr" type="button">TR</button><button id="lEn" type="button">EN</button></div>
+  </div>
+</header>
+<main id="main"></main>
+<dialog id="dlg">
+  <h3 id="dlgTitle"></h3><p id="dlgText"></p>
+  <textarea id="dlgArea" spellcheck="false"></textarea>
+  <div class="row"><span class="say" id="dlgSay" role="status"></span><button class="btn" id="dlgClose" type="button"></button><button class="btn" id="dlgFile" type="button" hidden></button><button class="btn primary" id="dlgOk" type="button"></button></div>
+  <input type="file" id="fileIn" accept="application/json,.json" hidden>
+</dialog>
+<script>
+"use strict";
+/* ---------- data from the skill's reference files ---------- */
+const ARCH = [
+ {id:'innocent', en:'Innocent', tr:'Masum',
+  drive:{en:'Purity, simple honesty, doing things the right way',tr:'Saflık, yalın dürüstlük, işi doğru yoldan yapmak'},
+  mask:{en:'Earnest, unguarded, softly optimistic',tr:'İçten, savunmasız, yumuşak bir iyimserlik'},
+  shadow:{en:'Denial and passive stubbornness',tr:'İnkâr ve pasif inat'},
+  tell:{en:'Blinks rapidly, a tight smile freezes for 0.4s, voice goes quieter and overly literal',tr:'Hızlı göz kırpar, gergin gülüş 0.4 saniye donar, ses kısılır ve fazla düz anlamlı konuşur'}},
+ {id:'everyman', en:'Everyman', tr:'Sıradan İnsan',
+  drive:{en:'Belonging, grounded common sense, zero pretension',tr:'Ait olmak, ayağı yere basan sağduyu, sıfır gösteriş'},
+  mask:{en:'Self-effacing, conversational, "just like you"',tr:'Alçakgönüllü, sohbet havasında, "ben de sizden biriyim"'},
+  shadow:{en:'Cynical resignation, resentment of polish and ambition',tr:'Alaycı boş vermişlik, cilaya ve hırsa içerleme'},
+  tell:{en:'Eye-roll down-right, one-sided shrug, trailing "anyway, you know how it goes"',tr:'Gözünü sağ-aşağı devirir, tek omuz silker, "neyse, bilirsiniz işte" diye bırakır'}},
+ {id:'hero', en:'Hero', tr:'Kahraman',
+  drive:{en:'Mastery through effort, proving competence under load',tr:'Emekle ustalık, yük altında yetkinliğini kanıtlamak'},
+  mask:{en:'Focused, upright, decisive, solution-oriented',tr:'Odaklı, dik, kararlı, çözüm odaklı'},
+  shadow:{en:'Ruthless impatience with weakness, their own included',tr:'Zayıflığa, kendi zayıflığına da, acımasız sabırsızlık'},
+  tell:{en:'Jaw clenches between clauses, clipped inhalations, cuts qualifiers mid-word',tr:'Cümle aralarında çene kasılır, nefes kısalır, çekinceyi kelimenin ortasında keser'}},
+ {id:'caregiver', en:'Caregiver', tr:'Bakımveren',
+  drive:{en:'Protecting others from harm, confusion or waste',tr:'Başkalarını zarardan, karışıklıktan, israftan korumak'},
+  mask:{en:'Warm, patient, attentive listener',tr:'Sıcak, sabırlı, dikkatle dinleyen'},
+  shadow:{en:'Martyr exhaustion and quiet control',tr:'Fedakârlık yorgunluğu ve sessiz denetim'},
+  tell:{en:'Slow nasal exhale before answering, voice softens while rubbing temple or hands',tr:'Cevaptan önce burnundan yavaş nefes verir, şakağını ya da ellerini ovarken sesi yumuşar'}},
+ {id:'explorer', en:'Explorer', tr:'Kâşif',
+  drive:{en:'Autonomy, firsthand discovery, escaping routine',tr:'Özerklik, kendi gözüyle keşif, rutinden kaçış'},
+  mask:{en:'Restless curiosity, observational, unscripted',tr:'Yerinde duramayan merak, gözlemci, metinsiz'},
+  shadow:{en:'Chronic detachment, resistance to firm conclusions',tr:'Süreğen kopukluk, kesin sonuca direnç'},
+  tell:{en:'Gaze drifts off-frame toward the distance, shifts weight, leaves sentences open',tr:'Bakış kadrajın dışına, uzağa kayar; ağırlık değiştirir, cümleyi açık bırakır'}},
+ {id:'outlaw', en:'Outlaw', tr:'Asi',
+  drive:{en:'Dismantling hypocrisy and broken norms',tr:'İkiyüzlülüğü ve bozuk kuralları sökmek'},
+  mask:{en:'Blunt, irreverent, slightly amused skepticism',tr:'Dobra, saygısız, hafif eğlenen bir şüphecilik'},
+  shadow:{en:'Knee-jerk contrarianism and bitterness',tr:'Refleks muhaliflik ve burukluk'},
+  tell:{en:'One mouth corner lifts in a dry scoff, sharp chin tilt, pitch drops on buzzwords',tr:'Dudağın tek köşesi kuru bir küçümsemeyle kalkar, çene sertçe eğilir, moda kelimede ses düşer'}},
+ {id:'lover', en:'Lover', tr:'Âşık',
+  drive:{en:'Sensory appreciation, intimacy, aesthetic devotion',tr:'Duyusal haz, yakınlık, estetik bağlılık'},
+  mask:{en:'Expressive, tactile, warm vocal resonance',tr:'İfadeli, dokunsal, sıcak tınılı'},
+  shadow:{en:'Obsessive fixation, takes ugliness or apathy personally',tr:'Saplantılı takılma; çirkinliği ve kayıtsızlığı kişisel alır'},
+  tell:{en:'Fingers linger on textures, micro-frown at harsh light or rushed pacing, breathy pauses',tr:'Parmaklar dokuda oyalanır, sert ışığa ve aceleye kaş çatar, nefesli duraklar'}},
+ {id:'creator', en:'Creator', tr:'Yaratıcı',
+  drive:{en:'Building something enduring, original and sound',tr:'Kalıcı, özgün ve sağlam bir şey kurmak'},
+  mask:{en:'Absorbed craftsperson, precise, matter-of-fact',tr:'İşine gömülmüş usta, kesin, yalın'},
+  shadow:{en:'Perfectionist paralysis and snobbery toward shortcuts',tr:'Mükemmeliyetçi kilitlenme ve kestirmeye karşı züppelik'},
+  tell:{en:'Squints at details, corrects the same adjective twice, restless hands adjust objects',tr:'Ayrıntıya gözünü kısar, aynı sıfatı iki kez düzeltir, elleri nesneleri hizalar'}},
+ {id:'jester', en:'Jester', tr:'Soytarı',
+  drive:{en:'Deflating pomposity, aliveness in the moment, play',tr:'Kibri söndürmek, anın canlılığı, oyun'},
+  mask:{en:'Deadpan wit, agile timing, disarming lightness',tr:'Kuru mizah, çevik zamanlama, silahsızlandıran hafiflik'},
+  shadow:{en:'Emotional evasion: a joke the instant things get heavy',tr:'Duygudan kaçış: konu ağırlaşınca hemen bir şaka'},
+  tell:{en:'Quick sideways glance after a dark joke, the smile drops 0.3s too fast',tr:'Kara şakadan sonra hızlı yan bakış, gülüş 0.3 saniye erken düşer'}},
+ {id:'sage', en:'Sage', tr:'Bilge',
+  drive:{en:'Objective truth, pattern clarity, understanding why',tr:'Nesnel gerçek, örüntünün berraklığı, nedenini anlamak'},
+  mask:{en:'Measured, calm, precise, non-reactive',tr:'Ölçülü, sakin, kesin, tepkisiz'},
+  shadow:{en:'Ivory-tower coldness, quiet condescension toward sloppy thinking',tr:'Fildişi kule soğukluğu, özensiz düşünceye sessiz tepeden bakış'},
+  tell:{en:'Touches glasses or brow, gaze tilts up for the exact nuance, a dry "well, technically"',tr:'Gözlüğe ya da kaşa dokunur, tam nüansı ararken bakış yukarı kayar, kuru bir "yani, teknik olarak"'}},
+ {id:'magician', en:'Magician', tr:'Büyücü',
+  drive:{en:'Transformation, connecting hidden systems',tr:'Dönüşüm, gizli sistemleri birbirine bağlamak'},
+  mask:{en:'Charismatic stillness, intuitive leaps',tr:'Karizmatik durgunluk, sezgisel sıçramalar'},
+  shadow:{en:'Mystique and hubris: withholds the simple explanation a beat too long',tr:'Gizem ve kibir: basit açıklamayı bir vuruş fazla saklar'},
+  tell:{en:'Slow deliberate blink, slight lean forward, drops volume for emphasis',tr:'Ağır, bilinçli göz kırpma; hafif öne eğilme; vurguda sesi yükseltmek yerine kısar'}},
+ {id:'ruler', en:'Ruler', tr:'Hükümdar',
+  drive:{en:'Order, standards, stewardship',tr:'Düzen, standart, emanetçilik'},
+  mask:{en:'Composed authority, economical gestures, steady gaze',tr:'Derli toplu otorite, tutumlu jest, sabit bakış'},
+  shadow:{en:'Micromanaging rigidity, fear of chaos',tr:'Her şeye karışan katılık, kaos korkusu'},
+  tell:{en:'Chin levels higher, fingers tap once then stop, measured icy politeness',tr:'Çene biraz yükselir, parmak bir kez vurup durur, ölçülü buz gibi bir nezaket'}}
+];
+const RECIPES = [
+ {a:'creator',b:'outlaw',r:75,en:'The Reluctant Master',tr:'Gönülsüz Usta'},
+ {a:'sage',b:'jester',r:70,en:'The Deadpan Researcher',tr:'Kuru Mizahlı Araştırmacı'},
+ {a:'caregiver',b:'ruler',r:75,en:'The No-Nonsense Protector',tr:'Lafı Dolandırmayan Koruyucu'},
+ {a:'everyman',b:'explorer',r:70,en:'The Accidental Observer',tr:'Tesadüfi Gözlemci'},
+ {a:'hero',b:'everyman',r:70,en:'The Tired Pro',tr:'Yorgun Profesyonel'}
+];
+const REGIONS = {
+ TR:{en:'Turkey',tr:'Türkiye',regs:[
+   {en:'Urban craft, industrial, design (Karaköy, Kadıköy, Ostim, Alsancak)',tr:'Şehirli zanaat, sanayi, tasarım (Karaköy, Kadıköy, Ostim, Alsancak)'},
+   {en:'White-collar, tech, agency fatigue (Levent, Maslak, Söğütözü)',tr:'Beyaz yaka, teknoloji, ajans yorgunluğu (Levent, Maslak, Söğütözü)'},
+   {en:'Academic, specialist dryness',tr:'Akademik, uzman kuruluğu'},
+   {en:'Everyday pragmatism (neighbourhood, tradesman, field veteran)',tr:'Gündelik pragmatizm (mahalle, esnaf, saha emektarı)'}]},
+ US:{en:'United States',tr:'ABD',regs:[
+   {en:'East Coast, Tri-State direct',tr:'Doğu Yakası, doğrudan'},
+   {en:'Pacific Northwest, West Coast field and craft',tr:'Kuzeybatı ve Batı Yakası, saha ve zanaat'},
+   {en:'Midwest, heartland pragmatic',tr:'Orta Batı, pragmatik'}]},
+ UK:{en:'United Kingdom',tr:'Birleşik Krallık',regs:[
+   {en:'Weaponized understatement',tr:'Silah gibi kullanılan azımsama'},
+   {en:'Self-deprecating competence',tr:'Kendini küçümseyen yetkinlik'}]},
+ CN:{en:'China (Mandarin)',tr:'Çin (Mandarin)',regs:[
+   {en:'Anti-broadcast voice',tr:'Spiker sesi karşıtı'},
+   {en:'Grounded craft, real-work fatigue',tr:'Ayağı yere basan zanaat, iş yorgunluğu'}]}
+};
+/* how each archetype colours the six modifiers */
+const ARCHMOD={innocent:{WARM:15,MASK:-10},everyman:{MASK:-15,WARM:10},hero:{PACE:15,CRAFT:10},caregiver:{WARM:25},explorer:{PACE:10,MASK:-5},outlaw:{LEAK:15,IRONY:10},
+ lover:{WARM:15,LEAK:10},creator:{CRAFT:25},jester:{IRONY:25},sage:{CRAFT:15,MASK:10},magician:{MASK:15,IRONY:5},ruler:{MASK:20,CRAFT:5}};
+
+/* ---------- the test ---------- */
+const O=(tr,en,x)=>Object.assign({tr,en},x||{});
+const QUESTIONS=[
+ {id:'a1',kind:'arch',short:{tr:'İlk fark ettiği',en:'Notices first'},
+  title:{tr:'Bir odaya girince ilk neyi fark eder?',en:'Walking into a room, what do they notice first?'},
+  opts:[O('Yamuk duran, özensiz yapılmış şeyi','The thing that is crooked or carelessly made',{a:{creator:2,ruler:1}}),
+        O('Kimin rahatsız olduğunu','Who is uncomfortable',{a:{caregiver:2,lover:1}}),
+        O('Kimin blöf yaptığını','Who is bluffing',{a:{outlaw:2,sage:1}}),
+        O('Pencereyi, çıkışı, dışarıda olanı','The window, the exit, what is outside',{a:{explorer:2}}),
+        O('Havayı yumuşatacak şakayı','The joke that would ease the air',{a:{jester:2,everyman:1}}),
+        O('Kimsenin kurmadığı bağlantıyı','The connection nobody else made',{a:{magician:2,sage:1}})]},
+ {id:'a2',kind:'arch',short:{tr:'Zor işte',en:'Under load'},
+  title:{tr:'Önüne zor bir iş gelince ne yapar?',en:'Handed a hard job, what do they do?'},
+  opts:[O('Kolları sıvar, bitmeden kalkmaz','Rolls up sleeves and does not get up until it is done',{a:{hero:2}}),
+        O('Önce neden böyle olduğunu anlamak ister','Wants to understand why it is like this first',{a:{sage:2}}),
+        O('Kimin ne yapacağını dağıtır','Hands out who does what',{a:{ruler:2}}),
+        O('"Hallederiz" der, herkes nasıl yapıyorsa öyle yapar','Says "we\'ll manage" and does it the way everyone does',{a:{everyman:2}}),
+        O('"Bunu neden böyle yapıyoruz?" diye sorar','Asks "why are we doing it this way at all?"',{a:{outlaw:2}}),
+        O('En yalın, en dürüst yoldan yapar','Takes the plainest, most honest route',{a:{innocent:2,creator:1}})]},
+ {id:'a3',kind:'arch',short:{tr:'İnsanlar neden gelir',en:'Why people come'},
+  title:{tr:'İnsanlar ona neden gelir?',en:'Why do people come to them?'},
+  opts:[O('Elinden çıkan iş sağlamdır','What they make holds up',{a:{creator:2,hero:1}}),
+        O('Dinler, sahip çıkar','They listen and look after you',{a:{caregiver:2}}),
+        O('Güldürür, yükü hafifletir','They make you laugh and lighten the load',{a:{jester:2}}),
+        O('Zevki vardır, güzeli gösterir','They have taste and show you what is beautiful',{a:{lover:2}}),
+        O('Bakışını değiştirir','They change how you see it',{a:{magician:2}}),
+        O('Olduğu gibidir, lafı dolandırmaz','They are what they seem and say it straight',{a:{everyman:1,innocent:2}})]},
+ {id:'a4',kind:'arch',short:{tr:'Katlanamadığı',en:'Cannot stand'},
+  title:{tr:'Neye hiç katlanamaz?',en:'What can they not stand?'},
+  opts:[O('Kestirmeye, baştan savma işe','Shortcuts and slapdash work',{a:{creator:2,sage:1}}),
+        O('Kibre ve şişinmeye','Pomposity',{a:{jester:1,outlaw:2}}),
+        O('Dağınıklığa, belirsizliğe','Mess and vagueness',{a:{ruler:2}}),
+        O('Rutine, her gün aynı masaya','Routine, the same desk every day',{a:{explorer:2}}),
+        O('Kayıtsızlığa ve çirkinliğe','Indifference and ugliness',{a:{lover:2,caregiver:1}}),
+        O('Mızmızlanmaya ve bahaneye','Whining and excuses',{a:{hero:2}})]},
+ {id:'q1',kind:'q',short:{tr:'Sabrını taşıran',en:'Petty irritation'},
+  title:{tr:'Kibarca saklasa da sabrını ne taşırır?',en:'What makes them lose patience, even while they hide it politely?'},
+  noteLabel:{tr:'Alanından tek bir örnek yazarsan karakter çok keskinleşir',en:'One example from their field sharpens the character a lot'},
+  notePh:{tr:'Basit bir röleye "yapay zekâ" denmesi',en:'A plain relay being called "AI"'},
+  opts:[O('Şişirilmiş pazarlama dili','Inflated marketing language',{m:{IRONY:5}}),
+        O('Bir terimin yanlış kullanılması','A term used wrongly',{m:{CRAFT:8}}),
+        O('Herkesin tekrarladığı yanlış bir bilgi','A myth everyone repeats',{m:{CRAFT:5}}),
+        O('Üstünkörü, ölçmeden yapılmış iş','Work done roughly, without measuring',{m:{CRAFT:10}})]},
+ {id:'q2',kind:'q',short:{tr:'Kamera zırhı',en:'Camera armor'},
+  title:{tr:'Kayıt ışığı yanınca ilk on saniyede ne yapar?',en:'When the red light comes on, what do they do in the first ten seconds?'},
+  opts:[O('Elindeki bir nesneyle oyalanır, merceğe bakmaz','Fusses with an object in their hands and avoids the lens',{m:{MASK:10}}),
+        O('Önce kendisiyle dalga geçer','Makes a joke at their own expense first',{m:{IRONY:12}}),
+        O('Olduğundan daha resmî ve kuru konuşur','Sounds drier and more formal than they are',{m:{MASK:15}}),
+        O('"Hadi bitirelim" hızına girer','Goes brisk: "let\'s get this over with"',{m:{PACE:12}})]},
+ {id:'q3',kind:'q',short:{tr:'Duraksaması',en:'Stall habit'},
+  title:{tr:'Doğru kelimeyi ararken ne yapar?',en:'What do they do while searching for the right word?'},
+  opts:[O('Bakışını yukarı sola kaçırır','Breaks eye contact up and to the left'),
+        O('Son kelimeyi iki kez söyler','Says the last word twice'),
+        O('Burun kemerini ya da parmak eklemini ovar','Rubs the bridge of the nose or a knuckle'),
+        O('Cümleyi yarıda keser, baştan kurar','Cuts the sentence off and starts it again',{m:{PACE:6}})]},
+ {id:'leak',kind:'leak',short:{tr:'Maske düşünce',en:'When it slips'},
+  title:{tr:'Sabrı taştığında ne görürüz?',en:'When patience runs out, what do we see?'},
+  opts:[O('Gülüşü silinir, cümleleri kısalır','The smile drops and the sentences get short',{m:{LEAK:15},tell:{tr:'gülüşü yarım saniye silinir',en:'the smile drops for half a second'},speech:{tr:'kısa, keskin cümleler',en:'short, clipped sentences'}}),
+        O('Fazla kibarlaşır, buz gibi olur','Turns overly polite and ice cold',{m:{MASK:12,LEAK:5},tell:{tr:'çenesi biraz yükselir, bakışı sabitlenir',en:'the chin lifts slightly and the gaze fixes'},speech:{tr:'ölçülü, buz gibi bir nezaket',en:'measured, icy politeness'}}),
+        O('Şakaya vurur ama şaka sertleşir','Turns it into a joke, and the joke gets a harder edge',{m:{IRONY:12,LEAK:8},tell:{tr:'gülüşü gözüne ulaşmaz, yana kısa bir bakış atar',en:'the smile stops short of the eyes, with a quick sideways glance'},speech:{tr:'sertleşen kuru espri',en:'dry humour that gets sharper'}}),
+        O('Susar, elindeki işe döner','Goes quiet and turns back to the work in hand',{m:{LEAK:-5,MASK:8},tell:{tr:'burnundan kısa bir nefes verir, bakışı elindeki nesneye iner',en:'a short breath out through the nose, gaze dropping to the object in hand'},speech:{tr:'yarım bırakılan cümle, sonra sessizlik',en:'a sentence left unfinished, then silence'}})]},
+ {id:'q4',kind:'q',short:{tr:'Kör noktası',en:'Blind spot'},
+  title:{tr:'Yakınları hangi huyuna takılır?',en:'What do the people close to them tease them about?'},
+  sub:{tr:'Kendisi iyi sakladığını sanır.',en:'They think they hide it well.'},
+  opts:[O('Beş dakikalık işi bile devretmez','Will not delegate even a five-minute task',{m:{CRAFT:6}}),
+        O('Yarım kalmış defter ve proje biriktirir','Hoards half-finished notebooks and projects'),
+        O('Önemsiz bir ayrıntıda yarışa girer','Gets competitive over a detail that does not matter',{m:{PACE:5}}),
+        O('Özür diler, sonra yine de dobra söyler','Apologises, then says the blunt thing anyway',{m:{LEAK:6}})]},
+ {id:'q5',kind:'q',short:{tr:'Bedendeki iz',en:'Bodily history'},
+  title:{tr:'Sesi kapatıp izlesen bedeninde ne görürsün?',en:'With the sound off, what does the body show?'},
+  opts:[O('Yıllarca bir işe eğilmekten düşmüş bir omuz','A shoulder dropped from years of leaning over the work'),
+        O('Parmaklarda leke ya da nasır','Stains or calluses on the fingers',{m:{CRAFT:6}}),
+        O('Hep dirseğin altına sıvanmış kollar','Sleeves always rolled to mid-forearm'),
+        O('Kalkan gibi tutulan ılık bir çay ya da kahve','A lukewarm tea or coffee held like a shield',{m:{MASK:6}})]},
+ {id:'q6',kind:'q',short:{tr:'Yumuşak karnı',en:'Soft spot'},
+  title:{tr:'Onu ne yumuşatır?',en:'What disarms them?'},
+  sub:{tr:'Sesi alçalır ama duygusallaşmaz.',en:'The voice drops, without turning sentimental.'},
+  opts:[O('Dürüstçe yapılmış mütevazı bir iş','A modest thing that was made honestly',{m:{WARM:10,CRAFT:4}}),
+        O('Samimi bir acemi','An honest beginner',{m:{WARM:14}}),
+        O('Adı bilinmeyen eski ustalar','Old masters whose names nobody knows',{m:{WARM:8}}),
+        O('İyi sorulmuş bir soru','A question that was asked well',{m:{WARM:8}})]},
+ {id:'q7',kind:'q',multi:true,short:{tr:'Asla demez',en:'Never says'},
+  title:{tr:'Hangisini söylemektense setten çıkar?',en:'Which would they rather walk off set than say?'},
+  sub:{tr:'Birden fazla seçebilirsin.',en:'You can pick more than one.'},
+  opts:[O('Girişim jargonu: "ezber bozan", "sinerji"','Startup hype: "disruptive", "synergy"'),
+        O('Sahte terapi dili: "Seni duyuyorum"','Fake therapy talk: "I hear you"'),
+        O('Fenomen kancası: "Sonuna kadar izleyin!"','Influencer hooks: "Wait until the end!"'),
+        O('Ders kitabı girişi: "Öncelikle tanımlayalım"','Textbook openers: "First, let us define"')]},
+ {id:'pace',kind:'pace',short:{tr:'Konuşması',en:'How they talk'},
+  title:{tr:'Nasıl konuşur?',en:'How do they talk?'},
+  opts:[O('Hızlı, düşünceleri üst üste biner','Fast, thoughts overlapping',{m:{PACE:22}}),
+        O('Ölçülü, duraklı','Measured, with pauses',{m:{PACE:-15,MASK:5}}),
+        O('Az ve kuru','Sparse and dry',{m:{PACE:-5,IRONY:10}}),
+        O('Sıcak, biraz dolambaçlı','Warm and a little roundabout',{m:{WARM:12,PACE:-5}})]},
+ {id:'reg',kind:'reg',short:{tr:'Dilin ortamı',en:'Register'},
+  title:{tr:'Dili hangi ortamdan gelir?',en:'Which world does their speech come from?'}}
+];
+const NAMES={tr:[['Selin','Baran','Defne','Tolga','Nehir','Cem','İpek','Onur','Zerrin','Harun','Ece','Sinan'],['Akarsu','Yıldırım','Demirtaş','Kaplan','Özkaya','Tuncer','Aydemir','Sönmez','Karaca','Bozkurt']],
+             en:[['Mara','Elliot','June','Rafael','Nora','Desmond','Priya','Callum','Ingrid','Theo','Wren','Amos'],['Whitlock','Okafor','Brandt','Castellano','Hargreave','Lindqvist','Mercer','Adeyemi','Novak','Pryce']]};
+const JOBS=[O('Saat tamircisi','Watch repairer'),O('Arı yetiştiricisi','Beekeeper'),O('Şehir plancısı','City planner'),O('Ses mühendisi','Sound engineer'),O('Veteriner','Vet'),O('Harita mühendisi','Land surveyor'),
+ O('Kitap restoratörü','Book conservator'),O('Acil servis hemşiresi','ER nurse'),O('Pastane ustası','Pastry chef'),O('Tekne marangozu','Boat builder'),O('Lise fizik öğretmeni','High-school physics teacher'),O('Asansör bakım teknisyeni','Lift technician'),
+ O('Zeytinyağı üreticisi','Olive oil producer'),O('Vergi denetçisi','Tax auditor'),O('Tiyatro ışıkçısı','Theatre lighting operator'),O('Deprem mühendisi','Earthquake engineer')];
+
+const UI={
+ brand:{tr:'Persona Atölyesi',en:'Persona Workshop'},
+ h:{tr:'On dört kısa soruyla bir karakter kur',en:'Build a character in fourteen short questions'},
+ lead:{tr:'Bir kişilik testi gibi ilerler. Her soruda bir seçeneğe dokunursun; sonunda karakterin arketipi, maskesi, gölgesi ve kırılma noktası çıkar, persona skill\'ine yapıştıracağın komut hazır olur.',en:'It runs like a personality test. You tap one answer per question; at the end you get the character\'s archetype, mask, shadow and leak trigger, and the command to paste into the persona skill.'},
+ s1:{tr:['Cevapla','Tek dokunuş, istersen geç'],en:['Answer','One tap, skip if you like']},
+ s2:{tr:['Profili gör','Arketip karışımı ve altı ayar'],en:['See the profile','Archetype blend and six modifiers']},
+ s3:{tr:['Kopyala','Komutu Claude\'a yapıştır'],en:['Copy','Paste the command into Claude']},
+ start:{tr:'Teste başla',en:'Start the test'}, random:{tr:'Rastgele karakter',en:'Random character'},
+ saved:{tr:'Kayıtlı karakterler',en:'Saved characters'}, untitled:{tr:'Adsız karakter',en:'Untitled character'},
+ basicsT:{tr:'Önce kim olduğunu söyle',en:'First, who is this?'}, basicsL:{tr:'Hepsi isteğe bağlı. Boş bıraktığını skill kendisi seçer.',en:'All optional. The skill picks whatever you leave empty.'},
+ name:{tr:'Ad',en:'Name'}, role:{tr:'Meslek ve çevre',en:'Profession and milieu'}, age:{tr:'Yaş',en:'Age'}, height:{tr:'Boy (cm)',en:'Height (cm)'},
+ region:{tr:'Nerede konuşuyor',en:'Where they speak'}, outLang:{tr:'Skill hangi dilde yazsın',en:'Language the skill writes in'},
+ brief:{tr:'Ne anlatacak? (tek cümle)',en:'What will they talk about? (one sentence)'},
+ dice:{tr:'Rastgele',en:'Random'}, back:{tr:'Geri',en:'Back'}, next:{tr:'Devam',en:'Continue'}, skip:{tr:'Geç, skill seçsin',en:'Skip, let the skill pick'},
+ note:{tr:'Kendi cevabın ya da ek ayrıntı (isteğe bağlı)',en:'Your own answer or an extra detail (optional)'},
+ profile:{tr:'Karakter profili',en:'Character profile'}, mask:{tr:'Maske',en:'Mask'}, shadow:{tr:'Gölge',en:'Shadow'}, drive:{tr:'Dürtü',en:'Drive'}, leakT:{tr:'Kırılma noktası',en:'Leak trigger'},
+ noArch:{tr:'Arketipi skill seçecek',en:'The skill will pick the archetype'},
+ answers:{tr:'Cevapların (değiştirmek için dokun)',en:'Your answers (tap one to change it)'}, skipped:{tr:'geçildi',en:'skipped'},
+ out:{tr:'Claude\'a yapıştır',en:'Paste into Claude'}, where:{tr:'persona skill\'i kurulu bir Claude sohbetine yapıştır. Skill tam dosyayı, 8 panelli tablo promptunu ve örnek sahneyi üretir.',en:'Paste into a Claude chat with the persona skill installed. It produces the full dossier, the 8-panel sheet prompt and a sample scene.'},
+ copy:{tr:'Komutu kopyala',en:'Copy the command'}, copied:{tr:'Kopyalandı.',en:'Copied.'}, copyFail:{tr:'Kopyalanamadı. Metni seçip Ctrl/Cmd+C ile kopyala.',en:'Could not copy. Select the text and press Ctrl/Cmd+C.'},
+ tune:{tr:'İnce ayar',en:'Fine tuning'}, a1:{tr:'Ana arketip',en:'Primary archetype'}, a2:{tr:'İkincil arketip',en:'Secondary archetype'}, auto:{tr:'Testten gelen',en:'From the test'},
+ twist:{tr:'Özel kısıt (kalıba uymayan özellik)',en:'Custom twist (a trait that breaks the type)'}, topic:{tr:'Hikâye konusu',en:'Story topic'},
+ newC:{tr:'Yeni karakter',en:'New character'}, del:{tr:'Sil',en:'Delete'}, delSure:{tr:'Silinsin mi? Tekrar bas',en:'Delete? Press again'},
+ cNew:{tr:'/persona oluştur',en:'/persona new'}, cStory:{tr:'/persona hikaye',en:'/persona story'}, cMind:{tr:'/persona zihin',en:'/persona mind'},
+ exp:{tr:'Dışa aktar',en:'Export'}, imp:{tr:'İçe aktar',en:'Import'},
+ expText:{tr:'Bütün karakterlerin bu metinde. Kopyalayıp bir yere sakla.',en:'All your characters are in this text. Copy it and keep it somewhere.'},
+ impText:{tr:'Daha önce dışa aktardığın metni buraya yapıştır ya da dosyasını seç. Karakterler listeye eklenir, mevcutlar silinmez.',en:'Paste a previous export here or choose its file. Characters are added to the list; existing ones are kept.'},
+ close:{tr:'Kapat',en:'Close'}, download:{tr:'Dosya indir',en:'Download file'}, choose:{tr:'Dosya seç',en:'Choose file'}, add:{tr:'Ekle',en:'Add'}, copyShort:{tr:'Kopyala',en:'Copy'},
+ impBad:{tr:'Bu metin okunamadı. Dışa aktarılan metnin tamamını yapıştırdığından emin ol.',en:'This text could not be read. Make sure you pasted the whole export.'},
+ impOk:{tr:n=>n+' karakter eklendi.',en:n=>n+' character'+(n>1?'s':'')+' added.'}
+};
+const MODS=[['MASK','MASKE'],['LEAK','SIZINTI'],['CRAFT','ZANAAT'],['IRONY','İRONİ'],['WARM','ŞEFKAT'],['PACE','TEMPO']];
+const QS={tr:{q1:'S1 Sabrını taşıran ayrıntı',q2:'S2 Kamera açılınca zırhı',q3:'S3 Kelime ararken duraksaması',q4:'S4 Kör noktası',q5:'S5 Bedendeki iz',q6:'S6 Yumuşak karnı',q7:'S7 Asla demeyeceği sözler'},
+          en:{q1:'Q1 Petty irritation',q2:'Q2 Camera-on armor',q3:'Q3 Stall habit',q4:'Q4 Blind spot',q5:'Q5 Bodily history',q6:'Q6 Soft spot',q7:'Q7 Never-say words'}};
+
+/* ---------- state ---------- */
+const STORE='persona-workshop-v2';
+const uid=()=>Math.random().toString(36).slice(2,10);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+let S;
+function load(){
+  try{const j=JSON.parse(localStorage.getItem(STORE)); if(j&&Array.isArray(j.chars)) return j;}catch(e){}
+  const s={ui:(navigator.language||'tr').toLowerCase().startsWith('tr')?'tr':'en',view:'start',qi:0,cur:null,chars:[]};
+  try{ // carry over characters made in the first version of this page
+    const old=JSON.parse(localStorage.getItem('persona-workshop-v1'));
+    if(old&&Array.isArray(old.chars)){ s.ui=old.ui||s.ui; old.chars.filter(c=>c&&!c.sample).forEach(c=>{
+      const n={id:uid(),name:c.name,role:c.role,age:c.age,height:c.height,region:c.region||'TR',outLang:c.outLang||'tr',brief:c.brief,twist:c.twist,topic:c.topic,arch1:c.arch1,arch2:c.arch2,ans:{},done:true};
+      for(let i=1;i<=7;i++) if(c['q'+i]) n.ans['q'+i]={note:c['q'+i]};
+      s.chars.push(n); }); }
+  }catch(e){}
+  return s;
+}
+S=load();
+function save(){try{localStorage.setItem(STORE,JSON.stringify(S));}catch(e){}}
+const t=o=>o==null?'':(typeof o==='string'?o:(o[S.ui]!==undefined?o[S.ui]:o.en));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const has=x=>x!==undefined&&x!==null&&String(x).trim()!=='';
+const val=(c,k)=>has(c[k])?String(c[k]).trim():'';
+const archOf=id=>ARCH.find(a=>a.id===id);
+const C=()=>S.chars.find(c=>c.id===S.cur);
+function newChar(){ const c={id:uid(),region:S.ui==='tr'?'TR':'US',outLang:S.ui,ans:{}}; S.chars.push(c); S.cur=c.id; return c; }
+function qOpts(q,c){ return q.kind==='reg'?REGIONS[c.region||'TR'].regs:q.opts; }
+function randomName(lang){ const n=NAMES[lang]||NAMES.en; return pick(n[0])+' '+pick(n[1]); }
+function randomChar(){
+  const c=newChar(); c.name=randomName(c.outLang); c.role=pick(JOBS)[c.outLang]; c.age=24+Math.floor(Math.random()*45); c.height=152+Math.floor(Math.random()*40);
+  QUESTIONS.forEach(q=>{ const n=qOpts(q,c).length; c.ans[q.id]={i:q.multi?[Math.floor(Math.random()*n)]:Math.floor(Math.random()*n)}; });
+  c.done=true; return c;
+}
+
+/* ---------- from answers to structure ---------- */
+function picked(q,c){ const a=c.ans[q.id]; if(!a||a.i===undefined||a.i===null) return []; const o=qOpts(q,c); return (Array.isArray(a.i)?a.i:[a.i]).map(i=>o[i]).filter(Boolean); }
+function ansText(q,c,L){ const a=c.ans[q.id]||{}; const p=picked(q,c).map(o=>o[L]); const n=has(a.note)?String(a.note).trim():'';
+  if(!p.length) return n; const base=p.join('; '); return n?base+' ('+n+')':base; }
+function analyse(c){
+  const score={}; QUESTIONS.filter(q=>q.kind==='arch').forEach(q=>picked(q,c).forEach(o=>{ for(const k in o.a) score[k]=(score[k]||0)+o.a[k]; }));
+  const rank=Object.keys(score).sort((x,y)=>score[y]-score[x]||ARCH.findIndex(a=>a.id===x)-ARCH.findIndex(a=>a.id===y));
+  let p=c.arch1||rank[0]||'', s=c.arch2||rank.find(k=>k!==p)||'';
+  if(s===p) s='';
+  let ratio=70; if(p&&s&&score[p]&&score[s]) ratio=Math.min(85,Math.max(65,Math.round(100*score[p]/(score[p]+score[s])/5)*5)); else if(p&&!s) ratio=85;
+  const m={}; MODS.forEach(x=>m[x[0]]=50);
+  const addM=(o,f)=>{ for(const k in (o||{})) m[k]+=o[k]*f; };
+  addM(ARCHMOD[p],1); addM(ARCHMOD[s],.5);
+  QUESTIONS.forEach(q=>picked(q,c).forEach(o=>addM(o.m,1)));
+  for(const k in m) m[k]=Math.round(Math.min(95,Math.max(5,m[k])));
+  return {score,rank,p:archOf(p),s:archOf(s),ratio,m,answered:QUESTIONS.filter(q=>c.ans[q.id]).length};
+}
+function typeName(A,L){ if(!A.p) return ''; const r=A.s&&RECIPES.find(r=>r.a===A.p.id&&r.b===A.s.id); return r?r[L]:A.p[L]+(A.s?' × '+A.s[L]:''); }
+function blend(A,L){ if(!A.p) return ''; const pc=n=>L==='tr'?'%'+n:n+'%'; return A.p[L]+' '+pc(A.ratio)+(A.s?' × '+A.s[L]+' '+pc(100-A.ratio):''); }
+function who(c,L){
+  const n=val(c,'name'),a=val(c,'age'),r=val(c,'role'),h=val(c,'height'),reg=c.region||'TR',p=[];
+  if(L==='tr') p.push((a?a+' yaşında ':'')+(n?n+(r?' ('+r+')':''):(r||'karakter')));
+  else p.push(n?n+(a?', '+a:'')+(r?' ('+r+')':''):(a?a+'-year-old ':'')+(r||'character'));
+  if(h)p.push(h+' cm'); p.push(reg+(L==='tr'?' modülü':' module')); return p.join(', ');
+}
+const lo=(s,L)=>s.charAt(0).toLocaleLowerCase(L)+s.slice(1);
+function leakLine(c,A,L){
+  const q1=ansText(QUESTIONS.find(q=>q.id==='q1'),c,L), lk=picked(QUESTIONS.find(q=>q.id==='leak'),c)[0], ln=(c.ans.leak||{}).note;
+  if(!q1&&!lk&&!has(ln)) return '';
+  const X=L==='tr', parts=[];
+  if(q1) parts.push(X?'Tetikleyen: '+lo(q1,L):'Set off by: '+lo(q1,L));
+  if(lk){ parts.push((X?'bedende ':'in the body, ')+lk.tell[L]); parts.push((X?'konuşması şuna döner: ':'speech turns to ')+lk.speech[L]); }
+  if(has(ln)) parts.push(String(ln).trim());
+  return parts.join('; ')+'.';
+}
+function locks(c,A,L){
+  const X=L==='tr',o=[]; const add=(k,x)=>{ if(has(x)) o.push('- '+k+': '+x); };
+  if(A.p){ add(X?'Arketip':'Archetype',blend(A,L)); add(X?'Maske':'Mask',A.p.mask[L]); add(X?'Gölge':'Shadow',A.p.shadow[L]);
+    if(A.s) add(X?'Bükme':'Bend',A.s.drive[L]); }
+  add(X?'Özel kısıt':'Custom twist',val(c,'twist'));
+  add(X?'Kırılma noktası':'Leak trigger',leakLine(c,A,L));
+  if(A.p||A.answered) add(X?'Altı ayar':'Modifiers',MODS.map(x=>(X?x[1]:x[0])+' '+A.m[x[0]]).join(' · '));
+  QUESTIONS.filter(q=>q.kind==='q').forEach(q=>add(QS[L][q.id],ansText(q,c,L)));
+  add(X?'Konuşma temposu':'Speech pace',ansText(QUESTIONS.find(q=>q.id==='pace'),c,L));
+  const rg=ansText(QUESTIONS.find(q=>q.id==='reg'),c,L); if(rg) add(X?'Konuşma kaydı':'Register',(c.region||'TR')+' · '+rg);
+  return o;
+}
+function withLocks(head,lines,L,brief){
+  let s=head; if(brief) s+='\n\n'+brief;
+  if(lines.length) s+='\n\n'+(L==='tr'?'Kilitli tercihler (bunları değiştirme; boş kalanları sen çıkar ve varsayımlarını tabloda göster):':'Locked choices (do not change these; infer the rest and show your assumptions in a table):')+'\n'+lines.join('\n');
+  return s;
+}
+const BUILD={
+ new(c,A,L){ const l=locks(c,A,L); if(has(c.topic)) l.push('- '+(L==='tr'?'Hikâye konusu':'Story topic')+': '+val(c,'topic'));
+   return withLocks((L==='tr'?'/persona oluştur ':'/persona new ')+who(c,L),l,L,val(c,'brief')); },
+ story(c,A,L){ const X=L==='tr'; return withLocks((X?'/persona hikaye ':'/persona story ')+who(c,L)+(A.p?' ('+blend(A,L)+')':'')+' | '+(val(c,'topic')||val(c,'brief')||(X?'<konu>':'<topic>')),
+   locks(c,A,L).filter(l=>!/^- (Altı ayar|Modifiers|Arketip|Archetype)/.test(l)),L); },
+ mind(c,A,L){ const X=L==='tr'; const nm=val(c,'name')||(X?'<karakter>':'<character>');
+   return withLocks((X?'/persona zihin ':'/persona mind ')+nm+'\n\n- '+(X?'Kim':'Who')+': '+who(c,L),locks(c,A,L),L)+'\n\n'+
+   (X?'Çekirdeği karakterin kendi yazarına öneri olarak sun, itirazlarını al ve yeni sürüm olarak kaydet. Uydurma geçmiş yazma.':'Offer the core to the character\'s own author as a proposal, take the objections and save a new version. Do not invent a past.'); }
+};
+
+/* ---------- screens ---------- */
+function renderTop(){
+  document.documentElement.lang=S.ui; document.title=t(UI.brand);
+  $('bHome').textContent=t(UI.brand); $('bExp').textContent=t(UI.exp); $('bImp').textContent=t(UI.imp);
+  $('lTr').setAttribute('aria-pressed',S.ui==='tr'); $('lEn').setAttribute('aria-pressed',S.ui==='en');
+  const sel=$('charSel'); sel.hidden=S.chars.length<2||S.view==='start';
+  sel.innerHTML=S.chars.map(c=>`<option value="${c.id}"${c.id===S.cur?' selected':''}>${esc(val(c,'name')||t(UI.untitled))}</option>`).join('');
+}
+function viewStart(){
+  const li=k=>`<li><b>${esc(t(UI[k])[0])}</b><span>${esc(t(UI[k])[1])}</span></li>`;
+  const saved=S.chars.length?`<p class="eyebrow" style="margin-top:14px">${t(UI.saved)}</p><div class="saved">${S.chars.map(c=>{const A=analyse(c);
+    return `<button type="button" data-open="${c.id}"><span>${esc(val(c,'name')||t(UI.untitled))}${has(c.role)?' <small>· '+esc(c.role)+'</small>':''}</span><small>${esc(blend(A,S.ui)||A.answered+' / '+QUESTIONS.length)}</small></button>`;}).join('')}</div>`:'';
+  return `<div class="col"><h1>${esc(t(UI.h))}</h1><p class="lead">${esc(t(UI.lead))}</p>
+   <ol class="steps3">${li('s1')}${li('s2')}${li('s3')}</ol>
+   <div class="row"><button class="btn primary big" data-act="start" type="button">${t(UI.start)}</button><button class="btn big" data-act="random" type="button">${t(UI.random)}</button></div>${saved}</div>`;
+}
+function viewBasics(c){
+  const f=(k,type,extra)=>`<div class="f${extra&&extra.wide?' wide':''}"><label for="f-${k}">${t(UI[k])}</label>${extra&&extra.html?extra.html:`<input type="${type}" id="f-${k}" data-k="${k}" value="${esc(val(c,k))}" autocomplete="off"${type==='number'?' inputmode="numeric"':''}>`}</div>`;
+  return `<div class="col"><div class="bar"><i style="width:3%"></i></div><h1>${t(UI.basicsT)}</h1><p class="lead">${t(UI.basicsL)}</p>
+   <div class="grid2">
+    ${f('name','text',{html:`<div class="with"><input type="text" id="f-name" data-k="name" value="${esc(val(c,'name'))}" autocomplete="off"><button class="btn" type="button" data-act="dice">${t(UI.dice)}</button></div>`})}
+    ${f('role','text')}${f('age','number')}${f('height','number')}
+    ${f('region','',{html:`<select id="f-region" data-k="region">${Object.keys(REGIONS).map(k=>`<option value="${k}"${(c.region||'TR')===k?' selected':''}>${k} · ${esc(REGIONS[k][S.ui])}</option>`).join('')}</select>`})}
+    ${f('outLang','',{html:`<select id="f-outLang" data-k="outLang"><option value="tr"${c.outLang==='tr'?' selected':''}>Türkçe</option><option value="en"${c.outLang==='en'?' selected':''}>English</option></select>`})}
+    ${f('brief','text',{wide:true})}
+   </div>
+   <div class="nav"><button class="btn quiet" data-act="home" type="button">${t(UI.back)}</button><button class="btn primary" data-act="q0" type="button">${t(UI.next)}</button></div></div>`;
+}
+function viewQ(c){
+  const q=QUESTIONS[S.qi], opts=qOpts(q,c), a=c.ans[q.id]||{}, sel=Array.isArray(a.i)?a.i:(a.i===undefined||a.i===null?[]:[a.i]);
+  return `<div class="col"><div class="bar"><i style="width:${Math.round((S.qi+1)/(QUESTIONS.length+1)*100)}%"></i></div>
+   <div class="qmeta"><span>${esc(t(q.short))}</span><span>${S.qi+1} / ${QUESTIONS.length}</span></div>
+   <h1 id="qTitle" tabindex="-1">${esc(t(q.title))}</h1>${q.sub?`<p class="lead">${esc(t(q.sub))}</p>`:''}
+   <div class="opts">${opts.map((o,i)=>`<button type="button" class="opt" data-opt="${i}" aria-pressed="${sel.includes(i)}"><kbd>${i+1}</kbd><span>${esc(o[S.ui])}</span></button>`).join('')}</div>
+   <div class="note"><label for="qNote">${esc(t(q.noteLabel||UI.note))}</label><input type="text" id="qNote" value="${esc(a.note||'')}"${q.notePh?` placeholder="${esc(t(q.notePh))}"`:''} autocomplete="off"></div>
+   <div class="nav"><button class="btn quiet" data-act="prev" type="button">${t(UI.back)}</button><button class="btn${sel.length||has(a.note)?' primary':''}" data-act="next" type="button" id="bNext">${sel.length||has(a.note)?t(UI.next):t(UI.skip)}</button></div></div>`;
+}
+let curCmd='new', curText='';
+function cmdHtml(c,A){
+  curText=BUILD[curCmd](c,A,c.outLang||'tr');
+  return esc(curText).replace(/&lt;[^&]{1,40}&gt;/g,m=>'<mark>'+m+'</mark>').replace(/^(\/persona \S+)/,'<span class="cmd">$1</span>');
+}
+function viewResult(c){
+  const A=analyse(c), L=S.ui;
+  const meters=MODS.map(x=>`<div class="meter"><div><span>${L==='tr'?x[1]:x[0]}</span><span>${A.m[x[0]]}</span></div><div class="bar"><i style="width:${A.m[x[0]]}%"></i></div></div>`).join('');
+  const leak=leakLine(c,A,L);
+  const prof=A.p?`<dl class="prof"><dt>${t(UI.drive)}</dt><dd>${esc(A.p.drive[L])}${A.s?'; '+esc(lo(A.s.drive[L],L)):''}</dd><dt>${t(UI.mask)}</dt><dd>${esc(A.p.mask[L])}</dd><dt>${t(UI.shadow)}</dt><dd>${esc(A.p.shadow[L])}</dd>${leak?`<dt>${t(UI.leakT)}</dt><dd>${esc(leak)}</dd>`:''}</dl>`
+    :(leak?`<dl class="prof"><dt>${t(UI.leakT)}</dt><dd>${esc(leak)}</dd></dl>`:'');
+  const ans=QUESTIONS.map((q,i)=>`<li><button type="button" data-goq="${i}"><span>${esc(t(q.short))}</span><span>${esc(ansText(q,c,L))||'<em>'+t(UI.skipped)+'</em>'}</span></button></li>`).join('');
+  const archSel=k=>`<select id="f-${k}" data-k="${k}"><option value="">${t(UI.auto)}</option>${ARCH.map(a=>`<option value="${a.id}"${c[k]===a.id?' selected':''}>${esc(a[L])}</option>`).join('')}</select>`;
+  return `<div class="result">
+   <section class="panel"><p class="eyebrow">${t(UI.profile)}</p>
+    <h1 class="type">${esc(val(c,'name')||t(UI.untitled))}</h1>
+    <p class="blend" id="rBlend">${A.p?(RECIPES.some(r=>r.a===A.p.id&&A.s&&r.b===A.s.id)?esc(typeName(A,L))+' · ':'')+esc(blend(A,L)):esc(t(UI.noArch))}</p>
+    <p class="who">${esc(who(c,L))}</p>
+    ${prof}<div class="meters">${meters}</div>
+    <details${has(c.twist)||has(c.topic)||c.arch1||c.arch2?' open':''}><summary>${t(UI.tune)}</summary><div class="grid2">
+     <div class="f"><label for="f-arch1">${t(UI.a1)}</label>${archSel('arch1')}</div><div class="f"><label for="f-arch2">${t(UI.a2)}</label>${archSel('arch2')}</div>
+     <div class="f wide"><label for="f-twist">${t(UI.twist)}</label><input type="text" id="f-twist" data-k="twist" value="${esc(val(c,'twist'))}" autocomplete="off"></div>
+     <div class="f wide"><label for="f-topic">${t(UI.topic)}</label><input type="text" id="f-topic" data-k="topic" value="${esc(val(c,'topic'))}" autocomplete="off"></div>
+    </div></details>
+    <p class="h2">${t(UI.answers)}</p><ul class="ans"><li><button type="button" data-act="basics"><span>${t(UI.name)}, ${lo(t(UI.role),L)}</span><span>${esc(who(c,L))}</span></button></li>${ans}</ul>
+   </section>
+   <section class="panel sticky"><p class="eyebrow">${t(UI.out)}</p>
+    <div class="seg" id="cmdSeg">${['new','story','mind'].map(k=>`<button type="button" data-cmd="${k}" aria-pressed="${k===curCmd}">${t(UI['c'+k[0].toUpperCase()+k.slice(1)])}</button>`).join('')}</div>
+    <pre id="out" tabindex="0">${cmdHtml(c,A)}</pre>
+    <div class="row"><button class="btn primary big" data-act="copy" type="button">${t(UI.copy)}</button><span class="say" id="copySay" role="status"></span></div>
+    <p class="muted" style="margin:12px 0 0">${esc(t(UI.where))}</p>
+    <div class="row" style="margin-top:16px"><button class="btn" data-act="start" type="button">${t(UI.newC)}</button><button class="btn" data-act="random" type="button">${t(UI.random)}</button><button class="btn quiet" data-act="del" id="bDel" type="button">${t(UI.del)}</button></div>
+   </section></div>`;
+}
+function render(focus){
+  let c=C(); if(!c&&S.view!=='start'){ S.view='start'; }
+  renderTop();
+  $('main').innerHTML=S.view==='basics'?viewBasics(c):S.view==='q'?viewQ(c):S.view==='result'?viewResult(c):viewStart();
+  if(focus){ const el=S.view==='q'?$('qTitle'):S.view==='basics'?$('f-name'):null; if(el) el.focus({preventScroll:true}); window.scrollTo(0,0); }
+}
+function go(view,qi){ S.view=view; if(qi!==undefined) S.qi=qi; save(); render(true); }
+function saveNote(){ const n=$('qNote'); const c=C(); if(!n||!c||S.view!=='q') return; const q=QUESTIONS[S.qi]; const a=c.ans[q.id]||{};
+  if(has(n.value)) a.note=n.value.trim(); else delete a.note;
+  if(a.note===undefined&&(a.i===undefined||a.i===null||(Array.isArray(a.i)&&!a.i.length))) delete c.ans[q.id]; else c.ans[q.id]=a; }
+function advance(){ saveNote(); const c=C(); if(S.qi<QUESTIONS.length-1&&!c.done) go('q',S.qi+1); else { c.done=true; go('result'); } }
+function choose(i){
+  const c=C(), q=QUESTIONS[S.qi], a=c.ans[q.id]||{}; if(i>=qOpts(q,c).length) return;
+  if(q.multi){ const cur=Array.isArray(a.i)?a.i.slice():[]; const at=cur.indexOf(i); if(at<0) cur.push(i); else cur.splice(at,1); a.i=cur.sort(); c.ans[q.id]=a; saveNote(); save(); const keep=$('qNote').value; render(); $('qNote').value=keep; return; }
+  a.i=i; c.ans[q.id]=a; saveNote(); save();
+  document.querySelectorAll('.opt').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+  setTimeout(advance,170);
+}
+function say(el,msg){ if(!el) return; el.textContent=msg; clearTimeout(el._t); el._t=setTimeout(()=>{el.textContent='';},4000); }
+async function copyText(text,sayEl){
+  try{ await navigator.clipboard.writeText(text); say(sayEl,t(UI.copied)); return; }catch(e){}
+  try{ const ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
+       const ok=document.execCommand('copy'); ta.remove(); if(ok){ say(sayEl,t(UI.copied)); return; } }catch(e){}
+  const o=$('out'); if(o){ const r=document.createRange(); r.selectNodeContents(o); const s=getSelection(); s.removeAllRanges(); s.addRange(r); }
+  say(sayEl,t(UI.copyFail));
+}
+let delTimer=0;
+$('main').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return; const c=C();
+  if(b.dataset.opt!==undefined) return choose(+b.dataset.opt);
+  if(b.dataset.open){ S.cur=b.dataset.open; const x=C(); return go(x.done?'result':'basics'); }
+  if(b.dataset.goq!==undefined) return go('q',+b.dataset.goq);
+  if(b.dataset.cmd){ curCmd=b.dataset.cmd; return render(); }
+  switch(b.dataset.act){
+   case 'start': newChar(); return go('basics');
+   case 'random': randomChar(); curCmd='new'; return go('result');
+   case 'home': if(c&&!c.done&&!has(c.name)&&!Object.keys(c.ans).length){ S.chars=S.chars.filter(x=>x!==c); S.cur=null; } return go('start');
+   case 'dice': c.name=randomName(c.outLang||S.ui); if(!has(c.role)) c.role=pick(JOBS)[c.outLang||S.ui]; save(); return render();
+   case 'q0': return go('q',0);
+   case 'basics': return go('basics');
+   case 'prev': saveNote(); save(); return S.qi>0?go('q',S.qi-1):go('basics');
+   case 'next': return advance();
+   case 'copy': return copyText(curText,$('copySay'));
+   case 'del': if(!b.classList.contains('armed')){ b.classList.add('armed'); b.textContent=t(UI.delSure); clearTimeout(delTimer); delTimer=setTimeout(()=>{ if(b.isConnected){ b.classList.remove('armed'); b.textContent=t(UI.del); } },3500); return; }
+     S.chars=S.chars.filter(x=>x!==c); S.cur=null; return go('start');
+  }
+});
+$('main').addEventListener('input',e=>{
+  const el=e.target, c=C(); if(!c) return;
+  if(el.id==='qNote'){ saveNote(); save(); const a=c.ans[QUESTIONS[S.qi].id]; const on=!!a; const n=$('bNext'); n.textContent=on?t(UI.next):t(UI.skip); n.classList.toggle('primary',on); return; }
+  const k=el.dataset.k; if(!k) return;
+  c[k]=el.type==='number'?(el.value===''?'':+el.value):el.value;
+  if(k==='region') delete c.ans.reg;
+  save();
+  if(S.view==='result'){ if(el.tagName==='SELECT') render(); else { const A=analyse(c); $('out').innerHTML=cmdHtml(c,A); } }
+});
+document.addEventListener('keydown',e=>{
+  if(S.view!=='q'||e.metaKey||e.ctrlKey||e.altKey) return;
+  const typing=e.target.tagName==='INPUT';
+  if(e.key==='Enter'){ e.preventDefault(); return advance(); }
+  if(!typing&&/^[1-9]$/.test(e.key)) choose(+e.key-1);
+});
+$('bHome').addEventListener('click',()=>go('start'));
+$('charSel').addEventListener('change',e=>{ S.cur=e.target.value; const c=C(); go(c.done?'result':'basics'); });
+$('lTr').addEventListener('click',()=>{ S.ui='tr'; save(); render(); });
+$('lEn').addEventListener('click',()=>{ S.ui='en'; save(); render(); });
+
+/* export / import */
+const dlg=$('dlg'); let dlgMode='';
+let EMBEDDED=false; try{ EMBEDDED=window.self!==window.top; }catch(e){ EMBEDDED=true; }
+function openDlg(mode){
+  dlgMode=mode; $('dlgSay').textContent=''; $('dlgClose').textContent=t(UI.close);
+  if(mode==='exp'){ $('dlgTitle').textContent=t(UI.exp); $('dlgText').textContent=t(UI.expText); $('dlgArea').value=JSON.stringify({app:'persona-workshop',version:2,chars:S.chars},null,1); $('dlgArea').readOnly=true;
+    $('dlgOk').textContent=t(UI.copyShort); $('dlgFile').textContent=t(UI.download); $('dlgFile').hidden=EMBEDDED; }
+  else{ $('dlgTitle').textContent=t(UI.imp); $('dlgText').textContent=t(UI.impText); $('dlgArea').value=''; $('dlgArea').readOnly=false;
+    $('dlgOk').textContent=t(UI.add); $('dlgFile').textContent=t(UI.choose); $('dlgFile').hidden=false; }
+  dlg.showModal();
+}
+$('bExp').addEventListener('click',()=>openDlg('exp'));
+$('bImp').addEventListener('click',()=>openDlg('imp'));
+$('dlgClose').addEventListener('click',()=>dlg.close());
+$('dlgOk').addEventListener('click',()=>{
+  if(dlgMode==='exp'){ copyText($('dlgArea').value,$('dlgSay')); $('dlgArea').select(); return; }
+  try{ const j=JSON.parse($('dlgArea').value); const arr=Array.isArray(j)?j:(j.chars||[]); const good=arr.filter(c=>c&&typeof c==='object'&&!Array.isArray(c));
+    if(!good.length) throw 0; good.forEach(c=>{ c.id=uid(); if(!c.ans||typeof c.ans!=='object') c.ans={}; c.done=true; S.chars.push(c); }); S.cur=good[0].id; S.view='result'; save(); render(); say($('dlgSay'),t(UI.impOk)(good.length)); $('dlgArea').value=''; }
+  catch(e){ say($('dlgSay'),t(UI.impBad)); }
+});
+$('dlgFile').addEventListener('click',()=>{
+  if(dlgMode==='imp'){ $('fileIn').click(); return; }
+  try{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([$('dlgArea').value],{type:'application/json'})); a.download='persona-characters.json'; document.body.appendChild(a); a.click(); a.remove(); }catch(e){}
+});
+$('fileIn').addEventListener('change',e=>{ const f=e.target.files[0]; if(!f) return; f.text().then(x=>{ $('dlgArea').value=x; }); e.target.value=''; });
+
+render();
+</script>
+</body>
+</html>

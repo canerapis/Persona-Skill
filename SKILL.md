@@ -1,13 +1,13 @@
 ---
 name: persona
-description: Build psychologically grounded, non-robotic AI video characters and stories from scratch. Eliminates didactic "helpful AI assistant" tone via a Reverse Personality Questionnaire, 12 Jungian Archetypes + Shadow bending, deep regional speech/gesture calibration (TR, US, UK, CN), an 8-panel technical studio character reference sheet (cm height scale, full-body, close portrait, skin/eye/hairline macros, color palette), an interactive FRP-style Character Sheet & Preview Studio, gold-standard storytelling powered by Hemingway's Iceberg Theory (1/8 visible, 7/8 submerged) and the Rule of Repetition, and a Living Mind layer for recurring characters: conscious/unconscious split, emotion- and surprise-weighted memory, sleep-time consolidation, forgetting and reconstruction, asymmetric relationships and slow evidence-based personality change across episodes.
+description: Build psychologically grounded, non-robotic AI video characters and stories from scratch. Eliminates didactic "helpful AI assistant" tone via a Reverse Personality Questionnaire, 12 Jungian Archetypes + Shadow bending, deep regional speech/gesture calibration (TR, US, UK, CN), an 8-panel technical studio character reference sheet (cm height scale, full-body, close portrait, skin/eye/hairline macros, color palette), a 14-question character-test workshop, gold-standard storytelling powered by Hemingway's Iceberg Theory (1/8 visible, 7/8 submerged) and the Rule of Repetition, and a Living Mind layer for recurring characters: conscious/unconscious split, emotion- and surprise-weighted memory, sleep-time consolidation, forgetting and reconstruction, asymmetric relationships and slow evidence-based personality change across episodes.
 ---
 
 # Persona — Humanizing AI Video Characters & Storytelling
 
 AI-generated video characters (Veo 3, Sora, Kling, Runway Gen-4, Wan, HeyGen, ElevenLabs) fail not because of pixel resolution, but because of **Helpful Assistant Bleed** and **Exposition Dump**: symmetrical sentences, relentless eye contact, naming every emotion out loud, synonym-swapping like an essay, and multi-shot visual drift.
 
-`persona` replaces stock adjective prompting (*"friendly, smart 35-year-old expert"*) with **structural psychological friction** (Persona Mask vs. Core Jungian Drive vs. Repressed Shadow), previews attributes in an **FRP-style Character Sheet Panel**, locks head-to-toe and dermal continuity using an **8-Panel Technical Studio Character Reference Sheet**, and writes camera-ready stories using **Hemingway's Iceberg Theory (`1/8` spoken, `7/8` omitted)** and **The Gold-Standard Rule of Repetition**.
+`persona` replaces stock adjective prompting (*"friendly, smart 35-year-old expert"*) with **structural psychological friction** (Persona Mask vs. Core Jungian Drive vs. Repressed Shadow), derives the structure from a short **character test (Persona Workshop)**, locks head-to-toe and dermal continuity using an **8-Panel Technical Studio Character Reference Sheet**, and writes camera-ready stories using **Hemingway's Iceberg Theory (`1/8` spoken, `7/8` omitted)** and **The Gold-Standard Rule of Repetition**.
 
 ---
 
@@ -24,7 +24,7 @@ AI-generated video characters (Veo 3, Sora, Kling, Runway Gen-4, Wan, HeyGen, El
 | English Command (`100% EN Output`) | Turkish Command (`100% TR Output`) | What to Execute |
 |---|---|---|
 | **`/persona new <brief>`** | **`/persona oluştur <özet>`** | Run the **complete 5-Stage Pipeline** end-to-end (Stages 1 → 5), outputting the full dossier, 8-panel sheet prompt, and Iceberg + Repetition video script. |
-| **`/persona preview [char]`** | **`/persona önizleme [karakter]`** | Render or open the **FRP-Style Character Preview Panel** ([`studio/index.html`](studio/index.html) or an interactive HTML widget) with adjustable **age, height (`cm`), 6 FRP modifiers, Persona traits, Obsession, and Submerged `7/8` backstory**. |
+| **`/persona preview [char]`** | **`/persona önizleme [karakter]`** | Point the user to the **Persona Workshop** ([`workshop/index.html`](workshop/index.html)), a 14-question character test that returns a locked brief (archetype blend, mask, shadow, leak trigger, 6 modifiers, `Q1–Q7`); with no browser at hand, ask the same kind of short multiple-choice questions in chat. Treat a pasted workshop brief's **locked choices as immutable** and infer only what is missing. |
 | **`/persona interview [idea]`** | **`/persona anket [fikir]`** | Start **Stage 1 Interactive Discovery**: ask the 4 `[CORE]` Reverse Personality Questions first and wait for user answers before building Stages 2–5. |
 | **`/persona bend <A> x <B> [twist]`** | **`/persona bük <A> x <B> [kısıt]`** | Run **Stage 2 Archetype Bender**: lock the primary/secondary Jungian ratio, Persona Mask, Shadow, and exact on-camera **Leak Trigger**. |
 | **`/persona sheet <character>`** | **`/persona tablo <karakter>`** | Jump straight to **Stage 4**: output the ready-to-paste `REFERENCE SHEET: SUBJECT {INITIALS}-{AGE}` 8-panel studio prompt (`cm` ruler, 3 full-body views, portrait, skin/eye/hairline macros, 4-swatch palette). |
@@ -46,11 +46,11 @@ Load reference modules on demand as you progress through the 5 stages:
 4. [`references/character-sheet-template.md`](references/character-sheet-template.md) — **Read in Stage 4.** Contains the strict 8-panel `REFERENCE SHEET: SUBJECT {INITIALS}-{AGE}` technical blueprint (`cm` height scale, 3 full-body views, frontal close portrait, skin macro, eye macro, hairline macro, and 4-swatch color palette).
 5. [`references/storytelling-gold-standard.md`](references/storytelling-gold-standard.md) — **Read in Stage 5.** Contains **Hemingway's Iceberg Theory (`1/8` vs. `7/8` omission knives)** and **The Gold-Standard Rule of Repetition (`Lexical Anchor Echo` + `Plant → Friction → Shifted Callback`)**.
 6. [`references/mind-architecture.md`](references/mind-architecture.md) — **Read in Stage 6** and for `mind` / `wake` / `sleep`. Living Mind for recurring characters: evidence labels, conscious/unconscious split, memory systems, encoding score, sleep rules, relationships, TESSERA personality change, Jungian and Freudian layers, model-facing writing rules, file layout, wake brief.
-7. **Language-Isolated Examples & FRP Studio:**
+7. **Language-Isolated Examples & Workshop:**
    - Living Mind benchmark: [`examples/en/living-mind-sample.md`](examples/en/living-mind-sample.md)
    - Pure English Benchmarks: [`examples/en/sample-character.md`](examples/en/sample-character.md) & [`examples/en/character-ensemble.md`](examples/en/character-ensemble.md)
    - Pure Turkish Benchmarks: [`examples/tr/ornek-karakter.md`](examples/tr/ornek-karakter.md) & [`examples/tr/karakter-ansambli.md`](examples/tr/karakter-ansambli.md)
-   - Interactive FRP Character Sheet & Preview Studio: [`studio/index.html`](studio/index.html) (`?lang=en` or `?lang=tr`)
+   - Persona Workshop (14-question character test, EN / TR): [`workshop/index.html`](workshop/index.html)
 
 ---
 
@@ -60,7 +60,7 @@ Load reference modules on demand as you progress through the 5 stages:
 Read [`references/reverse-questionnaire.md`](references/reverse-questionnaire.md). Build backward from involuntary friction, petty domain irritations (obsessions), red-light camera defenses, and 0.8s cognitive stall habits across Interactive (`Mode A`), Rapid Inference (`Mode B`), or Constraint-First Override (`Mode C`).
 
 ### Stage 2: Jungian Triadic Matrix & Archetype Bending
-Read [`references/jungian-archetypes.md`](references/jungian-archetypes.md). Map Stage 1 into Primary Jungian Archetype (`65%–85%`), Persona Camera Mask (`Panel 04`), Repressed Shadow, Secondary Custom Bend (`15%–35%`), 6 FRP Psychological Modifiers (`MASK`, `LEAK`, `CRAFT`, `IRONY`, `WARM`, `PACE`), and exact conditional **Leak Trigger**.
+Read [`references/jungian-archetypes.md`](references/jungian-archetypes.md). Map Stage 1 into Primary Jungian Archetype (`65%–85%`), Persona Camera Mask (`Panel 04`), Repressed Shadow, Secondary Custom Bend (`15%–35%`), 6 Psychological Modifiers (`MASK`, `LEAK`, `CRAFT`, `IRONY`, `WARM`, `PACE`), and exact conditional **Leak Trigger**.
 
 ### Stage 3: Regional & Cultural Soma-Linguistic Calibration
 Read [`references/regional-modules.md`](references/regional-modules.md) (`TR` [deep/priority], `US`, `UK`, `CN`). Lock syntax geometry, rationed discourse particles, lateral gaze-break habits, tactile prop mechanics, and the strict Anti-AI-Slop Blacklist.
